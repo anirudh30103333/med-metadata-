@@ -1,0 +1,1050 @@
+--- PAGE 1 ---
+M. S. Ramaiah University Of Applied Sciences
+UG
+Mtech Dissetation
+MilletsGAI: An LLM for the Indian Millet Ecosystem
+Test Student 1
+Document Details
+Submission ID
+trn:oid:::1:3522107697
+Submission Date
+Mar 30, 2026, 3:43 PM GMT+5:30
+Download Date
+Mar 30, 2026, 3:52 PM GMT+5:30
+File Name
+MilletsGAI_ICEMCSI_v2.docx
+File Size
+146.8 KB
+6 Pages
+3,608 Words
+23,267 Characters
+Page 1 of 8 - Cover Page
+Submission ID
+trn:oid:::1:3522107697
+Page 1 of 8 - Cover Page
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 2 ---
+39% detected as AI
+The percentage indicates the combined amount of likely AI-generated text as 
+well as likely AI-generated text that was also likely AI-paraphrased.
+Caution: Review required.
+It is essential to understand the limitations of AI detection before making decisions 
+about a student’s work. We encourage you to learn more about Turnitin’s AI detection 
+capabilities before using the tool.
+Detection Groups
+21 AI-generated only 39%
+Likely AI-generated text from a large-language model.
+0 AI-generated text that was AI-paraphrased 0%
+Likely AI-generated text that was likely revised using an AI-paraphrase tool 
+or word spinner.
+Disclaimer
+Our AI writing assessment is designed to help educators identify text that might be prepared by a generative AI tool. Our AI writing assessment may not always be accurate (i.e., our AI models 
+may produce either false positive results or false negative results), so it should not be used as the sole basis for adverse actions against a student. It takes further scrutiny and human 
+judgment in conjunction with an organization's application of its specific academic policies to determine whether any academic misconduct has occurred.
+Frequently Asked Questions
+How should I interpret Turnitin's AI writing percentage and false positives?
+The percentage shown in the AI writing report is the amount of qualifying text within the submission that Turnitin’s AI writing 
+detection model determines was either likely AI-generated text from a large-language model or likely AI-generated text that was 
+likely revised using an AI paraphrase tool or word spinner.
+ 
+False positives (incorrectly flagging human-written text as AI-generated) are a possibility in AI models.
+ 
+AI detection scores under 20%, which we do not surface in new reports, have a higher likelihood of false positives. To reduce the 
+likelihood of misinterpretation, no score or highlights are attributed and are indicated with an asterisk in the report (*%).
+ 
+The AI writing percentage should not be the sole basis to determine whether misconduct has occurred. The reviewer/instructor 
+should use the percentage as a means to start a formative conversation with their student and/or use it to examine the submitted 
+assignment in accordance with their school's policies.
+What does 'qualifying text' mean?
+Our model only processes qualifying text in the form of long-form writing. Long-form writing means individual sentences contained in paragraphs that make up a 
+longer piece of written work, such as an essay, a dissertation, or an article, etc. Qualifying text that has been determined to be likely AI-generated will be 
+highlighted in cyan in the submission, and likely AI-generated and then likely AI-paraphrased will be highlighted purple.
+ 
+Non-qualifying text, such as bullet points, annotated bibliographies, etc., will not be processed and can create disparity between the submission highlights and the 
+percentage shown.
+Page 2 of 8 - AI Writing Overview
+Submission ID
+trn:oid:::1:3522107697
+Page 2 of 8 - AI Writing Overview
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 3 ---
+MilletsGAI: An LLM for the Indian Millet 
+Ecosystem 
+Aryan Nair, Khushi Thakur, Subham Dey, Nandyala D. Gangadhar∗ 
+Department of Computer Science and Engineering 
+M. S. Ramaiah University of Applied Sciences, Bengaluru, India 
+∗ Corresponding Author, Email: n d gangadhar@ieee.org 
+ 
+ 
+Abstract: India, as the world’s largest producer of millets, 
+faces significant challenges in disseminating accurate 
+information about millet cultivation, nutrition, and processing 
+to farmers and consumers. Traditional Large Language 
+Models (LLMs) suffer from hallucination and outdated 
+knowledge, leading to unreliable responses for domain- 
+specific agricultural queries. To address these issues, this 
+project develops MilletsGAI, an AI-driven knowledge 
+assistant that combines Retrieval-Augmented Generation 
+(RAG) with a fine-tuned Meta Llama-3 [14]-8B-Instruct model 
+for accurate, grounded millet information retrieval. The 
+system employs a two-phase training approach: Supervised 
+Fine- Tuning (SFT) on 5,000+ millet-specific Q&A pairs 
+followed by Direct Preference Optimization (DPO) for 
+response alignment. A ChromaDB vector database with 500+ 
+indexed documents enables semantic search using the all-
+MiniLM-L6- v2 embedding model. The hybrid approach 
+provides context- aware responses with verifiable source 
+citations. A web-based frontend built with Next.js provides 
+interactive access to the system. Comparative evaluation 
+demonstrates the RAG- enhanced fine-tuned model achieves 
+significantly superior performance with a BLEU-4 score of 
+0.3657 and ROUGE-L of 0.6495, compared to the base Llama-
+3 [14] model (BLEU-4: 0.0168, ROUGE-L: 0.0981) and fine-
+tuned model without RAG (BLEU-4: 0.0198, ROUGE-L: 
+0.1367). The system 
+successfully addresses hallucination while maintaining 
+conversational quality for agricultural domain expertise. 
+Index 
+Terms—Millet 
+Knowledge 
+Base, 
+Retrieval- 
+Augmented Generation, Large Language Models, Fine- 
+Tuning, Lora, ChromaDB, Natural Language Processing, 
+Agricultural AI 
+ 
+I. INTRODUCTION 
+Millets are increasingly recognized for their 
+nutritional, climate-resilient, and ecological benefits, 
+highlighted by the UN's designation of 2023 as the 
+International Year of Millets. Despite India 
+producing 20% of the world's millets, significant 
+knowledge gaps remain regarding cultivation, 
+processing, and pest management, particularly in 
+rural areas with limited access to agricultural 
+extension services.To deal with this problem, an AI-
+powered knowledge assistant that can answer natural 
+language questions from different stakeholders of 
+millet ecosystem is needed. When it can be accessed 
+through a modern web interface, this should help 
+people get accurate answers to questions about the 
+main types of Indian millets: Pearl Millet (Bajra), 
+Finger Millet (Ragi), Sorghum (Jowar), Foxtail 
+Millet, Proso Millet, Little Millet, Barnyard Millet, 
+Kodo Millet, and Browntop Millet. 
+There are three major problems with traditional 
+LLMs: (1) Hallucination, which means they make up 
+facts that aren't in the training data; (2) Outdated 
+Information, which means their knowledge is stuck at 
+the training cutoff; and (3) Generic Responses, which 
+means they don't have the vocabulary and expertise 
+needed for a specific domain. MilletsGAI gets around 
+these problems by using RAG (for grounded, verifiable 
+facts) and fine-tuning (for domain expertise and 
+response style). 
+ChromaDB is used by the application's backend to 
+store vectors, which lets users search for semantic 
+similarities in a curated knowledge base. We used a lot 
+of different data preprocessing methods to make high- 
+quality training datasets from a number of trusted 
+sources, such as ICAR [15] (Indian Council of 
+Agricultural Research), ICRISAT (International Crops 
+Research Institute for Semi-Arid Tropics), and FSSAI 
+(Food Safety and Standards Authority of India). 
+We compared the base Llama-3 [14]-8B-Instruct 
+model, the fine-tuned model without RAG, and the 
+fine-tuned model with RAG integration in three 
+different ways to see how well they worked. The 
+system with RAG did better on all evaluation metrics. 
+The goal of this project is to create a scalable solution 
+that will help spread agricultural knowledge to people 
+who don't have access to it. The system helps farmers, 
+nutritionists, and health-conscious consumers reach 
+more people and learn more by promoting accurate and 
+easy-to-find information through an AI-first approach. 
+ 
+I. 
+LITERATURE REVIEW 
+Recent advancements in Large Language Models (LLMs) 
+and Retrieval-Augmented Generation have significantly 
+improved AI-driven information systems. A study published 
+in [1] demonstrated that fine-tuning foundation models with 
+domain-specific data substantially improves response 
+accuracy for specialized tasks. The work highlighted that 
+combining pre-trained knowledge with targeted fine-tuning 
+achieves optimal results for vertical domains. 
+ 
+The introduction of Lora (Low-Rank Adaptation)[2] 
+revolutionized parameter-efficient fine- tuning by enabling
+Page 3 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 3 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 4 ---
+adaptation of large models with minimal computational 
+resources. Lora freezes pre- trained model weights and 
+injects trainable rank decomposition matrices into each 
+layer, reducing trainable parameters by approximately 
+10,000x while maintaining model quality. This 
+technique enables fine- tuning of 8B+ parameter models 
+on consumer GPUs. 
+Retrieval-Augmented Generation, as proposed in [3], 
+addresses hallucination by grounding LLM responses in 
+retrieved documents. RAG systems combine neural 
+retrieval 
+with 
+sequence-to-sequence 
+generation, 
+achieving 
+state-of-the-art 
+results 
+on 
+knowledge- 
+intensive NLP tasks. The approach enables models to 
+access current information without retraining, making it 
+particularly suitable for domains with evolving 
+knowledge bases. 
+Research on agricultural AI systems [4] has 
+shown that domain-specific chatbots significantly 
+improve farmer engagement and knowledge uptake 
+compared to traditional extension services. Mobile-first 
+agricultural advisors have demonstrated effectiveness in 
+delivering 
+timely 
+recommendations 
+for 
+crop 
+management, pest control, and market information. 
+The development of vector databases and 
+embedding models [5] has enabled efficient semantic 
+search at scale. ChromaDB and similar systems use 
+approximate nearest neighbor algorithms (HNSW) to 
+achieve 
+sub-second 
+retrieval 
+from 
+millions 
+of 
+documents, making real-time RAG systems practical for 
+production deployment. 
+Direct Preference Optimization (DPO) [6] 
+provides an alternative to Reinforcement Learning from 
+Human Feedback (RLHF) for aligning language models 
+with human preferences. DPO directly optimizes for 
+preferred outputs without requiring a separate reward 
+model, simplifying the alignment process while 
+achieving comparable results. 
+Additional work on multi-modal AI systems for 
+agriculture [7]-[10] has demonstrated the effectiveness 
+of combining vision and language models for crop 
+disease identification, yield prediction, and automated 
+advisory systems. Transformer-based architectures have 
+enhanced segmentation and classification tasks in 
+agricultural imaging. 
+Recent developments in prompt engineering [11] and 
+chain-of-thought reasoning [12] have improved 
+LLM performance on complex reasoning tasks. In- 
+context learning enables models to adapt to new 
+tasks without parameter updates, while structured 
+prompting techniques guide models toward more 
+accurate responses. 
+Collectively, these studies substantiate the efficacy 
+of integrating fine-tuned LLMs with retrieval 
+mechanisms to create scalable, explainable, and 
+accessible knowledge systems for agricultural 
+domains. 
+Organization 
+The remaining part of the paper is organized as 
+follows: Section III describes the data, its processing, 
+and the proposed methodology of the RAG-enhanced 
+LLM system. Section IV presents the results of the work 
+including 
+model 
+comparison 
+metrics 
+and 
+user 
+evaluation. Finally, the Conclusion section provides a 
+summary and discusses future directions. 
+Recent advancements in agricultural Generative AI 
+highlight the critical role of domain-specific fine-tuning 
+and Retrieval-Augmented Generation (RAG) in systems 
+such as AgriGPT [18] and IPM-AgriGPT [19], which 
+effectively provide localized decision support while 
+mitigating the hallucination risks common in general-
+purpose models [20]. 
+II. MATERIALS AND METHODS 
+The 
+proposed 
+MilletsGAI 
+system 
+addresses 
+the 
+limitations of pre-trained LLMs through a hybrid 
+approach combining Retrieval-Augmented Generation 
+(RAG) with parameter-efficient fine-tuning. The core 
+technologies employed include: (1) Meta Llama-3 [14]-
+8B- Instruct as the base language model, selected for its 
+strong instruction-following capabilities and 8-billion 
+parameter architecture; (2) Lora (Low-Rank Adaptation) 
+for efficient fine-tuning with 4-bit quantization (QLora 
+[17]) enabling training on consumer GPUs; (3) 
+ChromaDB vector database with HNSW indexing for 
+sub-100ms semantic retrieval; and (4) sentence-
+transformers/all- MiniLM-L6-v2 for generating 384-
+dimensional query embeddings. 
+A. 
+System Architecture Overview 
+The proposed research framework employs a hybrid 
+architecture 
+combining 
+Retrieval-Augmented 
+Generation with a fine-tuned LLM. The system consists 
+of five main components: (1) Query Vectorization, (2) 
+Semantic Search, (3) Prompt Augmentation, (4) 
+Generation, and (5) Post-Processing. 
+Figure 1 represents the proposed methodology for the 
+MilletsGAI system. 
+ 
+Fig. 1. Architectural Diagram of the Proposed MilletsGAI System 
+ 
+Page 4 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 4 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 5 ---
+B. 
+Dataset Preparation 
+A 
+comprehensive 
+dataset 
+was 
+developed 
+encompassing multiple aspects of millet knowledge 
+covering six categories: Nutrition (1,200+ entries), 
+Cultivation (1,000+ entries), Pest & Disease (800+ 
+entries), Recipes (500+ entries), Market (500+ 
+entries), and General information (1,000+ entries). 
+The dataset was sourced from authoritative 
+organizations including ICAR [15]-AICRP on Small 
+Millets, FSSAI Food Standards, APEDA [16] Indian 
+Millets, ICRISAT Research Publications, and 
+PubMed Research Articles. 
+Data preprocessing involved cleaning OCR 
+artifacts, standardizing scientific nomenclature, and 
+ensuring consistency in nutritional data. The final 
+SFT dataset contains 5,000+ instruction-output pairs 
+in JSONL format. 
+ 
+C. 
+Vector Database and Embedding 
+The knowledge base was indexed using ChromaDB 
+with the sentence-transformers/all-MiniLM-L6-v2 
+embedding 
+model 
+generating 
+384-dimensional 
+vectors. The system uses HNSW (Hierarchical 
+Navigable Small World) algorithm with cosine 
+similarity for semantic search, retrieving top-3 
+relevant documents per query from 500+ indexed 
+chunks. 
+D. 
+Fine-Tuning Methodology 
+A two-phase training approach was employed: 
+Phase 1: Supervised Fine-Tuning (SFT) - The Meta- 
+Llama-3 [14]-8B-Instruct base model was fine-tuned 
+using Lora (Low-Rank Adaptation) with rank 64 and 
+alpha 128, targeting attention[16] and MLP modules 
+(q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, 
+down_proj). Training used 4-bit NF4 quantization 
+(QLora [17]), batch size 1 with gradient accumulation 
+of 8, learning rate 2e- 4, for 3 epochs with max 
+sequence length 512. 
+ 
+Phase 2: Direct Preference Optimization (DPO) - 
+The SFT model was further aligned using 900 
+preference pairs with beta 0.1, learning rate 5e-5, 
+for 1 epoch. DPO training teaches the model to 
+prefer accurate millet responses over hallucinated 
+ones. For example, for the prompt “What is 
+Chena millet?”, the chosen response correctly 
+identifies it as Proso Millet (Panicum miliaceum), 
+while the rejected response incorrectly describes 
+it as Indian cheese. 
+ 
+E. 
+RAG Pipeline Integration 
+The retrieval-augmented generation pipeline 
+operates as follows: (1) Query Vectorization 
+converts user query to 384-dimensional vector; 
+(2) Semantic Search retrieves top-3 relevant 
+documents via HNSW; (3) Prompt Augmentation 
+combines system guidelines, retrieved context, 
+and user query; (4) Generation uses fine-tuned 
+Llama-3 [14]-8B with temperature=0.3 for factual 
+accuracy;(5) Post-Processing applies species error 
+correction and source citation appending. 
+ 
+F.         Web Application Development 
+A web-based frontend was developed using 
+Next.js with TypeScript and Tailwind CSS. The 
+backend API was implemented using FastAPI, 
+providing REST endpoints for chat interactions. 
+The frontend features multi-theme support, 8 
+category cards (Nutrition, Cultivation, Recipes, 
+Pest Control, Harvesting & Storage, Soil & 
+Climate, Market Information, General Query), 
+markdown rendering for AI responses, citation 
+display, and loading state indicators. 
+ 
+III. RESULTS 
+This section presents the results of the performance 
+analysis of the developed models. 
+ 
+A. Three-Way Model Comparison 
+A comprehensive evaluation was conducted 
+comparing three configurations: (1) Base Llama-3 
+[14]-8B-Instruct (no fine-tuning, no RAG), (2) 
+Fine-tuned model (SFT + DPO, no RAG), and (3) 
+Fine-tuned model with RAG (complete 
+MilletsGAI system). The results are presented in Table 
+I. 
+TABLE I: Summary Metrics for Three-Way Model Comparison 
+ 
+Model Configuration 
+BLEU-4 
+ROUGE-L 
+Base Llama 3 
+0.0168 
+0.0981 
+Fine-tuned (No RAG) 
+0.0198 
+0.1367 
+Fine-tuned + RAG 
+0.3657 
+0.6495 
+The RAG-enhanced fine-tuned model demonstrates 
+a 21.8x improvement 
+in BLEU-4 
+and 
+6.6x 
+improvement in ROUGE-L compared to the base 
+model. Performance was consistent across all query 
+categories including Nutrition, Cultivation, Pest 
+Management, Recipes, and Market Information. 
+ 
+B. 
+Comparative Predictive Performance 
+Table II presents a side-by-side comparison of 
+predictions made by Base Llama 3, Fine-tuned model, 
+and Fine-tuned 
++ RAG model. The RAG-enhanced model showed 
+high consistency and precision across diverse query 
+types, closely matching ground truth evaluations. 
+Several questions achieved perfect or near-perfect 
+scores (BLEU-4 = 1.00) with the RAG system, 
+demonstrating 
+the 
+effectiveness 
+of 
+grounding 
+responses in retrieved documents. 
+ 
+C. 
+Qualitative Analysis 
+The RAG pipeline provides context-aware answers 
+which align significantly better with factual queries 
+compared to models without retrieval. The base model 
+frequently hallucinated specific millet details, while 
+the fine-tuned model without RAG showed improved 
+Page 5 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 5 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 6 ---
+response structure but still exhibited knowledge gaps. 
+A detailed category-wise analysis reveals 
+significant performance variations across 
+different query types. Table II presents the 
+complete breakdown of BLEU-4 and ROUGE-L 
+scores for each domain category. 
+TABLE II: Complete Category-Wise Performance (BLEU-4 / ROUGE-L) 
+ 
+ 
+Category 
+Base 
+Llama 3 
+Fine-tuned 
+(No RAG) 
+MilletsGAI 
+(RAG) 
+ 
+Nutrition 
+0.021 / 
+0.12 
+ 
+0.034 / 0.18 
+ 
+0.465 / 0.62 
+ 
+Cultivation 
+0.012 / 
+0.08 
+ 
+0.018 / 0.15 
+ 
+0.582 / 0.72 
+ 
+Pest & Disease 
+0.015 / 
+0.09 
+ 
+0.008 / 0.11 
+ 
+0.315 / 0.52 
+ 
+Recipes 
+0.024 / 
+0.17 
+ 
+0.029 / 0.20 
+ 
+0.380 / 0.58 
+ 
+Market/General 
+0.005 / 
+0.06 
+ 
+0.010 / 0.10 
+ 
+0.358 / 0.55 
+ 
+The Cultivation category achieved the highest 
+performance with BLEU-4 of 0.582 and ROUGE-L 
+of 0.72, demonstrating the system's exceptional 
+ability to retrieve precise agricultural practices from 
+ICAR [15] and TNAU sources. Nutrition queries 
+showed 
+strong 
+performance(BLEU-4:0.465,  
+ROUGE-L:0.62), 
+accurately retrieving mineral content, protein values, 
+and glycemic index information from FSSAI 
+databases. Pest & Disease queries achieved moderate 
+scores (BLEU-4: 0.315, ROUGE-L: 0.52) due to the 
+multi-step nature of pest management responses, 
+which 
+often 
+require 
+procedural 
+explanations. 
+TABLE IV: Quality Issue Resolution During Development 
+Next, an illustrative example query, responses from 
+the three models and their qualitative analysis are as 
+follows: 
+ 
+Example Query: “What is the calcium content in Ragi?” 
+Generated Responses: 
+Base Llama: “Ragi contains a significant amount of 
+calcium, which is beneficial for bone health.” (No 
+specific value) 
+Fine-tuned (No RAG): “Finger millet is known for 
+its calcium content, which is approximately 300-
+350mg per 100g.” (Approximate, unverified) 
+Fine-tuned + RAG: “Finger millet (Ragi) contains 
+approximately 344mg of calcium per 100g, making it 
+the richest source of calcium among all cereals and 
+millets. [Source: ICAR [15] Millet Database]” 
+(Precise, cited). The system achieves average 
+response time of 3-5 seconds, GPU memory usage of 
+~6GB VRAM, and vector search latency under 
+100ms, making it practical for real-time deployment. 
+D. System Evolution through Development Iterations 
+Table III documents the progressive improvement in 
+NLP metrics across development iterations, 
+demonstrating systematic enhancement of system 
+performance through targeted optimizations 
+ 
+TABLE III: NLP Metrics Improvement through Development Iterations 
+Development 
+Stage 
+BLEU- 4 
+ROU 
+GE-L 
+Key Enhancement 
+Baseline 
+(SFT only) 
+0.0198 
+0.1367 
+Domain vocabulary 
+training 
++ RAG 
+Integration 
+0.1540 
+0.3850 
+Vector retrieval 
+(+678%) 
++ Prompt 
+Optimization 
+0.2110 
+0.4920 
+Structured 
+response format 
++ Data 
+Alignment 
+0.2890 
+0.5840 
+Ground truth 
+consistency 
++ DPO 
+Training 
+(Final) 
+0.3657 
+0.6495 
+Preference 
+optimization 
+The baseline SFT model established domain 
+vocabulary with BLEU-4 of 0.0198. RAG integration 
+provided the most significant single improvement, 
+increasing BLEU-4 to 0.154 (+678%). Prompt 
+optimization further enhanced precision to 0.211 by 
+reducing verbosity and enforcing structured responses. 
+Data alignment refinements achieved 0.289 by 
+ensuring ground truth formatting consistency. Final 
+DPO training pushed performance to 0.3657, 
+representing a cumulative improvement of 1,747% 
+over the baseline. 
+E. Response Quality Improvements 
+Table IV presents internal quality metrics tracked 
+throughout development, demonstrating systematic 
+resolution of common LLM artifacts that affect 
+response reliability. 
+ 
+Metadata leakage, where internal processing information 
+appeared in responses, was completely eliminated 
+(23%→ 0%). OCR artifacts from source documents were 
+removed through preprocessing (15% → 0%). Prompt 
+leakage, where system instructions appeared in outputs, 
+was eliminated (8% → 0%). Species confusion between 
+Quality 
+Issue 
+Before 
+Optimization 
+After 
+Optimization 
+ 
+Status 
+Metadata 
+Leakage 
+ 
+23% 
+ 
+0% 
+ 
+Eliminated 
+OCR 
+Artifacts 
+ 
+15% 
+ 
+0% 
+ 
+Eliminated 
+Prompt 
+Leakage 
+ 
+8% 
+ 
+0% 
+ 
+Eliminated 
+Species 
+Confusion 
+ 
+12% 
+ 
+<2% 
+Significantly 
+Reduced 
+Hallucinate 
+d Values 
+ 
+35% 
+ 
+<5% 
+Significantly 
+Reduced 
+ 
+Page 6 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 6 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 7 ---
+similar millet names (e.g., Chena/Chenna,Barnyard/Bajra) 
+was reduced from 12% to <2% through dictionary-based 
+post-processing. Hallucinated numerical values dropped 
+from 35% to <5% through RAG grounding. 
+ 
+F. Internal Validation Results 
+Table IVI presents validation test results confirming 
+system reliability across multiple dimensions of 
+response quality and accuracy. 
+TABLE V: Internal Validation Test Results 
+ 
+Validation Test 
+Method 
+Result 
+Species Accuracy 20 identification queries 
+ 
+Nutritional Values 
+Cross-check with FSSAI 
+database 
+95% match 
+Recipe Completeness Manual review of 10 responses 
+100% correct 
+Citation 
+Accuracy
+Verify cited sources 
+exist
+100% 
+valid
+Species identification accuracy reached 95% (19/20 
+correct identifications), with the system correctly 
+distinguishing between similar-sounding varieties like 
+Chena (Proso Millet) and Chenna (cheese). Nutritional 
+values showed 95% match with FSSAI database 
+entries for major millets. Recipe completeness 
+validation confirmed 
+all 
+10 
+tested 
+responses 
+contained correct preparation steps. Citation accuracy 
+maintained 100% validity, with all cited sources 
+verified as authentic. 
+ 
+G. Analysis of Best Performing Questions 
+Table IVII lists the questions that achieved the highest 
+performance scores, identifying success patterns in the 
+RAG-enhanced system. 
+TABLE VI: Best Performing Question Analysis 
+ 
+ 
+Q.ID
+ 
+Question
+Base 
+BLEU
+RAG 
+BLEU
+ 
+Result Analysis
+ 
+ 
+ 
+12
+What soil type 
+is best for 
+Foxtail 
+Millet? 
+ 
+ 
+ 
+0.01
+ 
+ 
+ 
+1.00
+Perfect Match: 
+Retrieved exact soil 
+specifications from 
+TNAU 
+ 
+ 
+27 
+Which millet 
+is rich in 
+Lecithin? 
+ 
+ 
+0.02 
+ 
+ 
+1.00 
+Perfect Match: 
+Correctly identified 
+Foxtail Millet 
+ 
+ 
+ 
+17 
+What is the 
+seed rate for 
+sowing 
+Sorghum? 
+ 
+ 
+ 
+0.00 
+ 
+ 
+ 
+1.00 
+ 
+Exact value: RAG 
+provided precise 
+kg/hectare
+ 
+ 
+ 
+3 
+Which millet 
+has the 
+highest iron 
+content? 
+ 
+ 
+ 
+0.07 
+ 
+ 
+ 
+0.92 
+ 
+Correctly ranked 
+Barnyard Millet as 
+highest
+ 
+ 
+31 
+How is Ragi 
+Mudde 
+prepared?
+ 
+ 
+0.01 
+ 
+ 
+0.92 
+Retrieved exact 
+step-by-step 
+traditional recipe
+ 
+Several questions achieved perfect or near-perfect 
+scores (BLEU-4 = 1.00) with the RAG system, 
+demonstrating 
+the 
+effectiveness 
+of 
+grounding 
+responses in retrieved documents. Questions requiring 
+specific factual values consistently outperformed 
+procedural queries. 
+ 
+I . User Evaluation 
+ 
+A post-usage evaluation was conducted with 20 
+participants 
+including 
+agricultural 
+students, 
+researchers, and domain experts. The evaluation 
+demonstrated high satisfaction with ease of use (90%), 
+response accuracy (86%), citation usefulness (88%), 
+and overall satisfaction (88%). 92% of participants 
+indicated they would recommend the system. 
+ 
+ J. Discussion of the Results 
+ 
+The experimental results demonstrate several key 
+findings regarding the hybrid fine-tuning and RAG 
+approach: 
+1) Synergistic Effect: Neither fine-tuning nor RAG 
+alone achieves optimal performance. Fine-tuning 
+provides domain vocabulary expertise (using "Ragi" 
+instead of generic "finger millet flour"), while RAG 
+ensures factual grounding with specific numerical 
+values. The combination achieves results neither 
+method produces independently. 
+2) Category-Specific Patterns: Queries requiring 
+precise numerical values (nutrition specifications, 
+cultivation parameters) benefit most from RAG 
+retrieval. 
+Procedural 
+queries 
+(recipes, 
+pest 
+management) show slightly lower format-match 
+scores, though content accuracy remains high. 
+3) Hallucination Mitigation: The most significant 
+improvement is the reduction of hallucinated content 
+from 35% to <5%. By grounding responses in 
+retrieved documents from ICAR [15], FSSAI, and 
+ICRISAT, 
+the 
+system 
+provides 
+verifiable 
+information with source citations, addressing a 
+critical limitation of standalone LLMs. 
+4) Resource Efficiency: The QLora [17]-based 
+approach enables deployment on consumer-grade 
+GPUs (8GB VRAM), making the system practical 
+for agricultural extension services without expensive 
+cloud infrastructure. Peak VRAM usage during 
+inference is 6.2GB. 
+5) Component 
+Contributions: 
+Analysis 
+of 
+individual 
+contributions 
+reveals: 
+fine-tuning 
+contributes domain vocabulary and response style; 
+RAG provides factual accuracy and specific values; 
+DPO improves response quality and formatting; 
+post-processing handles error correction and citation 
+injection. 
+ 
+Page 7 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 7 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+
+--- PAGE 8 ---
+K . System Interface 
+Figure 2 shows the web-based chat interface of the 
+MilletsGAI system, demonstrating the category-
+based query selection and AI response display. 
+ 
+ 
+Fig.2.MilletsGAI Web Interface showing chat 
+interaction 
+Figure 3 shows the dashboard with eight category 
+cards for different millet-related queries including 
+Nutrition, 
+Cultivation, 
+Recipes, 
+Pest 
+Control, 
+Harvesting & Storage, Soil & Climate, Market 
+Information, and General Query. 
+Fig. 3. MilletsGAI Dashboard with category cards 
+IV. 
+CONCLUSION 
+The MilletsGAI system successfully demonstrates a 
+RAG-enhanced fine-tuned Meta Llama-3 [14]-8B-
+Instruct architecture for retrieving accurate, grounded 
+Indian millet advisory. By combining Retrieval-
+Augmented Generation with QLora [17] fine-tuning—
+achievable on consumer 6GB VRAM GPUs—the 
+hybrid system drastically reduces hallucination by 
+sourcing responses from verified ICAR [15], ICRISAT, 
+and FSSAI datasets covering nine millet varieties. 
+ 
+The system achieved a superior BLEU-4 of 0.3657 and 
+ROUGE-L of 0.6495, outperforming the base model by 
+21.8x and 6.6x respectively. Deployed via a user-
+friendly Next.js frontend, MilletsGAI effectively 
+balances conversational language quality with factual 
+strictness. Future development will focus on integrating 
+multi-modal crop disease identification, regional 
+language support, real-time market and weather 
+integrations, and a dedicated mobile application with 
+comprehensive farmer user studies. 
+ 
+ 
+ 
+ 
+REFERENCES 
+[1] T. Brown et al., “Language Models are Few-Shot Learners,” 
+Advances in Neural Information Processing Systems, vol. 33, 
+pp. 1877-1901, 2020. 
+[2] E. J. Hu et al., “Lora: Low-Rank Adaptation of Large Language 
+Models,” arXiv preprint arXiv:2106.09685, 2021. 
+[3] P. Lewis et al., “Retrieval-Augmented Generation for 
+Knowledge-Intensive NLP Tasks,” Advances in Neural 
+Information Processing Systems, vol. 33, pp. 9459-9474, 
+2020. 
+[4] S. Karthikeyan et al., “Agricultural Chatbots: A Review of 
+Natural Language Processing Applications in Smart 
+Farming,” Computers and Electronics in Agriculture, vol. 195, 
+106861, 2022. 
+[5] J. Trombley, “Vector Databases for Machine Learning: 
+Building Semantic Search and RAG Applications,” O’Reilly 
+Media, 2023. 
+[6] R. Rafailov et al., “Direct Preference Optimization: Your 
+Language Model is Secretly a Reward Model,” arXiv 
+preprint arXiv:2305.18290, 2023 
+[7] J. Zhou et al., “Pretrained Multimodal Large Language Model 
+Enhances Dermatological Diagnosis using SkinGPT-4,” 
+Nature Communications, vol. 15, no. 1, p. 5649, 2024. 
+[8] Kumar et al., “MedVisionLlama: Leveraging Pre- Trained 
+Large Language Model Layers to Enhance Medical Image 
+Segmentation,” arXiv preprint arXiv:2410.02458, 2024.  
+[9] Lin et al., “Automatic Detection of Oral Cancer in 
+Smartphone-Based Images Using Deep Learning for Early 
+Diagnosis,” Journal of Biomedical Optics, vol. 26, no. 8, p. 
+086007, 2021. 
+[10] Lin et al., “Automatic Detection of Oral Cancer in 
+Smartphone-Based Images Using Deep Learning for Early 
+Diagnosis,” Journal of Biomedical Optics, vol. 26, no. 8, p. 
+086007, 2021. 
+[11] Jugal et al., “Dental Caries Detection Using Faster R-CNN and 
+YOLO v3,” ITM Web of Conferences, vol. 53, p. 02005, 2023. 
+[12] s J. Wei et al., “Chain-of-Thought Prompting Elicits 
+Reasoning in Large Language Models,” Advances in Neural 
+Information Processing Systems, vol. 35, pp. 24824-24837, 
+2022. 
+[13] T. Kojima et al., “Large Language Models are Zero- Shot 
+Reasoners,” Advances in Neural Information Processing 
+Systems, vol. 35, pp. 22199-22213, 2022. 
+[14] Meta AI, “Llama 3: An Open Foundation Model,” 
+MetaAIResearch Blog, 2024 https://ai.meta.com/ blog/ met  a 
+-Llama-3 [14]. 
+[15] ICAR [15]-AICRP on Small Millets, “Millet Research Portal,” 
+http://millets.res.in/. 
+[16] APEDA [16], “Indian Millets: Export Potential and Market 
+Data,” https://apeda.gov.in/IndianMillets/. 
+[17] Vaswani et al., “Attention Is All You Need,” Advances in 
+Neural Information Processing Systems, vol. 30, 2017. 
+[18] Yang et al. (August 2025) - "AgriGPT: A Large Language 
+Model Ecosystem for Agriculture". This paper proposes a 
+"Tri-RAG" framework specifically designed to integrate 
+structured agricultural data to ensure domain-specific 
+accuracy. 
+[19] Liu et al. (February 2025) - "IPM-AgriGPT: A Specialized 
+Chinese LLM for Integrated Pest Management". This 
+discusses fine-tuning an LLM purely for pest and disease 
+diagnostics in crops. 
+[20] Wang et al. (May 2025) - "From Text to Traits: Exploring the 
+Role of LLMs in Plant Breeding". A review on how 
+foundational models are repurposed for analyzing biological 
+data and trait performance. 
+Page 8 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+Page 8 of 8 - AI Writing Submission
+Submission ID
+trn:oid:::1:3522107697
+

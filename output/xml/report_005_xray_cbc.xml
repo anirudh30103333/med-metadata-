@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_005_xray_cbc" generatedAt="2026-04-18T13:58:16.403022">
+  <PatientDemographics>
+    <PatientName dataType="text">Mohan Lal</PatientName>
+    <PatientID dataType="text">MR-2024-00455</PatientID>
+    <Age dataType="numeric" unit="years" standardUnit="years">45</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">2024-11-28</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">15.2</Hemoglobin>
+      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">11.5</WBC>
+      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">195</PlateletCount>
+      <Neutrophils unit="%" dataType="numeric" standardUnit="%" refLow="40" refHigh="70">72</Neutrophils>
+    </CBC>
+  </BloodTests>
+</MedicalReport>

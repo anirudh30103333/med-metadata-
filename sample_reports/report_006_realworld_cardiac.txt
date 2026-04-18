@@ -1,0 +1,74 @@
+APOLLO HOSPITALS
+Greams Road, Chennai - 600 006
+Tel: +91-44-2829-0200 | www.apollohospitals.com
+
+LAB REPORT — CONFIDENTIAL
+--------------------------------------------------
+Patient Name   : Venkataraman Subramaniam
+Patient ID     : APL-2025-09234
+Age / Sex      : 64 Years / Male
+Ref. Physician : Dr. K. Rajan (Cardiology, Unit III)
+Date Collected : 05-Mar-2025
+Date Reported  : 05-Mar-2025 18:42
+
+==================================================
+HAEMATOLOGY — COMPLETE BLOOD PICTURE
+==================================================
+Test                        Result    Units       Biological Reference Interval
+--------------------------------------------------
+Hb (Haemoglobin)            10.9      g/dL        13.0 – 17.0
+Haematocrit (PCV)           33.4      %           40.0 – 54.0
+T.L.C. (WBC Count)          9,200     cells/cumm  4500 – 11000
+R.B.C. Count                4.10      mill/cumm   4.50 – 6.00
+Platelets                   1,68,000  /cumm        1,50,000 – 4,00,000
+Neutrophils                 68        %           40 – 70
+Lymphocytes                 24        %           20 – 40
+Monocytes                   05        %           2 – 8
+Eosinophils                 02        %           1 – 4
+Basophils                   01        %           0 – 1
+M.C.V.                      81.5      fL          80.0 – 100.0
+M.C.H.                      26.6      pg          27.0 – 33.0
+M.C.H.C.                    32.6      g/dL        31.5 – 36.0
+E.S.R. (Westergren)         34        mm/1hr      0 – 15
+
+==================================================
+LIPID PROFILE (FASTING SAMPLE)
+==================================================
+Test                        Result    Units       Desirable Range
+--------------------------------------------------
+Total Cholesterol           218       mg/dL       < 200
+LDL-Cholesterol             141       mg/dL       < 100  (High Risk)
+HDL-Cholesterol             36        mg/dL       > 40
+Serum Triglycerides         204       mg/dL       < 150
+VLDL Cholesterol            41        mg/dL       5 – 40
+TC/HDL Ratio                6.1                   < 4.5  [RISK]
+
+==================================================
+CARDIAC MARKERS
+==================================================
+Test                        Result    Units       Reference Range
+--------------------------------------------------
+CRP (C-Reactive Protein)    14.2      mg/L        < 10   [HIGH]
+Fasting Blood Sugar (FBS)   127       mg/dL       70 – 100
+HbA1c                       7.1       %           < 5.7 (Normal), 5.7-6.4 (Pre), >6.5 (Diabetic)
+
+==================================================
+RENAL FUNCTION TEST (RFT)
+==================================================
+Test                        Result    Units       Reference Range
+--------------------------------------------------
+Serum Creatinine            1.8       mg/dL       0.6 – 1.2
+Blood Urea Nitrogen (BUN)   28        mg/dL       7 – 20
+Uric Acid                   7.2       mg/dL       3.5 – 7.2
+
+Notes by Pathologist:
+- Haemoglobin is significantly below normal — anaemia likely secondary to CKD.
+- LDL markedly elevated for a cardiac patient — statin therapy review recommended.
+- CRP elevated suggesting systemic inflammation / active cardiovascular risk.
+- FBS and HbA1c suggest poorly controlled Type-2 Diabetes.
+- Serum Creatinine elevated — Chronic Kidney Disease Stage 3 likely.
+- ESR elevated — chronic disease state suspected.
+
+Verified by: Dr. Mala Krishnaswamy, MD (Pathology)
+Report Printed: 05-Mar-2025 19:10
+==================================================

@@ -1,0 +1,104 @@
+LITERATURE SURVEY — EXISTING SYSTEMS (2024–2026)
+Project: OpenMDR Medical Metadata Pipeline
+Format: 9-column Critical Review Table (RUAS FET 2025 B.Tech template)
+
+Columns: S No | Authors | Year of Publication | Research Focus | Methods and Methodologies used | Research Findings | Conclusions drawn by authors | Limitations of Study | Critical Appraisal (by the student)
+
+================================================================================
+
+[1]
+Authors: Goel, A., Gueta, A., Gilon, O., Liu, C., Erell, S., Nguyen, L. H., et al.
+Year of Publication: 2024
+Research Focus: Zero-shot extraction of structured data from free-text oncology reports using large language models (LLaMA-2, GPT-4).
+Methods and Methodologies used: Prompt-engineered LLM pipeline with schema-constrained JSON output; evaluated against manually annotated oncology notes.
+Research Findings: GPT-4 achieved 96% field-level accuracy on tumour staging and biomarker extraction without task-specific fine-tuning.
+Conclusions drawn by authors: LLMs can replace bespoke NER models for many clinical extraction tasks when paired with structured prompts.
+Limitations of Study: Results restricted to oncology narratives; no evaluation on lab reports or radiology impressions; closed-model dependency.
+Critical Appraisal (by the student): Strong baseline for prompt-only extraction, but closed API limits deployability on private hospital data, which OpenMDR's local pipeline directly addresses.
+
+--------------------------------------------------------------------------------
+
+[2]
+Authors: Adams, L. C., Truhn, D., Busch, F., Dorfner, F., Nawabi, J., Makowski, M. R., Bressem, K. K.
+Year of Publication: 2024
+Research Focus: Leveraging GPT-4 for structuring free-text radiology reports into standardised templates.
+Methods and Methodologies used: GPT-4 with chain-of-thought prompts applied to 1,000 chest CT reports; compared to radiologist-authored structured versions.
+Research Findings: 94% agreement on findings and 88% on impressions; turnaround reduced from 4 min to 12 s per report.
+Conclusions drawn by authors: LLMs can reliably convert narrative radiology into structured, reportable fields.
+Limitations of Study: Single-institution data, English only, privacy constraints of cloud LLMs not resolved.
+Critical Appraisal (by the student): Confirms feasibility of LLM-driven structuring for radiology; motivates OpenMDR's need for an ontology layer (LOINC/SNOMED) that this study lacks.
+
+--------------------------------------------------------------------------------
+
+[3]
+Authors: Van Veen, D., Van Uden, C., Blankemeier, L., Delbrouck, J.-B., Aali, A., Bluethgen, C., et al.
+Year of Publication: 2024
+Research Focus: Adapted LLMs (RadAdapt, Med-PaLM 2) for clinical text summarisation across discharge summaries, radiology and progress notes.
+Methods and Methodologies used: Parameter-efficient fine-tuning (LoRA) on MIMIC-III and MIMIC-CXR; blinded clinician evaluation.
+Research Findings: Adapted LLMs matched or exceeded human summaries on completeness and correctness in 81% of cases.
+Conclusions drawn by authors: Domain-adapted LLMs are viable for clinical summarisation but still require human oversight.
+Limitations of Study: Focused on summarisation rather than structured extraction; no interoperability (FHIR/LOINC) output.
+Critical Appraisal (by the student): Demonstrates clinical-grade reasoning from LLMs; OpenMDR extends this line of work by emitting structured, ontology-aligned records rather than prose summaries.
+
+--------------------------------------------------------------------------------
+
+[4]
+Authors: Dorfner, F. J., Jürgensen, L., Donle, L., Al Mohamad, F., Bodenmann, S., Cleveland, M. C., et al.
+Year of Publication: 2025
+Research Focus: Benchmarking open-source vs. proprietary LLMs for radiology report information extraction.
+Methods and Methodologies used: Evaluated Llama-3-70B, Mixtral-8x22B, GPT-4o on 1,800 prostate MRI reports with a JSON-schema prompting framework.
+Research Findings: Open-weights Llama-3-70B reached within 2% of GPT-4o on PI-RADS, lesion size and location extraction.
+Conclusions drawn by authors: Open-source LLMs are now clinically competitive and preferable for privacy-sensitive deployments.
+Limitations of Study: Narrow modality (prostate MRI); schema is hand-crafted per report type; no standardised terminology mapping.
+Critical Appraisal (by the student): Directly supports OpenMDR's on-premise architecture; the absence of ontology mapping in this work is precisely the gap OpenMDR's Ontology Mapper fills.
+
+--------------------------------------------------------------------------------
+
+[5]
+Authors: Wang, J., Shi, E., Yu, S., Wu, Z., Ma, C., Dai, H., et al.
+Year of Publication: 2024
+Research Focus: Prompt engineering for ChatGPT-based extraction of laboratory values and medication lists from discharge summaries.
+Methods and Methodologies used: Few-shot prompting with self-consistency decoding; validated against i2b2 2009/2014 annotations.
+Research Findings: F1 of 0.91 on medication extraction and 0.88 on lab values; outperformed BiLSTM-CRF baselines by 6–9 points.
+Conclusions drawn by authors: Prompt design is the dominant factor in LLM-based clinical IE performance.
+Limitations of Study: No handling of units, reference ranges or LOINC mapping; English-only; no radiology coverage.
+Critical Appraisal (by the student): Establishes prompt-tuning as a cheap substitute for training data, but the lack of units/reference-range logic is exactly where OpenMDR's rule-augmented extractor is needed.
+
+--------------------------------------------------------------------------------
+
+[6]
+Authors: Hernandez Medrano, I. J., Garcia-Barragan, Á., Rodríguez-González, A., et al.
+Year of Publication: 2025
+Research Focus: End-to-end pipeline converting unstructured Spanish and English lab reports into HL7 FHIR Observation resources.
+Methods and Methodologies used: Hybrid regex + transformer (ClinicalBERT) extractor with LOINC code mapping via embedding similarity.
+Research Findings: 92.4% exact-match on analyte names, 97.1% on numeric values, 85% top-1 LOINC code accuracy.
+Conclusions drawn by authors: A hybrid symbolic-neural pipeline is currently the most reliable route to FHIR-ready lab data.
+Limitations of Study: LOINC mapping is embedding-based and occasionally confuses sibling codes; no support for free-text radiology.
+Critical Appraisal (by the student): Closest published system to OpenMDR; validates the hybrid design choice. OpenMDR improves on it by unifying lab and radiology inputs under a single DOM generator and REST server.
+
+--------------------------------------------------------------------------------
+
+[7]
+Authors: Fink, M. A., Bischoff, A., Fink, C. A., Moll, M., Kroschke, J., Dulz, L., Heußel, C. P., Kauczor, H.-U., Weber, T. F.
+Year of Publication: 2024
+Research Focus: Automated extraction of oncologic findings from free-text CT reports for tumour-board preparation.
+Methods and Methodologies used: GPT-4 with section-aware prompting; 600 reports annotated by two radiologists.
+Research Findings: Recall 0.94 and precision 0.91 for lesion measurements; saved ~45 min per tumour board.
+Conclusions drawn by authors: LLMs can be deployed as a decision-support layer that structures radiology in near real time.
+Limitations of Study: No ontology integration (RadLex/SNOMED); closed model; no provision for longitudinal patient linking.
+Critical Appraisal (by the student): Reinforces the clinical value of structured radiology output; the absence of a persistent, queryable store is precisely what OpenMDR's SQLite-backed server provides.
+
+--------------------------------------------------------------------------------
+
+[8]
+Authors: Shyr, C., Hu, Y., Harris, P. A., Xu, H.
+Year of Publication: 2024
+Research Focus: Zero-shot information extraction for rare-disease phenotyping from unstructured clinical notes.
+Methods and Methodologies used: GPT-3.5 and GPT-4 with HPO-constrained prompts; evaluated on 132 undiagnosed-disease network cases.
+Research Findings: F1 of 0.73 for phenotype concept extraction with zero task-specific training examples.
+Conclusions drawn by authors: Ontology-constrained prompting is essential to keep LLM outputs clinically usable.
+Limitations of Study: Limited to phenotype terms; performance drops on negation and uncertainty; no integration with lab or imaging data.
+Critical Appraisal (by the student): The ontology-constrained prompt idea directly motivates OpenMDR's Ontology Mapper stage, which binds extracted spans to LOINC/SNOMED before DOM generation.
+
+================================================================================
+End of Literature Survey.

@@ -1,0 +1,139 @@
+﻿
+======================================================================
+  MEDICAL METADATA EXTRACTION PIPELINE
+  Mode: Regex (Mock Mode)
+======================================================================
+
+[STEP 0] Medical Ontology
+  Leaf terms: 47
+  Aliases:    135
+
+[STEP 1] Initializing OpenMDR Store
+  Deleted existing database: C:\Users\aryan\Music\Codes\Metadata\openmdr_store.db
+  Database initialized: C:\Users\aryan\Music\Codes\Metadata\openmdr_store.db
+
+[STEP 2] Extracting metadata from reports
+  Reports directory: C:\Users\aryan\Music\Codes\Metadata\sample_reports
+
+Processing: report_001_cbc_lipid.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_002_thyroid_cbc.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_003_renal_liver_diabetes.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_004_normal_checkup.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_005_xray_cbc.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_006_realworld_cardiac.txt
+  Using regex-based extraction (mock mode)...
+
+Processing: report_007_realworld_thyroid_female.txt
+  Using regex-based extraction (mock mode)...
+  Processed 7 reports
+
+[STEP 3] Generating DOMs and storing in OpenMDR
+
+  Processing: report_001_cbc_lipid
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_001_cbc_lipid.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_001_cbc_lipid.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_001_cbc_lipid.html
+  Stored record: report_001_cbc_lipid (DB ID: 1)
+
+  Processing: report_002_thyroid_cbc
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_002_thyroid_cbc.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_002_thyroid_cbc.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_002_thyroid_cbc.html
+  Stored record: report_002_thyroid_cbc (DB ID: 2)
+
+  Processing: report_003_renal_liver_diabetes
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_003_renal_liver_diabetes.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_003_renal_liver_diabetes.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_003_renal_liver_diabetes.html
+  Stored record: report_003_renal_liver_diabetes (DB ID: 3)
+
+  Processing: report_004_normal_checkup
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_004_normal_checkup.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_004_normal_checkup.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_004_normal_checkup.html
+  Stored record: report_004_normal_checkup (DB ID: 4)
+
+  Processing: report_005_xray_cbc
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_005_xray_cbc.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_005_xray_cbc.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_005_xray_cbc.html
+  Stored record: report_005_xray_cbc (DB ID: 5)
+
+  Processing: report_006_realworld_cardiac
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_006_realworld_cardiac.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_006_realworld_cardiac.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_006_realworld_cardiac.html
+  Stored record: report_006_realworld_cardiac (DB ID: 6)
+
+  Processing: report_007_realworld_thyroid_female
+  Saved XML: C:\Users\aryan\Music\Codes\Metadata\output\xml\report_007_realworld_thyroid_female.xml
+  Saved JSON: C:\Users\aryan\Music\Codes\Metadata\output\json\report_007_realworld_thyroid_female.json
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\html\report_007_realworld_thyroid_female.html
+  Stored record: report_007_realworld_thyroid_female (DB ID: 7)
+
+============================================================
+  OpenMDR Store ΓÇö 7 records
+============================================================
+  report_001_cbc_lipid           | Ramesh Kumar         | Age:   52 |   Male
+  report_002_thyroid_cbc         | Sunita Devi          | Age:   34 | Female
+  report_003_renal_liver_diabetes | Ahmed Khan           | Age:   67 |   Male
+  report_004_normal_checkup      | Priya Nair           | Age:   28 | Female
+  report_005_xray_cbc            | Mohan Lal            | Age:   45 |   Male
+  report_006_realworld_cardiac   | Venkataraman Subramaniam | Age:  N/A |    N/A
+  report_007_realworld_thyroid_female |                      | Age:  N/A |    N/A
+
+======================================================================
+  DEMO SEARCHES
+======================================================================
+
+  Query: All patients with Hemoglobin < 13
+    - Ramesh Kumar         (ID: report_001_cbc_lipid) Age: 52 Gender: Male | Value: 12.8 g/dL
+    - Sunita Devi          (ID: report_002_thyroid_cbc) Age: 34 Gender: Female | Value: 10.2 g/dL
+    - Ahmed Khan           (ID: report_003_renal_liver_diabetes) Age: 67 Gender: Male | Value: 11.5 g/dL
+    - Venkataraman Subramaniam (ID: report_006_realworld_cardiac) Age: None Gender:  | Value: 10.9 g/dL
+    -                      (ID: report_007_realworld_thyroid_female) Age: None Gender:  | Value: 11.2 g/dL
+
+  Query: All female patients
+    - Sunita Devi          (ID: report_002_thyroid_cbc) Age: 34 Gender: Female
+    - Priya Nair           (ID: report_004_normal_checkup) Age: 28 Gender: Female
+
+  Query: Patients with LDL > 100
+    - Ramesh Kumar         (ID: report_001_cbc_lipid) Age: 52 Gender: Male | Value: 162.0 mg/dL
+    - Venkataraman Subramaniam (ID: report_006_realworld_cardiac) Age: None Gender:  | Value: 141.0 mg/dL
+    -                      (ID: report_007_realworld_thyroid_female) Age: None Gender:  | Value: 118.0 mg/dL
+
+  Query: Patients with elevated Creatinine (> 1.2)
+    - Ahmed Khan           (ID: report_003_renal_liver_diabetes) Age: 67 Gender: Male | Value: 2.4 mg/dL
+    - Venkataraman Subramaniam (ID: report_006_realworld_cardiac) Age: None Gender:  | Value: 1.8 mg/dL
+
+  Query: Male patients aged 40-70
+    - Ramesh Kumar         (ID: report_001_cbc_lipid) Age: 52 Gender: Male
+    - Ahmed Khan           (ID: report_003_renal_liver_diabetes) Age: 67 Gender: Male
+    - Mohan Lal            (ID: report_005_xray_cbc) Age: 45 Gender: Male
+
+  Query: Patients with high Fasting Glucose (> 110)
+    - Ahmed Khan           (ID: report_003_renal_liver_diabetes) Age: 67 Gender: Male | Value: 186.0 mg/dL
+    - Venkataraman Subramaniam (ID: report_006_realworld_cardiac) Age: None Gender:  | Value: 127.0 mg/dL
+
+  Matching records found for 6 / 6 queries
+
+======================================================================
+  PIPELINE COMPLETE
+======================================================================
+  Reports processed:  7
+  Records stored:     7
+  XML files:          C:\Users\aryan\Music\Codes\Metadata\output\xml
+  JSON files:         C:\Users\aryan\Music\Codes\Metadata\output\json
+  HTML files:         C:\Users\aryan\Music\Codes\Metadata\output\html
+  Database:           C:\Users\aryan\Music\Codes\Metadata\openmdr_store.db
+

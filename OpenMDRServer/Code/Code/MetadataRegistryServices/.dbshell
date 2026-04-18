@@ -1,0 +1,14 @@
+show databases;
+use ACL db
+show databases;
+use ACL;
+db.acls.find({}).pretty();
+db.users.find({}).pretty();
+use ACl;
+db.groups.find({});
+use ACL;
+show collections
+show databases;
+use MDR;
+show collections;
+db.groups.find({});

@@ -1,0 +1,90 @@
+{
+  "MedicalReport": {
+    "@attributes": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "report_005_xray_cbc",
+      "generatedAt": "2026-04-18T13:58:39.037962"
+    },
+    "PatientDemographics": {
+      "PatientName": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Mohan Lal"
+      },
+      "PatientID": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "MR-2024-00455"
+      },
+      "Age": {
+        "@attributes": {
+          "dataType": "numeric",
+          "unit": "years",
+          "standardUnit": "years"
+        },
+        "@value": 45
+      },
+      "Gender": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Male"
+      },
+      "DateOfReport": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "2024-11-28"
+      }
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow_male": "13.0",
+            "refHigh_male": "17.0",
+            "refLow_female": "12.0",
+            "refHigh_female": "15.5"
+          },
+          "@value": 15.2
+        },
+        "WBC": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "4.5",
+            "refHigh": "11.0"
+          },
+          "@value": 11.5
+        },
+        "PlateletCount": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "150",
+            "refHigh": "400"
+          },
+          "@value": 195
+        },
+        "Neutrophils": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "40",
+            "refHigh": "70"
+          },
+          "@value": 72
+        }
+      }
+    }
+  }
+}

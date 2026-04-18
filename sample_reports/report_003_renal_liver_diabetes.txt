@@ -1,0 +1,48 @@
+PATIENT INFORMATION
+--------------------
+Patient Name: Ahmed Khan
+Patient ID: MR-2024-00089
+Age: 67
+Gender: Male
+Date of Report: 2024-10-22
+Referring Physician: Dr. Rajesh Gupta
+
+RENAL FUNCTION TEST
+-----------------------------
+Test                     Result      Unit        Reference Range
+Creatinine               2.4         mg/dL       0.6 - 1.2
+BUN                      38          mg/dL       7 - 20
+Uric Acid                8.9         mg/dL       3.0 - 7.0
+
+LIVER FUNCTION TEST
+-----------------------------
+Test                     Result      Unit        Reference Range
+ALT (SGPT)               28          U/L         7 - 56
+AST (SGOT)               32          U/L         10 - 40
+Alkaline Phosphatase     92          U/L         44 - 147
+Total Bilirubin          0.8         mg/dL       0.1 - 1.2
+Albumin                  3.2         g/dL        3.5 - 5.5
+
+DIABETES PANEL
+-----------------------------
+Test                     Result      Unit        Reference Range
+Fasting Glucose          186         mg/dL       70 - 100
+HbA1c                    8.2         %           4.0 - 5.6
+Postprandial Glucose     264         mg/dL       70 - 140
+
+COMPLETE BLOOD COUNT (CBC) - Summary
+-----------------------------
+Hemoglobin               11.5        g/dL        13.0 - 17.0
+WBC                      9.8         x10^3/uL    4.5 - 11.0
+Platelet Count           175         x10^3/uL    150 - 400
+Creatinine               2.4         mg/dL       0.6 - 1.2
+
+NOTES:
+- Creatinine and BUN significantly elevated — impaired renal function.
+- Fasting glucose and HbA1c markedly elevated — poorly controlled diabetes.
+- Albumin slightly low — may indicate chronic disease.
+- Hemoglobin low for males — anemia of chronic disease.
+- Liver enzymes within normal limits.
+
+Signed: Dr. Sanjay Verma, MD (Pathology)
+Lab: Max Diagnostics, Delhi

@@ -1,0 +1,113 @@
+﻿
+==============================================================
+  MEDICAL METADATA PIPELINE - TEST SUITE
+==============================================================
+
+============================================================
+  TEST 1: Medical Ontology
+============================================================
+  [PASS] Ontology tree exists
+  [PASS] Root is MedicalReport
+  [PASS] Has BloodTests
+  [PASS] Has RadiologyTests
+  [PASS] Has PatientDemographics
+  [PASS] Alias 'hemoglobin' resolves
+  [PASS] Alias 'HgB' resolves to Hemoglobin
+  [PASS] Alias 'ldl' resolves to LDL
+  [PASS] Alias 'x-ray' resolves to XRay
+  [PASS] Alias 'tsh' resolves to TSH
+  [PASS] Has leaf terms (47 found)
+
+============================================================
+  TEST 2: Report Extraction (Mock Mode)
+============================================================
+
+Processing: report_001_cbc_lipid.txt
+  Using regex-based extraction (mock mode)...
+  [PASS] Extraction returns data
+  [PASS] Has patient_info
+  [PASS] Has blood_tests
+  [PASS] Patient name extracted
+  [PASS] Patient age extracted
+  [PASS] Patient gender extracted
+  [PASS] Blood tests extracted (19 found)
+  [PASS] Hemoglobin value = 12.8
+
+Processing: report_002_thyroid_cbc.txt
+  Using regex-based extraction (mock mode)...
+  [PASS] Report 002 extracted
+  [PASS] Report 002 patient is female
+
+Processing: report_005_xray_cbc.txt
+  Using regex-based extraction (mock mode)...
+  [PASS] Report 005 has radiology data
+
+============================================================
+  TEST 3: DOM Generation
+============================================================
+  [PASS] Ontology mapping produces results
+  [PASS] Mapped 9 items
+  [PASS] DOM root is MedicalReport
+  [PASS] DOM has reportId attribute
+  [PASS] XML string is non-empty
+  [PASS] XML contains MedicalReport tag
+  [PASS] XML contains Hemoglobin
+  [PASS] XML is well-formed
+  [PASS] JSON dict is non-empty
+
+============================================================
+  TEST 4: OpenMDR Store & Search
+============================================================
+  Deleted existing database: C:\Users\aryan\Music\Codes\Metadata\openmdr_store.db
+  Database initialized: C:\Users\aryan\Music\Codes\Metadata\openmdr_store.db
+  [PASS] Found 5 sample reports
+
+Processing: report_001_cbc_lipid.txt
+  Using regex-based extraction (mock mode)...
+  Stored record: report_001_cbc_lipid (DB ID: 1)
+
+Processing: report_002_thyroid_cbc.txt
+  Using regex-based extraction (mock mode)...
+  Stored record: report_002_thyroid_cbc (DB ID: 2)
+
+Processing: report_003_renal_liver_diabetes.txt
+  Using regex-based extraction (mock mode)...
+  Stored record: report_003_renal_liver_diabetes (DB ID: 3)
+
+Processing: report_004_normal_checkup.txt
+  Using regex-based extraction (mock mode)...
+  Stored record: report_004_normal_checkup (DB ID: 4)
+
+Processing: report_005_xray_cbc.txt
+  Using regex-based extraction (mock mode)...
+  Stored record: report_005_xray_cbc (DB ID: 5)
+  [PASS] All reports stored (5 records)
+  [PASS] Can read record by ID
+  [PASS] Record has patient name
+  [PASS] Record has values (25 values)
+  [PASS] Search 'Hemoglobin < 13': 3 results
+  [PASS] Search 'Female patients': 2 results
+  [PASS] Search 'LDL > 100': 1 results
+  [PASS] Search 'Male, age 40-70': 3 results
+  [PASS] Delete record works
+  [PASS] Deleted record is gone
+  [PASS] Record count decreased after delete
+
+============================================================
+  TEST 5: HTML Output for Visual Verification
+============================================================
+
+Processing: report_001_cbc_lipid.txt
+  Using regex-based extraction (mock mode)...
+  Saved HTML: C:\Users\aryan\Music\Codes\Metadata\output\test_html\test_report.html
+  [PASS] HTML file created
+  [PASS] HTML file is non-empty
+  [PASS] HTML contains patient data
+  [PASS] HTML has styling
+
+  -> Open C:\Users\aryan\Music\Codes\Metadata\output\test_html\test_report.html in a browser to visually verify
+
+============================================================
+  TEST RESULTS: 47/47 passed, 0 failed
+============================================================
+  ALL TESTS PASSED!

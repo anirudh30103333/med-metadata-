@@ -1,0 +1,91 @@
+{
+  "MedicalReport": {
+    "@attributes": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "TEST-001",
+      "generatedAt": "2026-04-18T13:58:38.660834"
+    },
+    "PatientDemographics": {
+      "PatientName": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Test Patient"
+      },
+      "PatientID": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "TP-001"
+      },
+      "Age": {
+        "@attributes": {
+          "dataType": "numeric",
+          "unit": "years",
+          "standardUnit": "years"
+        },
+        "@value": 45
+      },
+      "Gender": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Male"
+      },
+      "DateOfReport": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "2024-11-15"
+      }
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow_male": "13.0",
+            "refHigh_male": "17.0",
+            "refLow_female": "12.0",
+            "refHigh_female": "15.5"
+          },
+          "@value": 12.8
+        },
+        "WBC": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "4.5",
+            "refHigh": "11.0"
+          },
+          "@value": 7.2
+        }
+      },
+      "LipidProfile": {
+        "LDL": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0",
+            "refHigh": "100"
+          },
+          "@value": 162
+        },
+        "HDL": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "40"
+          },
+          "@value": 38
+        }
+      }
+    }
+  }
+}

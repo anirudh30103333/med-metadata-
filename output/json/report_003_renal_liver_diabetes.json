@@ -1,0 +1,196 @@
+{
+  "MedicalReport": {
+    "@attributes": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "report_003_renal_liver_diabetes",
+      "generatedAt": "2026-04-18T13:58:16.380621"
+    },
+    "PatientDemographics": {
+      "PatientName": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Ahmed Khan"
+      },
+      "PatientID": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "MR-2024-00089"
+      },
+      "Age": {
+        "@attributes": {
+          "dataType": "numeric",
+          "unit": "years",
+          "standardUnit": "years"
+        },
+        "@value": 67
+      },
+      "Gender": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Male"
+      },
+      "DateOfReport": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "2024-10-22"
+      }
+    },
+    "BloodTests": {
+      "RenalPanel": {
+        "Creatinine": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0.6",
+            "refHigh": "1.2"
+          },
+          "@value": 2.4
+        },
+        "BUN": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "7",
+            "refHigh": "20"
+          },
+          "@value": 38
+        },
+        "UricAcid": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "3.0",
+            "refHigh": "7.0"
+          },
+          "@value": 8.9
+        }
+      },
+      "LiverPanel": {
+        "ALT": {
+          "@attributes": {
+            "unit": "U/L",
+            "dataType": "numeric",
+            "standardUnit": "U/L",
+            "refLow": "7",
+            "refHigh": "56"
+          },
+          "@value": 28
+        },
+        "AST": {
+          "@attributes": {
+            "unit": "U/L",
+            "dataType": "numeric",
+            "standardUnit": "U/L",
+            "refLow": "10",
+            "refHigh": "40"
+          },
+          "@value": 32
+        },
+        "AlkalinePhosphatase": {
+          "@attributes": {
+            "unit": "U/L",
+            "dataType": "numeric",
+            "standardUnit": "U/L",
+            "refLow": "44",
+            "refHigh": "147"
+          },
+          "@value": 92
+        },
+        "TotalBilirubin": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0.1",
+            "refHigh": "1.2"
+          },
+          "@value": 0.8
+        },
+        "Albumin": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow": "3.5",
+            "refHigh": "5.5"
+          },
+          "@value": 3.2
+        }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "70",
+            "refHigh": "100"
+          },
+          "@value": 186
+        },
+        "HbA1c": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "4.0",
+            "refHigh": "5.6"
+          },
+          "@value": 8.2
+        },
+        "PostprandialGlucose": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "70",
+            "refHigh": "140"
+          },
+          "@value": 264
+        }
+      },
+      "CBC": {
+        "Hemoglobin": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow_male": "13.0",
+            "refHigh_male": "17.0",
+            "refLow_female": "12.0",
+            "refHigh_female": "15.5"
+          },
+          "@value": 11.5
+        },
+        "WBC": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "4.5",
+            "refHigh": "11.0"
+          },
+          "@value": 9.8
+        },
+        "PlateletCount": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "150",
+            "refHigh": "400"
+          },
+          "@value": 175
+        }
+      }
+    }
+  }
+}

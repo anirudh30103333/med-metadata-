@@ -1,0 +1,305 @@
+{
+  "MedicalReport": {
+    "@attributes": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "report_006_realworld_cardiac",
+      "generatedAt": "2026-04-18T13:58:16.413023"
+    },
+    "PatientDemographics": {
+      "PatientName": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Venkataraman Subramaniam"
+      },
+      "PatientID": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "APL-2025-09234"
+      },
+      "Age": {
+        "@attributes": {
+          "dataType": "numeric",
+          "unit": "years",
+          "standardUnit": "years"
+        },
+        "@value": 64
+      },
+      "Gender": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "Male"
+      },
+      "DateOfReport": {
+        "@attributes": {
+          "dataType": "text"
+        },
+        "@value": "05-Mar-2025"
+      }
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow_male": "13.0",
+            "refHigh_male": "17.0",
+            "refLow_female": "12.0",
+            "refHigh_female": "15.5"
+          },
+          "@value": 10.9
+        },
+        "Hematocrit": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "36.0",
+            "refHigh": "54.0"
+          },
+          "@value": 33.4
+        },
+        "WBC": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "4.5",
+            "refHigh": "11.0"
+          },
+          "@value": 9.2
+        },
+        "RBC": {
+          "@attributes": {
+            "unit": "x10^6/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^6/uL",
+            "refLow": "4.0",
+            "refHigh": "6.0"
+          },
+          "@value": 4.1
+        },
+        "PlateletCount": {
+          "@attributes": {
+            "unit": "x10^3/uL",
+            "dataType": "numeric",
+            "standardUnit": "x10^3/uL",
+            "refLow": "150",
+            "refHigh": "400"
+          },
+          "@value": 168
+        },
+        "Neutrophils": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "40",
+            "refHigh": "70"
+          },
+          "@value": 68
+        },
+        "Lymphocytes": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "20",
+            "refHigh": "40"
+          },
+          "@value": 24
+        },
+        "Monocytes": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "2",
+            "refHigh": "8"
+          },
+          "@value": 5
+        },
+        "Eosinophils": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "1",
+            "refHigh": "4"
+          },
+          "@value": 2
+        },
+        "Basophils": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "0",
+            "refHigh": "1"
+          },
+          "@value": 1
+        },
+        "MCV": {
+          "@attributes": {
+            "unit": "fL",
+            "dataType": "numeric",
+            "standardUnit": "fL",
+            "refLow": "80",
+            "refHigh": "100"
+          },
+          "@value": 81.5
+        },
+        "MCH": {
+          "@attributes": {
+            "unit": "pg",
+            "dataType": "numeric",
+            "standardUnit": "pg",
+            "refLow": "27",
+            "refHigh": "33"
+          },
+          "@value": 26.6
+        },
+        "MCHC": {
+          "@attributes": {
+            "unit": "g/dL",
+            "dataType": "numeric",
+            "standardUnit": "g/dL",
+            "refLow": "32",
+            "refHigh": "36"
+          },
+          "@value": 32.6
+        },
+        "ESR": {
+          "@attributes": {
+            "unit": "mm/hr",
+            "dataType": "numeric",
+            "standardUnit": "mm/hr",
+            "refLow": "0",
+            "refHigh": "20"
+          },
+          "@value": 34
+        }
+      },
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0",
+            "refHigh": "200"
+          },
+          "@value": 218
+        },
+        "LDL": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0",
+            "refHigh": "100"
+          },
+          "@value": 141
+        },
+        "HDL": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "40"
+          },
+          "@value": 36
+        },
+        "Triglycerides": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0",
+            "refHigh": "150"
+          },
+          "@value": 204
+        },
+        "VLDL": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "5",
+            "refHigh": "40"
+          },
+          "@value": 41
+        }
+      },
+      "CRP": {
+        "@attributes": {
+          "unit": "mg/L",
+          "dataType": "numeric",
+          "standardUnit": "mg/L",
+          "refLow": "0",
+          "refHigh": "10"
+        },
+        "@value": 14.2
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "70",
+            "refHigh": "100"
+          },
+          "@value": 127
+        },
+        "HbA1c": {
+          "@attributes": {
+            "unit": "%",
+            "dataType": "numeric",
+            "standardUnit": "%",
+            "refLow": "4.0",
+            "refHigh": "5.6"
+          },
+          "@value": 7.1
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "0.6",
+            "refHigh": "1.2"
+          },
+          "@value": 1.8
+        },
+        "BUN": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "7",
+            "refHigh": "20"
+          },
+          "@value": 28
+        },
+        "UricAcid": {
+          "@attributes": {
+            "unit": "mg/dL",
+            "dataType": "numeric",
+            "standardUnit": "mg/dL",
+            "refLow": "3.0",
+            "refHigh": "7.0"
+          },
+          "@value": 7.2
+        }
+      }
+    }
+  }
+}

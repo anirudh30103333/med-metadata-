@@ -1,0 +1,63 @@
+FORTIS HOSPITALS
+Cunningham Road, Bengaluru - 560 052
+NABL Accredited Lab
+
+PATIENT LAB REPORT
+--------------------------------------------------
+Patient     : Mrs. Kavitha Reddy
+Pt. ID      : FH-BLR-44291
+Age / Sex   : 38 Yrs / Female
+Ward/OPD    : OPD — Endocrinology
+Coll. Date  : 18-Jan-2025
+Rep. Date   : 19-Jan-2025
+
+==================================================
+THYROID FUNCTION TESTS (TFT)
+==================================================
+Parameter                   Value       Unit        Normal Range
+--------------------------------------------------
+Serum TSH                   9.82        µIU/mL      0.35 – 4.94
+Serum T3 (Total)            68          ng/dL       80 – 200
+Serum T4 (Total)            4.8         µg/dL       5.0 – 12.0
+Free T3 (FT3)               2.1         pg/mL       2.0 – 4.4
+Free T4 (FT4)               0.62        ng/dL       0.80 – 1.76
+
+Interpretation: TSH markedly elevated, T3 and T4 low — consistent with Primary Hypothyroidism.
+
+==================================================
+CBC — COMPLETE BLOOD COUNT
+==================================================
+Parameter                   Value       Unit        Normal Range
+--------------------------------------------------
+Haemoglobin (Hb)            11.2        g/dL        12.0 – 15.5
+PCV / Haematocrit           35.1        %           36.0 – 46.0
+WBC (TLC)                   7,400       /cumm       4000 – 11000
+RBC Count                   4.0         mill/cumm   3.80 – 5.20
+Platelet Count              2,30,000    /cumm       1,50,000 – 4,00,000
+Differential Count:
+  Neutrophils               58          %           40 – 70
+  Lymphocytes               34          %           20 – 40
+  Monocytes                 04          %           02 – 08
+  Eosinophils               03          %           01 – 06
+  Basophils                 01          %           00 – 01
+MCV                         87.8        fL          80 – 100
+MCH                         28.0        pg          27 – 33
+MCHC                        31.9        g/dL        31.5 – 36.0
+ESR (1 Hr)                  28          mm          0 – 20
+
+==================================================
+LIPID PROFILE
+==================================================
+Parameter                   Value       Unit        Reference
+--------------------------------------------------
+Total Cholesterol           196         mg/dL       < 200
+LDL Cholesterol             118         mg/dL       < 130
+HDL Cholesterol             44          mg/dL       > 40
+Serum Triglycerides         170         mg/dL       < 150
+VLDL                        34          mg/dL       < 40
+
+Note: Mild hypertriglyceridemia noted. Lipid abnormalities common in hypothyroidism.
+
+Verified By : Dr. Prashant Iyer MD (Pathology)
+Ref. Doctor : Dr. Sunanda Rao MBBS, MD (Endocrinology)
+Date        : 19-Jan-2025

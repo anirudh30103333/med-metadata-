@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="TEST-001" generatedAt="2026-04-18T13:58:38.660834">
+  <PatientDemographics>
+    <PatientName dataType="text">Test Patient</PatientName>
+    <PatientID dataType="text">TP-001</PatientID>
+    <Age dataType="numeric" unit="years" standardUnit="years">45</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">2024-11-15</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">12.8</Hemoglobin>
+      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">7.2</WBC>
+    </CBC>
+    <LipidProfile>
+      <LDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="100">162</LDL>
+      <HDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="40">38</HDL>
+    </LipidProfile>
+  </BloodTests>
+</MedicalReport>

@@ -1,0 +1,172 @@
+# The Ultimate Zero-to-Hero Guide to the Medical Metadata System
+
+Welcome! If you are completely non-technical, new to this project, or just need to understand what this massive system actually does, you are in exactly the right place. 
+
+Think of this document as your user manual. We will break down every single piece of this system using simple analogies, step-by-step examples, and zero complex jargon.
+
+---
+
+## Table of Contents
+
+1. [Chapter 1: What Is This Project and Why Does It Exist?](#chapter-1-what-is-this-project-and-why-does-it-exist)
+2. [Chapter 2: The Core Problem: Messy Human Doctors](#chapter-2-the-core-problem-messy-human-doctors)
+3. [Chapter 3: The "Reader" (The Extraction Engine)](#chapter-3-the-reader-the-extraction-engine)
+4. [Chapter 4: The "Translator" (The Medical Dictionary / Ontology)](#chapter-4-the-translator-the-medical-dictionary--ontology)
+5. [Chapter 5: The "File Cabinet" (DOM & OpenMDR Server)](#chapter-5-the-file-cabinet-dom--openmdr-server)
+6. [Chapter 6: The "Alarm Bell" (Abnormal Value Detection)](#chapter-6-the-alarm-bell-abnormal-value-detection)
+7. [Chapter 7: How to Use the System (Step-by-Step Daily Guide)](#chapter-7-how-to-use-the-system-step-by-step-daily-guide)
+8. [Chapter 8: Troubleshooting & Frequently Asked Questions](#chapter-8-troubleshooting--frequently-asked-questions)
+
+---
+
+## Chapter 1: What Is This Project and Why Does It Exist?
+
+Imagine checking into a hospital. Every time you get a blood test or an X-ray, the hospital generates a paper or digital report. 
+
+Now, imagine a researcher wants to find "all female patients over 40 with low hemoglobin." If all those reports are just typed text documents, doctors have to manually read thousands of pages to find the right patients. It would take weeks.
+
+**This project is a high-tech robotic librarian for medical reports.** 
+
+It takes messy, normal typed text that doctors write, reads it, understands what it means, translates it into a strict computer language, and stores it neatly in a database. Once it's in the database, you can search thousands of records in one second.
+
+### The 4 Step Process:
+1. **Read it:** The system reads the plain text medical report.
+2. **Translate it:** It figures out that "Hb" means "Hemoglobin".
+3. **Structure it:** It turns the text into an organized spreadsheet-like format.
+4. **Store & Alarm:** It saves it securely and flags any dangerously bad test results automatically.
+
+---
+
+## Chapter 2: The Core Problem: Messy Human Doctors
+
+Computers like things perfect. Humans are messy.
+
+When a doctor writes a report, they might write:
+*   `Hemoglobin: 12.5`
+*   `Hb - 12.5`
+*   `HGB level is 12.5`
+
+To a human, those all mean the exact same thing. To a standard computer, those look like three entirely different, unrelated tests. 
+
+We had to build a system that is "smart" enough to read through typos, different hospital formats, missing information, and weirdly spaced text, and still pull out the correct medical data every time without crashing.
+
+---
+
+## Chapter 3: The "Reader" (The Extraction Engine)
+
+The first part of our system is located in the file `inference_pipeline.py`. Think of this as a pair of smart reading glasses.
+
+When you feed a text file (like `report_001_cbc_lipid.txt`) into the system, the Reader scans it.
+
+**How does it work?**
+It uses something called **"Regex"** (Regular Expressions). Imagine Regex as a highly specific word-search puzzle solver. We gave the computer rules like:
+> *"Look for the word Hemoglobin. Sometimes it's spelled HGB. After that word, look for a number. Sometimes there are spaces, sometimes there aren't. After the number, look for a unit like g/dL."*
+
+**What you see as the user:**
+1. You drag a messy text folder into the `sample_reports` folder.
+2. You run the program.
+3. The Reader automatically rips out the patient's demographics (Name, Age, Gender) and separates all the messy lab tests into neat, organized lists. 
+
+---
+
+## Chapter 4: The "Translator" (The Medical Dictionary / Ontology)
+
+Once the Reader finds the data, it hands it over to the Translator, located in `medical_ontology.py`.
+
+In the medical world, a "Medical Ontology" is just a fancy word for a dictionary that maps out how different medical concepts relate to each other. 
+
+**The Alias Problem:**
+Remember when we said doctors write "Hb", "HGB", or "Hemoglobin"? The Translator’s job is to standardise this. 
+We built an "Alias List." It sits in the code and says:
+*   *"If you see 'Hb', map it to 'Hemoglobin'."*
+*   *"If you see 'Sugar', map it to 'Glucose'."*
+*   *"If you see 'SGPT', map it to 'ALT'."*
+
+**The Family Tree:**
+The Translator also knows how tests relate to each other, like a family tree:
+*   `BloodTests` is the grandparent.
+*   `CBC` (Complete Blood Count) is the parent.
+*   `Hemoglobin` is the child.
+
+Because it knows this family tree, a researcher can later ask the system: "Show me all patients who had *any* type of Complete Blood Count test run," and the system knows to look for Hemoglobin, WBC, RBC, etc.
+
+---
+
+## Chapter 5: The "File Cabinet" (DOM & OpenMDR Server)
+
+Now that the data is neatly extracted and standardized, it needs to be organized perfectly for the computer to save it forever.
+
+### The DOM Generator
+Located in `dom_generator.py`. "DOM" stands for Document Object Model. 
+Think of the DOM as a strict filing system. It takes the text and converts it into computer code formats called **XML** and **JSON**. 
+Why? Because other hospital software systems, mobile apps, and big data servers usually only speak XML or JSON. By saving our data in this format, your system can "talk" to any hospital in the world.
+
+### The OpenMDR Server
+Located in `openmdr_server.py`. This is the supreme filing cabinet. 
+We built a local database using something called "SQLite". When the pipeline runs, it connects to this database and securely locks the patient data inside. 
+
+Because it acts as a "Server," it means you can have a front-end dashboard (like a modern website) connect to it over the internet to securely request patient files.
+
+---
+
+## Chapter 6: The "Alarm Bell" (Abnormal Value Detection)
+
+This is one of the most powerful features of the pipeline.
+
+Every medical test has a "Normal Range." For example, the normal range for Hemoglobin in men is generally 13.0 to 17.0 g/dL.
+
+Because our "Translator" (the ontology) is so smart, we programmed the exact medical reference ranges for dozens of tests straight into the dictionary. Even better, we programmed it to care about **gender**. It knows that what is normal for a 40-year-old male might be dangerously low for a 40-year-old female.
+
+**How it works in practice:**
+1. The Reader extracts: `Patient Name: John, Gender: Male, Hemoglobin: 10.0`
+2. The system checks the dictionary for Male Hemoglobin (13-17).
+3. The system sees 10.0 is lower than 13.
+4. The system automatically slaps a giant red **"ABNORMAL"** flag on John's file.
+
+When doctors look at the database later, they can instantly filter by "Abnormal" and find the sickest patients first, without reading a single piece of paper.
+
+---
+
+## Chapter 7: How to Use the System (Step-by-Step Daily Guide)
+
+Alright, enough theory. How do you actually use this thing? Here is exactly what you do on a daily basis.
+
+### Goal 1: I want to process new patient reports!
+1. Get the raw text files from the doctors.
+2. Place all those `.txt` files into the folder named `sample_reports`.
+3. Open your computer terminal (Command Prompt or PowerShell).
+4. Type the following command and hit Enter:
+   `python main.py`
+5. Watch the magic happen. The screen will tell you exactly how many reports it read, how many it stored, and if it found any abnormal, dangerous values.
+
+### Goal 2: I want to do Research and Search the Database!
+1. In your terminal, type:
+   `python main.py --validate`
+2. This runs a test search. It proves the system can find "All patients with Hemoglobin < 13" or "All female patients."
+
+### Goal 3: I want to turn on the "Server" so the web dashboard can connect!
+1. In your terminal, type:
+   `python main.py --serve`
+2. The terminal will say `Running on http://127.0.0.1:5000`. 
+3. This means your computer is now actively broadcasting the database to local web browsers. Do not close this terminal window until you are done!
+
+---
+
+## Chapter 8: Troubleshooting & Frequently Asked Questions
+
+**Q: I ran the pipeline, and it said "0 reports processed." What happened?**
+A: You probably placed your text files in the wrong folder. Make sure the `.txt` files are directly inside the `sample_reports` folder, not hidden in a subfolder.
+
+**Q: A doctor typed `T-3 levels` instead of `T3`. Will the system crash?**
+A: No! The system ignores weird spaces or dashes. The "Reader" uses smart text scanning. Even if it gets completely confused by a typo it has never seen, it will simply flag that one specific line as "Unknown" rather than crashing the whole program.
+
+**Q: I searched for a patient, but their Hemoglobin 10.0 didn't flag as Abnormal!**
+A: Make sure the patient has a Gender listed in their report (Male/Female). Different blood tests rely on gender ranges. *Note: As of the recent update, the system is now smart enough to flag 10.0 as abnormal even if it doesn't know the gender, because it knows 10.0 is too low for literally any human being.*
+
+**Q: How do I clear the database and start over?**
+A: If you made mistakes and want to wipe the slate clean, simply run:
+`python main.py --reset`
+This will safely erase the database. Just remember, it really deletes it!
+
+---
+*(End of Manual)*

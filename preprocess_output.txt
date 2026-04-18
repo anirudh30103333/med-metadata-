@@ -1,0 +1,80 @@
+============================================================
+  PHASE 0 � DATASET VALIDATION
+============================================================
+
+[1] Loading: C:\Users\admin\Downloads\archive\mtsamples.csv
+    Shape   : 4999 rows x 5 columns
+    Columns : ['description', 'medical_specialty', 'sample_name', 'transcription', 'keywords']
+
+[2] Null / Empty Analysis
+    description                              nulls:     0  (0.0%)
+    medical_specialty                        nulls:     0  (0.0%)
+    sample_name                              nulls:     0  (0.0%)
+    transcription                            nulls:    33  (0.7%)
+    keywords                                 nulls:  1068  (21.4%)
+
+[3] Medical Specialties in Dataset
+    Total unique specialties: 40
+
+    Top 15 specialties:
+     1103   Surgery
+      516   Consult - History and Phy.
+      372   Cardiovascular / Pulmonary [<<] relevant
+      355   Orthopedic
+      273   Radiology
+      259   General Medicine [<<] relevant
+      230   Gastroenterology [<<] relevant
+      223   Neurology [<<] relevant
+      166   SOAP / Chart / Progress Notes [<<] relevant
+      160   Obstetrics / Gynecology
+      158   Urology [<<] relevant
+      108   Discharge Summary [<<] relevant
+       98   ENT - Otolaryngology
+       94   Neurosurgery
+       90   Hematology - Oncology [<<] relevant
+
+[4] Sample Raw Transcription (first non-null)
+    --------------------------------------------------------
+    SUBJECTIVE:,  This 23-year-old white female presents with complaint of allergies.  She used to have allergies when she lived in Seattle but she thinks they are worse here.  In the past, she has tried Claritin, and Zyrtec.  Both worked for short time but then seemed to lose effectiveness.  She has used Allegra also.  She used that last summer and she began using it again two weeks ago.  It does not appear to be working very well.  She has used over-the-counter sprays but no prescription nasal sprays.  She does have asthma but doest not require daily medication for this and does not think it is 
+    --------------------------------------------------------
+
+[5] Ontology Keyword Scan (across ALL rows)
+    Scanned  : 4966 non-null transcriptions
+    Any hit  : 878 rows  (17.7%)
+
+    Term                            Hit Count
+    ------------------------------ ----------
+    Hemoglobin                            345  ******************************
+    Hgb                                    30  ******
+    Hb                                      1  
+    CBC                                   245  ******************************
+    Complete Blood Count                    3  
+    Lipid Profile                          40  ********
+    Neutrophils                            56  ***********
+    LDL                                    38  *******
+    HDL                                    30  ******
+    Cholesterol                           134  **************************
+    Platelet                              152  ******************************
+    WBC                                   128  *************************
+    White Blood Cell                      112  **********************
+    RBC                                    49  *********
+    Red Blood Cell                          2  
+    Hematocrit                            248  ******************************
+    Triglycerides                          37  *******
+    Glucose                               265  ******************************
+    Creatinine                            352  ******************************
+
+[6] Filtering to relevant specialties + non-null transcriptions
+    Rows kept: 1755  (dropped 3244)
+
+[7] Saved clean dataset -> C:\Users\admin\Music\codes\metadata\clean_dataset.csv
+
+============================================================
+  VERDICT
+============================================================
+  [OK] Dataset looks GOOD for this pipeline.
+     878 rows contain at least one target medical term.
+     287 rows have 2+ ontology hits (ideal for training).
+
+  Done. [COMPLETE]
+============================================================

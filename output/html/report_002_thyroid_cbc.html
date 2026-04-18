@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: report_002_thyroid_cbc | Generated: 2026-04-18T13:58:16.370524</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient Name</td><td>Sunita Devi</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient ID</td><td>MR-2024-00203</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>34</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Female</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>2024-12-01</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>Thyroid Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>TSH</td><td>8.7</td><td>mIU/L</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>T3</td><td>95</td><td>ng/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>T4</td><td>4.1</td><td>ug/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Free T3</td><td>2.8</td><td>pg/mL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Free T4</td><td>0.6</td><td>ng/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>CBC</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Hemoglobin</td><td>10.2</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hematocrit</td><td>32.1</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>WBC</td><td>6.8</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>RBC</td><td>3.9</td><td>x10^6/uL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Platelet Count</td><td>280</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Neutrophils</td><td>55</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Lymphocytes</td><td>35</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+</table>
+</div></body></html>

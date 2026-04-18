@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: report_001_cbc_lipid | Generated: 2026-04-18T13:58:16.357197</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient Name</td><td>Ramesh Kumar</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient ID</td><td>MR-2024-00147</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>52</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>2024-11-15</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>CBC</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Hemoglobin</td><td>12.8</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hematocrit</td><td>38.2</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>WBC</td><td>7.2</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>RBC</td><td>4.5</td><td>x10^6/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Platelet Count</td><td>210</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Neutrophils</td><td>62</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Lymphocytes</td><td>28</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Monocytes</td><td>6</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Eosinophils</td><td>3</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Basophils</td><td>1</td><td>%</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>MCV</td><td>84.9</td><td>fL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>MCH</td><td>28.4</td><td>pg</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>MCHC</td><td>33.5</td><td>g/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>ESR</td><td>18</td><td>mm/hr</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Lipid Profile</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Total Cholesterol</td><td>245</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>LDL</td><td>162</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>HDL</td><td>38</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Triglycerides</td><td>225</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>VLDL</td><td>45</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+</div></body></html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_006_realworld_cardiac" generatedAt="2026-04-18T13:58:16.413023">
+  <PatientDemographics>
+    <PatientName dataType="text">Venkataraman Subramaniam</PatientName>
+    <PatientID dataType="text">APL-2025-09234</PatientID>
+    <Age dataType="numeric" unit="years" standardUnit="years">64</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">05-Mar-2025</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">10.9</Hemoglobin>
+      <Hematocrit unit="%" dataType="numeric" standardUnit="%" refLow="36.0" refHigh="54.0">33.4</Hematocrit>
+      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">9.2</WBC>
+      <RBC unit="x10^6/uL" dataType="numeric" standardUnit="x10^6/uL" refLow="4.0" refHigh="6.0">4.1</RBC>
+      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">168.0</PlateletCount>
+      <Neutrophils unit="%" dataType="numeric" standardUnit="%" refLow="40" refHigh="70">68</Neutrophils>
+      <Lymphocytes unit="%" dataType="numeric" standardUnit="%" refLow="20" refHigh="40">24</Lymphocytes>
+      <Monocytes unit="%" dataType="numeric" standardUnit="%" refLow="2" refHigh="8">5</Monocytes>
+      <Eosinophils unit="%" dataType="numeric" standardUnit="%" refLow="1" refHigh="4">2</Eosinophils>
+      <Basophils unit="%" dataType="numeric" standardUnit="%" refLow="0" refHigh="1">1</Basophils>
+      <MCV unit="fL" dataType="numeric" standardUnit="fL" refLow="80" refHigh="100">81.5</MCV>
+      <MCH unit="pg" dataType="numeric" standardUnit="pg" refLow="27" refHigh="33">26.6</MCH>
+      <MCHC unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow="32" refHigh="36">32.6</MCHC>
+      <ESR unit="mm/hr" dataType="numeric" standardUnit="mm/hr" refLow="0" refHigh="20">34</ESR>
+    </CBC>
+    <LipidProfile>
+      <TotalCholesterol unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="200">218</TotalCholesterol>
+      <LDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="100">141</LDL>
+      <HDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="40">36</HDL>
+      <Triglycerides unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="150">204</Triglycerides>
+      <VLDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="5" refHigh="40">41</VLDL>
+    </LipidProfile>
+    <CRP unit="mg/L" dataType="numeric" standardUnit="mg/L" refLow="0" refHigh="10">14.2</CRP>
+    <DiabetesPanel>
+      <FastingGlucose unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="70" refHigh="100">127</FastingGlucose>
+      <HbA1c unit="%" dataType="numeric" standardUnit="%" refLow="4.0" refHigh="5.6">7.1</HbA1c>
+    </DiabetesPanel>
+    <RenalPanel>
+      <Creatinine unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0.6" refHigh="1.2">1.8</Creatinine>
+      <BUN unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="7" refHigh="20">28</BUN>
+      <UricAcid unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="3.0" refHigh="7.0">7.2</UricAcid>
+    </RenalPanel>
+  </BloodTests>
+</MedicalReport>

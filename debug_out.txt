@@ -1,0 +1,22 @@
+﻿
+Processing: report_001_cbc_lipid.txt
+  Using regex-based extraction (mock mode)...
+{}
+---ALL KEYS---
+Basophils
+ESR
+Eosinophils
+HDL Cholesterol
+Hematocrit
+LDL Cholesterol
+Lymphocytes
+MCH
+MCHC
+MCV
+Monocytes
+Neutrophils
+Platelet Count
+RBC (Red Blood Cells)
+Triglycerides
+VLDL
+WBC (White Blood Cells)

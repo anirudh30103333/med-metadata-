@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_002_thyroid_cbc" generatedAt="2026-04-18T13:58:16.370524">
+  <PatientDemographics>
+    <PatientName dataType="text">Sunita Devi</PatientName>
+    <PatientID dataType="text">MR-2024-00203</PatientID>
+    <Age dataType="numeric" unit="years" standardUnit="years">34</Age>
+    <Gender dataType="text">Female</Gender>
+    <DateOfReport dataType="text">2024-12-01</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <ThyroidPanel>
+      <TSH unit="mIU/L" dataType="numeric" standardUnit="mIU/L" refLow="0.4" refHigh="4.0">8.7</TSH>
+      <T3 unit="ng/dL" dataType="numeric" standardUnit="ng/dL" refLow="80" refHigh="200">95</T3>
+      <T4 unit="ug/dL" dataType="numeric" standardUnit="ug/dL" refLow="5.0" refHigh="12.0">4.1</T4>
+      <FreeT3 unit="pg/mL" dataType="numeric" standardUnit="pg/mL" refLow="2.0" refHigh="4.4">2.8</FreeT3>
+      <FreeT4 unit="ng/dL" dataType="numeric" standardUnit="ng/dL" refLow="0.8" refHigh="1.8">0.6</FreeT4>
+    </ThyroidPanel>
+    <CBC>
+      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">10.2</Hemoglobin>
+      <Hematocrit unit="%" dataType="numeric" standardUnit="%" refLow="36.0" refHigh="54.0">32.1</Hematocrit>
+      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">6.8</WBC>
+      <RBC unit="x10^6/uL" dataType="numeric" standardUnit="x10^6/uL" refLow="4.0" refHigh="6.0">3.9</RBC>
+      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">280</PlateletCount>
+      <Neutrophils unit="%" dataType="numeric" standardUnit="%" refLow="40" refHigh="70">55</Neutrophils>
+      <Lymphocytes unit="%" dataType="numeric" standardUnit="%" refLow="20" refHigh="40">35</Lymphocytes>
+    </CBC>
+  </BloodTests>
+</MedicalReport>

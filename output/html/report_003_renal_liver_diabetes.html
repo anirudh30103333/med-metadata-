@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: report_003_renal_liver_diabetes | Generated: 2026-04-18T13:58:16.380621</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient Name</td><td>Ahmed Khan</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient ID</td><td>MR-2024-00089</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>67</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>2024-10-22</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>Renal Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Creatinine</td><td>2.4</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>BUN</td><td>38</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Uric Acid</td><td>8.9</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Liver Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>ALT</td><td>28</td><td>U/L</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>AST</td><td>32</td><td>U/L</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Alkaline Phosphatase</td><td>92</td><td>U/L</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Total Bilirubin</td><td>0.8</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Albumin</td><td>3.2</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Diabetes Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Fasting Glucose</td><td>186</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hb A1c</td><td>8.2</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Postprandial Glucose</td><td>264</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>CBC</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Hemoglobin</td><td>11.5</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>WBC</td><td>9.8</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Platelet Count</td><td>175</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+</div></body></html>

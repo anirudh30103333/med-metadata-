@@ -1,0 +1,42 @@
+PATIENT INFORMATION
+--------------------
+Patient Name: Mohan Lal
+Patient ID: MR-2024-00455
+Age: 45
+Gender: Male
+Date of Report: 2024-11-28
+Referring Physician: Dr. Anil Kapoor
+
+RADIOLOGY REPORT - CHEST X-RAY (PA VIEW)
+------------------------------------------
+Clinical Indication: Chronic cough, rule out pulmonary pathology.
+
+FINDINGS:
+- Heart size appears normal. Cardiothoracic ratio within normal limits.
+- Both lung fields are clear. No focal consolidation or mass lesion seen.
+- No pleural effusion noted bilaterally.
+- Costophrenic angles are sharp.
+- Mediastinal silhouette is normal.
+- Trachea is central.
+- Bony thorax appears intact. No fractures seen.
+- Bilateral hilar shadows are normal.
+
+IMPRESSION:
+- Normal chest X-ray. No acute cardiopulmonary abnormality.
+
+COMPLETE BLOOD COUNT (CBC)
+-----------------------------
+Test                     Result      Unit        Reference Range
+Hemoglobin               15.2        g/dL        13.0 - 17.0
+WBC                      11.5        x10^3/uL    4.5 - 11.0
+Platelet Count           195         x10^3/uL    150 - 400
+Neutrophils              72          %           40 - 70
+
+NOTES:
+- Chest X-ray normal — no evidence of pneumonia or TB.
+- WBC mildly elevated — may indicate mild infection/inflammation.
+- Neutrophils slightly elevated — correlates with WBC elevation.
+- Recommend clinical correlation and follow-up if symptoms persist.
+
+Signed: Dr. Raghav Menon, MD (Radiology)
+Lab: Fortis Diagnostics, Mumbai
