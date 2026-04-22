@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_002_thyroid_cbc",
-      "generatedAt": "2026-04-18T13:58:16.370524"
+      "generatedAt": "2026-04-18T20:55:29.163216"
     },
     "PatientDemographics": {
       "PatientName": {

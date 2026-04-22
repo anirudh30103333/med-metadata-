@@ -29,7 +29,7 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training, Ta
 from trl import SFTTrainer, SFTConfig
 
 # Path to your dataset
-DATASET_PATH = r"c:\Users\aryan\Music\Codes\Metadata\clean_dataset.csv.xls"
+DATASET_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean_dataset.csv.xls")
 
 # ──────────────────────────────────────────────────────────────────────
 # 0.  GLOBAL KNOBS — tweak these to taste
