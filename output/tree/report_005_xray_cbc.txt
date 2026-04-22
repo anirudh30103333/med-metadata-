@@ -1,0 +1,24 @@
+MedicalReport
+|-- PatientDemographics
+|   |-- PatientID: MR-2024-00455
+|   |-- PatientName: Mohan Lal
+|   |-- Age: 45 years
+|   |-- Gender: Male
+|   `-- DateOfReport: 2024-11-28
+|-- BloodTests
+|   `-- CBC
+|       |-- Hemoglobin: 15.2 g/dL [normal]
+|       |-- WBC: 11.5 x10^3/uL [abnormal]
+|       |-- PlateletCount: 195 x10^3/uL [normal]
+|       `-- Neutrophils: 72 % [abnormal]
+`-- RadiologyTests
+    `-- XRay
+        |-- Findings: - Heart size appears normal. Cardiothoracic ratio within normal limits.
+- Both lung fields are clear. No focal consolidation or mass lesion seen.
+- No pleural effusion noted bilaterally.
+- Costophrenic angles are sharp.
+- Mediastinal silhouette is normal.
+- Trachea is central.
+- Bony thorax appears intact. No fractures seen.
+- Bilateral hilar shadows are normal.
+        `-- Impression: - Normal chest X-ray. No acute cardiopulmonary abnormality.

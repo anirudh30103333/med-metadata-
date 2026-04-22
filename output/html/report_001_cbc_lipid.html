@@ -19,15 +19,21 @@
         .abnormal { color: #e74c3c; font-weight: bold; }
         .normal { color: #27ae60; }
         .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
     
 </style></head><body>
 <div class='report'>
 <h1>Medical Report Metadata (DOM)</h1>
-<p class='meta'>Report ID: report_001_cbc_lipid | Generated: 2026-04-18T20:55:29.108290</p>
+<p class='meta'>Report ID: report_001_cbc_lipid | Generated: 2026-04-22T20:51:23.520253</p>
 <h2>Patient Demographics</h2>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
-<tr><td>Patient Name</td><td>Ramesh Kumar</td><td></td><td class='normal'></td></tr>
 <tr><td>Patient ID</td><td>MR-2024-00147</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient Name</td><td>Ramesh Kumar</td><td></td><td class='normal'></td></tr>
 <tr><td>Age</td><td>52</td><td>years</td><td class='normal'></td></tr>
 <tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
 <tr><td>Date Of Report</td><td>2024-11-15</td><td></td><td class='normal'></td></tr>
@@ -58,4 +64,10 @@
 <tr><td>Triglycerides</td><td>225</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 <tr><td>VLDL</td><td>45</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 </table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Dyslipidemia</td><td class='cond-codes'>Mondo:MONDO:0002525<br>SNOMED:370992007<br>ICD-10:E78.5<br>UMLS:C0242339</td><td class='cond-evidence'>LDL >= 130 (observed 162.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Hypertriglyceridemia</td><td class='cond-codes'>Mondo:MONDO:0005441<br>SNOMED:302870006<br>ICD-10:E78.1<br>UMLS:C0020557</td><td class='cond-evidence'>Triglycerides >= 200 (observed 225.0 mg/dL)</td></tr>
+</table></div>
 </div></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: WIRE-001 | Generated: 2026-04-22T17:18:46.702415</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient ID</td><td>T-001</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient Name</td><td>Test Patient</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>55</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>2026-04-22</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>CBC</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Hemoglobin</td><td>11.0</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Lipid Profile</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>LDL</td><td>155</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Thyroid Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>TSH</td><td>6.5</td><td>mIU/L</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Diabetes Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Fasting Glucose</td><td>145</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hb A1c</td><td>7.2</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Diabetes Mellitus Type2</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>HbA1c >= 6.5 (observed 7.2 %)</td></tr>
+<tr><td class='cond-name'>Diabetes Mellitus Type2_FPG</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>FastingGlucose >= 126 (observed 145.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Hypothyroidism</td><td class='cond-codes'>Mondo:MONDO:0005420<br>SNOMED:40930008<br>ICD-10:E03.9<br>UMLS:C0020676</td><td class='cond-evidence'>TSH > 4.0 (observed 6.5 mIU/L)</td></tr>
+<tr><td class='cond-name'>Dyslipidemia</td><td class='cond-codes'>Mondo:MONDO:0002525<br>SNOMED:370992007<br>ICD-10:E78.5<br>UMLS:C0242339</td><td class='cond-evidence'>LDL >= 130 (observed 155.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Anemia</td><td class='cond-codes'>Mondo:MONDO:0002280<br>SNOMED:271737000<br>ICD-10:D64.9<br>UMLS:C0002871</td><td class='cond-evidence'>Hemoglobin < 12.0 (observed 11.0 g/dL)</td></tr>
+</table></div>
+</div></body></html>

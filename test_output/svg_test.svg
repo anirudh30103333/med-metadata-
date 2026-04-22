@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 414" width="920" height="414" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+<style>.node rect{stroke-width:1.5}.edge{stroke:#aaa;fill:none}.label{dominant-baseline:middle}</style>
+<path class="edge" d="M200.0 220.0 C215.0 220.0, 215.0 101.0, 230.0 101.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 33.0, 440.0 33.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 67.0, 440.0 67.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 101.0, 440.0 101.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 135.0, 440.0 135.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 169.0, 440.0 169.0"/>
+<path class="edge" d="M200.0 220.0 C215.0 220.0, 215.0 237.0, 230.0 237.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 203.0, 440.0 203.0"/>
+<path class="edge" d="M620.0 203.0 C635.0 203.0, 635.0 203.0, 650.0 203.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 237.0, 440.0 237.0"/>
+<path class="edge" d="M620.0 237.0 C635.0 237.0, 635.0 237.0, 650.0 237.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 271.0, 440.0 271.0"/>
+<path class="edge" d="M620.0 271.0 C635.0 271.0, 635.0 271.0, 650.0 271.0"/>
+<path class="edge" d="M200.0 220.0 C215.0 220.0, 215.0 339.0, 230.0 339.0"/>
+<path class="edge" d="M410.0 339.0 C425.0 339.0, 425.0 305.0, 440.0 305.0"/>
+<path class="edge" d="M620.0 305.0 C635.0 305.0, 635.0 305.0, 650.0 305.0"/>
+<path class="edge" d="M410.0 339.0 C425.0 339.0, 425.0 339.0, 440.0 339.0"/>
+<path class="edge" d="M620.0 339.0 C635.0 339.0, 635.0 339.0, 650.0 339.0"/>
+<path class="edge" d="M410.0 339.0 C425.0 339.0, 425.0 373.0, 440.0 373.0"/>
+<path class="edge" d="M620.0 373.0 C635.0 373.0, 635.0 373.0, 650.0 373.0"/>
+<g class="node"><rect x="20.0" y="207.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="28.0" y="220.0" fill="#222">MedicalReport</text></g>
+<g class="node"><rect x="230.0" y="88.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="238.0" y="101.0" fill="#222">PatientDemographics</text></g>
+<g class="node"><rect x="440.0" y="20.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="33.0" fill="#222">PatientID: T-1</text></g>
+<g class="node"><rect x="440.0" y="54.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="67.0" fill="#222">PatientName: Test</text></g>
+<g class="node"><rect x="440.0" y="88.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="101.0" fill="#222">Age: 55 years</text></g>
+<g class="node"><rect x="440.0" y="122.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="135.0" fill="#222">Gender: Male</text></g>
+<g class="node"><rect x="440.0" y="156.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="169.0" fill="#222">DateOfReport: 2026-04-22</text></g>
+<g class="node"><rect x="230.0" y="224.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="238.0" y="237.0" fill="#222">BloodTests</text></g>
+<g class="node"><rect x="440.0" y="190.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="203.0" fill="#222">CBC</text></g>
+<g class="node"><rect x="650.0" y="190.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#e74c3c"/><text class="label" x="658.0" y="203.0" fill="#222">Hemoglobin: 11.0 g/dL [abnormal]</text></g>
+<g class="node"><rect x="440.0" y="224.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="237.0" fill="#222">ThyroidPanel</text></g>
+<g class="node"><rect x="650.0" y="224.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#e74c3c"/><text class="label" x="658.0" y="237.0" fill="#222">TSH: 6.5 mIU/L [abnormal]</text></g>
+<g class="node"><rect x="440.0" y="258.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="271.0" fill="#222">DiabetesPanel</text></g>
+<g class="node"><rect x="650.0" y="258.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#e74c3c"/><text class="label" x="658.0" y="271.0" fill="#222">HbA1c: 7.2 % [abnormal]</text></g>
+<g class="node"><rect x="230.0" y="326.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#c0392b"/><text class="label" x="238.0" y="339.0" fill="#222">Conditions</text></g>
+<g class="node"><rect x="440.0" y="292.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#c0392b"/><text class="label" x="448.0" y="305.0" fill="#222">Condition</text></g>
+<g class="node"><rect x="650.0" y="292.0" width="180" height="26" rx="5" fill="#fff6f6" stroke="#e29999"/><text class="label" x="658.0" y="305.0" fill="#222">Evidence: HbA1c &gt;= 6.5 (obs 7.2 %)</text></g>
+<g class="node"><rect x="440.0" y="326.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#c0392b"/><text class="label" x="448.0" y="339.0" fill="#222">Condition</text></g>
+<g class="node"><rect x="650.0" y="326.0" width="180" height="26" rx="5" fill="#fff6f6" stroke="#e29999"/><text class="label" x="658.0" y="339.0" fill="#222">Evidence: TSH &gt; 4.0 (obs 6.5 mIU/L)</text></g>
+<g class="node"><rect x="440.0" y="360.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#c0392b"/><text class="label" x="448.0" y="373.0" fill="#222">Condition</text></g>
+<g class="node"><rect x="650.0" y="360.0" width="180" height="26" rx="5" fill="#fff6f6" stroke="#e29999"/><text class="label" x="658.0" y="373.0" fill="#222">Evidence: Hemoglobin &lt; 12.0 (obs 11…</text></g>
+</svg>

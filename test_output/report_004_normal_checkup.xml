@@ -1,34 +1,34 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_004_normal_checkup" generatedAt="2026-04-18T20:52:17.298553">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_004_normal_checkup" generatedAt="2026-04-22T14:11:41.916588">
   <PatientDemographics>
-    <PatientName dataType="text">Priya Nair</PatientName>
     <PatientID dataType="text">MR-2024-00312</PatientID>
-    <Age dataType="numeric" unit="years" standardUnit="years">28</Age>
+    <PatientName dataType="text">Priya Nair</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">28</Age>
     <Gender dataType="text">Female</Gender>
     <DateOfReport dataType="text">2024-12-10</DateOfReport>
   </PatientDemographics>
   <BloodTests>
     <CBC>
-      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">14.1</Hemoglobin>
-      <Hematocrit unit="%" dataType="numeric" standardUnit="%" refLow="36.0" refHigh="54.0">42.3</Hematocrit>
-      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">5.6</WBC>
-      <RBC unit="x10^6/uL" dataType="numeric" standardUnit="x10^6/uL" refLow="4.0" refHigh="6.0">4.8</RBC>
-      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">245</PlateletCount>
-      <Neutrophils unit="%" dataType="numeric" standardUnit="%" refLow="40" refHigh="70">58</Neutrophils>
-      <Lymphocytes unit="%" dataType="numeric" standardUnit="%" refLow="20" refHigh="40">32</Lymphocytes>
-      <Monocytes unit="%" dataType="numeric" standardUnit="%" refLow="2" refHigh="8">5</Monocytes>
-      <Eosinophils unit="%" dataType="numeric" standardUnit="%" refLow="1" refHigh="4">4</Eosinophils>
-      <Basophils unit="%" dataType="numeric" standardUnit="%" refLow="0" refHigh="1">1</Basophils>
-      <MCV unit="fL" dataType="numeric" standardUnit="fL" refLow="80" refHigh="100">88.1</MCV>
-      <MCH unit="pg" dataType="numeric" standardUnit="pg" refLow="27" refHigh="33">29.4</MCH>
-      <MCHC unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow="32" refHigh="36">33.3</MCHC>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="normal">14.1</Hemoglobin>
+      <Hematocrit unit="%" standardUnit="%" dataType="numeric" refLow="36.0" refHigh="54.0" status="normal">42.3</Hematocrit>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">5.6</WBC>
+      <RBC unit="x10^6/uL" standardUnit="x10^6/uL" dataType="numeric" refLow="4.0" refHigh="6.0" status="normal">4.8</RBC>
+      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">245</PlateletCount>
+      <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="normal">58</Neutrophils>
+      <Lymphocytes unit="%" standardUnit="%" dataType="numeric" refLow="20" refHigh="40" status="normal">32</Lymphocytes>
+      <Monocytes unit="%" standardUnit="%" dataType="numeric" refLow="2" refHigh="8" status="normal">5</Monocytes>
+      <Eosinophils unit="%" standardUnit="%" dataType="numeric" refLow="1" refHigh="4" status="normal">4</Eosinophils>
+      <Basophils unit="%" standardUnit="%" dataType="numeric" refLow="0" refHigh="1" status="normal">1</Basophils>
+      <MCV unit="fL" standardUnit="fL" dataType="numeric" refLow="80" refHigh="100" status="normal">88.1</MCV>
+      <MCH unit="pg" standardUnit="pg" dataType="numeric" refLow="27" refHigh="33" status="normal">29.4</MCH>
+      <MCHC unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="32" refHigh="36" status="normal">33.3</MCHC>
     </CBC>
     <LipidProfile>
-      <TotalCholesterol unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="200">178</TotalCholesterol>
-      <LDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="100">95</LDL>
-      <HDL unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="40">52</HDL>
-      <Triglycerides unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0" refHigh="150">115</Triglycerides>
+      <TotalCholesterol unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="200" status="normal">178</TotalCholesterol>
+      <LDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="100" status="normal">95</LDL>
+      <HDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="40" status="normal">52</HDL>
+      <Triglycerides unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="150" status="normal">115</Triglycerides>
     </LipidProfile>
-    <CRP unit="mg/L" dataType="numeric" standardUnit="mg/L" refLow="0" refHigh="10">2.1</CRP>
+    <CRP unit="mg/L" standardUnit="mg/L" dataType="numeric" refLow="0" refHigh="10" status="normal">2.1</CRP>
   </BloodTests>
 </MedicalReport>

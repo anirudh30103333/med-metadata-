@@ -1,305 +1,416 @@
 {
   "MedicalReport": {
-    "@attributes": {
+    "_meta": {
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_006_realworld_cardiac",
-      "generatedAt": "2026-04-18T20:55:29.263200"
+      "generatedAt": "2026-04-22T20:51:23.583827"
     },
     "PatientDemographics": {
-      "PatientName": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Venkataraman Subramaniam"
-      },
-      "PatientID": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "APL-2025-09234"
-      },
+      "PatientID": "APL-2025-09234",
+      "PatientName": "Venkataraman Subramaniam",
       "Age": {
-        "@attributes": {
-          "dataType": "numeric",
-          "unit": "years",
-          "standardUnit": "years"
-        },
-        "@value": 64
+        "value": 64,
+        "unit": "years",
+        "status": "unknown"
       },
-      "Gender": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Male"
-      },
-      "DateOfReport": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "05-Mar-2025"
-      }
+      "Gender": "Male",
+      "DateOfReport": "05-Mar-2025"
     },
     "BloodTests": {
       "CBC": {
         "Hemoglobin": {
-          "@attributes": {
-            "unit": "g/dL",
-            "dataType": "numeric",
-            "standardUnit": "g/dL",
-            "refLow_male": "13.0",
-            "refHigh_male": "17.0",
-            "refLow_female": "12.0",
-            "refHigh_female": "15.5"
+          "value": 10.9,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
           },
-          "@value": 10.9
+          "status": "abnormal"
         },
         "Hematocrit": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "36.0",
-            "refHigh": "54.0"
-          },
-          "@value": 33.4
+          "value": 33.4,
+          "unit": "%",
+          "ref_range": [
+            36,
+            54
+          ],
+          "status": "abnormal"
         },
         "WBC": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "4.5",
-            "refHigh": "11.0"
-          },
-          "@value": 9.2
+          "value": 9.2,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "normal"
         },
         "RBC": {
-          "@attributes": {
-            "unit": "x10^6/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^6/uL",
-            "refLow": "4.0",
-            "refHigh": "6.0"
-          },
-          "@value": 4.1
+          "value": 4.1,
+          "unit": "x10^6/uL",
+          "ref_range": [
+            4,
+            6
+          ],
+          "status": "normal"
         },
         "PlateletCount": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "150",
-            "refHigh": "400"
-          },
-          "@value": 168
+          "value": 168,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
         },
         "Neutrophils": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "40",
-            "refHigh": "70"
-          },
-          "@value": 68
+          "value": 68,
+          "unit": "%",
+          "ref_range": [
+            40,
+            70
+          ],
+          "status": "normal"
         },
         "Lymphocytes": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "20",
-            "refHigh": "40"
-          },
-          "@value": 24
+          "value": 24,
+          "unit": "%",
+          "ref_range": [
+            20,
+            40
+          ],
+          "status": "normal"
         },
         "Monocytes": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "2",
-            "refHigh": "8"
-          },
-          "@value": 5
+          "value": 5,
+          "unit": "%",
+          "ref_range": [
+            2,
+            8
+          ],
+          "status": "normal"
         },
         "Eosinophils": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "1",
-            "refHigh": "4"
-          },
-          "@value": 2
+          "value": 2,
+          "unit": "%",
+          "ref_range": [
+            1,
+            4
+          ],
+          "status": "normal"
         },
         "Basophils": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "0",
-            "refHigh": "1"
-          },
-          "@value": 1
+          "value": 1,
+          "unit": "%",
+          "ref_range": [
+            0,
+            1
+          ],
+          "status": "normal"
         },
         "MCV": {
-          "@attributes": {
-            "unit": "fL",
-            "dataType": "numeric",
-            "standardUnit": "fL",
-            "refLow": "80",
-            "refHigh": "100"
-          },
-          "@value": 81.5
+          "value": 81.5,
+          "unit": "fL",
+          "ref_range": [
+            80,
+            100
+          ],
+          "status": "normal"
         },
         "MCH": {
-          "@attributes": {
-            "unit": "pg",
-            "dataType": "numeric",
-            "standardUnit": "pg",
-            "refLow": "27",
-            "refHigh": "33"
-          },
-          "@value": 26.6
+          "value": 26.6,
+          "unit": "pg",
+          "ref_range": [
+            27,
+            33
+          ],
+          "status": "abnormal"
         },
         "MCHC": {
-          "@attributes": {
-            "unit": "g/dL",
-            "dataType": "numeric",
-            "standardUnit": "g/dL",
-            "refLow": "32",
-            "refHigh": "36"
-          },
-          "@value": 32.6
+          "value": 32.6,
+          "unit": "g/dL",
+          "ref_range": [
+            32,
+            36
+          ],
+          "status": "normal"
         },
         "ESR": {
-          "@attributes": {
-            "unit": "mm/hr",
-            "dataType": "numeric",
-            "standardUnit": "mm/hr",
-            "refLow": "0",
-            "refHigh": "20"
-          },
-          "@value": 34
+          "value": 34,
+          "unit": "mm/1hr",
+          "ref_range": [
+            0,
+            20
+          ],
+          "status": "abnormal"
         }
       },
       "LipidProfile": {
         "TotalCholesterol": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0",
-            "refHigh": "200"
-          },
-          "@value": 218
+          "value": 218,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "abnormal"
         },
         "LDL": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0",
-            "refHigh": "100"
-          },
-          "@value": 141
+          "value": 141,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
         },
         "HDL": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "40"
-          },
-          "@value": 36
+          "value": 36,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "abnormal"
         },
         "Triglycerides": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0",
-            "refHigh": "150"
-          },
-          "@value": 204
+          "value": 204,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "abnormal"
         },
         "VLDL": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "5",
-            "refHigh": "40"
-          },
-          "@value": 41
-        }
-      },
-      "CRP": {
-        "@attributes": {
-          "unit": "mg/L",
-          "dataType": "numeric",
-          "standardUnit": "mg/L",
-          "refLow": "0",
-          "refHigh": "10"
-        },
-        "@value": 14.2
-      },
-      "DiabetesPanel": {
-        "FastingGlucose": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "70",
-            "refHigh": "100"
-          },
-          "@value": 127
-        },
-        "HbA1c": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "4.0",
-            "refHigh": "5.6"
-          },
-          "@value": 7.1
+          "value": 41,
+          "unit": "mg/dL",
+          "ref_range": [
+            5,
+            40
+          ],
+          "status": "abnormal"
         }
       },
       "RenalPanel": {
         "Creatinine": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0.6",
-            "refHigh": "1.2"
-          },
-          "@value": 1.8
+          "value": 1.8,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "abnormal"
         },
         "BUN": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "7",
-            "refHigh": "20"
-          },
-          "@value": 28
+          "value": 28,
+          "unit": "mg/dL",
+          "ref_range": [
+            7,
+            20
+          ],
+          "status": "abnormal"
         },
         "UricAcid": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "3.0",
-            "refHigh": "7.0"
-          },
-          "@value": 7.2
+          "value": 7.2,
+          "unit": "mg/dL",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "abnormal"
         }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "value": 127,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HbA1c": {
+          "value": 7.1,
+          "unit": "%",
+          "ref_range": [
+            4,
+            5.6
+          ],
+          "status": "abnormal"
+        }
+      },
+      "CRP": {
+        "value": 14.2,
+        "unit": "mg/L",
+        "ref_range": [
+          0,
+          10
+        ],
+        "status": "abnormal"
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "DiabetesMellitusType2",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 6.5,
+            "observed": 7.1,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "name": "DiabetesMellitusType2_FPG",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/FastingGlucose",
+            "op": ">=",
+            "threshold": 126,
+            "observed": 127,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">=",
+            "threshold": 130,
+            "observed": 141,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypertriglyceridemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005441",
+          "snomed": "302870006",
+          "icd10": "E78.1",
+          "umls_cui": "C0020557"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">=",
+            "threshold": 200,
+            "observed": 204,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 10.9,
+            "unit": "g/dL"
+          }
+        ]
+      },
+      {
+        "name": "ChronicKidneyDisease",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0005300",
+          "snomed": "709044004",
+          "icd10": "N18.9",
+          "umls_cui": "C1561643"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/Creatinine",
+            "op": ">",
+            "threshold": 1.2,
+            "observed": 1.8,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hyperuricemia",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0004989",
+          "snomed": "35885006",
+          "icd10": "E79.0",
+          "umls_cui": "C0740394"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/UricAcid",
+            "op": ">",
+            "threshold": 7,
+            "observed": 7.2,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "SystemicInflammation",
+        "category": "Diseases/Inflammatory",
+        "codes": {
+          "mondo": "MONDO:0021166",
+          "snomed": "472791002",
+          "icd10": "R79.89",
+          "umls_cui": "C0021368"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CRP",
+            "op": ">",
+            "threshold": 10,
+            "observed": 14.2,
+            "unit": "mg/L"
+          }
+        ]
+      }
+    ]
   }
 }

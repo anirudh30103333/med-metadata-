@@ -1,0 +1,506 @@
+
+Uploads.
+
+[Speaker 1]
+Construction.
+
+Yeah.
+
+It would be a subset. San Ruiz. Different types of what?
+
+So, then once you have that?
+
+[Speaker 2]
+Then we are back to Jason and going to open MDR okay.
+
+[Speaker 1]
+Yeah, this. This
+
+[Speaker 2]
+Part is done means our basic object to segment. Okay, now, uh, okay, the okay, you do that later. Select one, okay? Once you select what is the plan, the plan is. You already have a down generation which is, and now,
+
+[Speaker 1]
+How
+
+[Speaker 2]
+Do you map first? You have an ontology trees there. No, yeah, just render around on the tree. Now, you need to develop an algorithm for. When you see a Dom entry here, I need to find a space, you know, map it to under one of the ontology term. Okay,
+
+[Speaker 1]
+That means a node is under Z3.
+
+[Speaker 2]
+This node has to be mapped to node and the anthology Trail replace with that. Yeah, now, once you replace LPS subscreen on one side. That means the rest of the Dom is going to be a subtree of that, sorry. Okay, so. Every time recursively should do it. Next, I get a big term from my PDF.
+
+I need to go and search and map it to a Supreme Road. Yeah, so you're going to build a soft tree of the original ontology tree, which is Satria as recursively because hot dogs is very big. You are going to pick, for example, your picked, uh, no medical, no radiology test.
+
+All that suppose, one time. So the whole other stuff is gone. Blood test is gone, except now in
+
+[Speaker 1]
+This
+
+[Speaker 2]
+Underlie tree, you're sitting here ready now. Your particular may be an x a, uh?
+
+And then, within that x-ray, you have so many terms or whatever. Is there
+
+[Speaker 1]
+So all that
+
+[Speaker 2]
+You have to build? Okay, so if suppose the original ontology may not have certain things. Hopefully it has everything if suppose you find some term which is in the PDF, but not there. Let's suppose may we want to add that there. But it's this whatever is? Your Dom should be a subtree of the original ontology tree.
+
+It can be additional only at the bottom. Okay, so that you should write that algorithm you develop rest. Write the algorithm properly, okay,
+
+[Speaker 1]
+And then
+
+[Speaker 2]
+Implement the algorithm. Okay, okay.
+
+[Speaker 1]
+So that will, uh, so that's why I
+
+[Speaker 2]
+Wrote to develop an algorithm for integration. Okay, so it's a recursively, uh, no, so the request. This will be a recursive algorithm. Which picks one by one and does that. Okay, so that is the.
+
+Subtree of? I, I'm written here and now, this is.
+
+Okay. So, now, this this part, if you do actually, your project is over. Okay, that's what we have claimed. We will do this okay, but obviously we have a lot of time and we want to show something or useful. Yeah, we're going to improve the search Parts such platforms.
+
+Okay, so that we have not promised because we don't know how far this is going over. We need to do it. Okay, so this is going to be over in, uh, one week. Okay, so the search part? Okay. So, the idea is we have to use metadata for such already.
+
+Metadata search is implemented in openmdr again. Okay, so how we can improve that or make it better than what they have done? That should come up first.
+
+[Speaker 1]
+So. Can we use
+
+[Speaker 2]
+Some of these? Uh, I think this is done. Now, this part is done so. Can we use? Okay, I will see language model or somebody okay, or you at least use. Rag
+
+[Speaker 1]
+For actually
+
+[Speaker 2]
+Doing a better search. Hmm, yeah. So, we already have an ontology. Okay, so? The. Take any very core small llm.
+
+[Speaker 1]
+Let's suppose okay,
+
+[Speaker 2]
+Which is trying on all kinds of other things. But if suppose you fine, tune it with this ontology tree.
+
+[Speaker 1]
+Okay,
+
+[Speaker 2]
+Yeah, so that, what do you mean by fine show means you have to create a bunch of like you've done for minutes? Yeah, you know, you have to create, uh, no question answer pays based on ontology or some, for example. Okay, so that's it. Tricky part. I don't know exactly how to think I'm not able to think right away.
+
+So, for example, this aren't always has to get into
+
+[Speaker 1]
+That,
+
+[Speaker 2]
+Specifically trying for this ontology. Medical ontology has something like blood test. There's something so diagnostic, medical, and dogs. You should, they should know now. Day one of the language model should be trying.
+
+[Speaker 1]
+And
+
+[Speaker 2]
+Then again, use some rag or something to, you know, do something. Ah, that's one approach. One is definitely are simply directly beloved active database. And use it. No need of language model and a language model Advantage is. Search can become natural languages, so everybody expects novel action language, but for that, you don't need to.
+
+Yeah, it's if you are anyway, introducing a background database. You can as well train a language model and put it there, which is fine for our system. Okay, that is one way to build it, but the trick is how to get a medical and what happened to AC. It's not running, no?
+
+So? That is one way. Okay, so one way you can improve is get hold of the anthology and drive it only through hundreds heavily. Tune it only on handles and restrict it to actually use the ontology terms only and use this. No, you know, three, only to answer any queries.
+
+For example, if I want to ask. Get me all the x-rays in which there is a, you know, pneumonia. Positive.
+
+[Speaker 1]
+Otherwise, I found it.
+
+[Speaker 2]
+You should answer now. You should know for that it is trying. And what is pneumonia? What is x-ray and that? What is pneumonia? Come on! There is something called medical test. Then there's an x-ray. There is a. Pneumonia. Where does it come from? So that is okay if you blindly build only on the medical angels in pneumonia thing won't come anywhere.
+
+[Speaker 1]
+So, what
+
+[Speaker 2]
+Is going to happen? Is this is actually extended symmetry filtering? Okay, so when I say extended what you mean is this is actually, let's suppose this is memory called ontology tree. Yeah, okay. And you got hold of? I don't have another in color, but let's suppose this is my medical.
+
+This is my actual software I got. This is my Dom. Bombs are trees, but now what we are going to do is for each of these, no see. Ontology doesn't have a concept of. Value. It is only thing when you can sit down. It has node and value, right?
+
+Key value pair. So, the way, for example, this has, let's say, this is, it says. Okay, Radiology. Okay, maybe x-ray? Okay, chest x-ray. Whatever, and that suppose something else. Okay, okay, lateral something will be there. Later review. Some of you will be there. Okay, this may be there coming from ontology of medical ontology.
+
+Okay, so, and this is our Dom. Okay, so, um, so this is this is our DOM.
+
+[Speaker 1]
+But
+
+[Speaker 2]
+In this whole business, there's nothing called pneumonia or anything. So the whole thing when we do this is to bring that into this. We should have this. But bring in some values.
+
+[Speaker 1]
+So,
+
+[Speaker 2]
+For example, if it is a blood test, for example, things could have been no ESR. Esr
+
+[Speaker 1]
+Might
+
+[Speaker 2]
+Be there in the medical ontology. Okay, uh, yes, that is. I forgot. Okay, so? That ESR and value can put it in directly from this tree,
+
+[Speaker 1]
+But
+
+[Speaker 2]
+But Radiology. I do not think that medical ontology will have disease in the part of that. Say for example. Okay, so this is the difference between blood test and radial. I mean, the radiology part of the tests, because in blood tests, they generally have parameter and value already defined.
+
+Yeah.
+
+[Speaker 1]
+Okay,
+
+[Speaker 2]
+So we don't have a disease involved or something. Okay, that is not needed. Maybe, okay, the person who is such simple. Let's suppose High snow fuel count. You will look at ESR value high. That is a substance interesting part. Okay? But at any way, uh. In the PDF, the doctor's report may contain a suffering from esophilia or something, so that part, how do you bring it into the down right now?
+
+You're not done
+
+[Speaker 1]
+It. Yeah, okay,
+
+[Speaker 2]
+Yeah,
+
+[Speaker 1]
+Okay, so even accident. This has that medical condition part is not thought through it.
+
+[Speaker 2]
+Even this part is not complete. One part that is missing is we need to introduce, so this part needs to.
+
+Medical.
+
+[Speaker 1]
+Conditions.
+
+Okay, so that comes from generally the report itself.
+
+[Speaker 3]
+And because our openmdr is quite, you know, upgradable. We may want to add or create a node for it or something that I don't think they have done so deeply. I don't think that API is there.
+
+[Speaker 2]
+Suppose there
+
+[Speaker 3]
+Is a Dom already stored suppose. Can I? Of course, I can update it when I update it. What I generally do is, if you want to add whatever you do is I'll download the whole Dom insert where I want and upload it. That means replacer original. The standard way to do it.
+
+Not in place because it's a database only right, so some row will be there somewhere. Okay, that row will be replaced something else. Yeah, okay. Add a bunch of rows. I mean, it is an actions and trigger will be there, which will replace a bunch of stuff. Okay. So, that's so update will be useful.
+
+I mean, you can use update to update anytime you want to add new stuff or something okay? So, what I am asking is suppose, tomorrow, and after is researcher is saying that, and she finds that. Yes, this x-ray also corresponds to a particular type of pneumonia. Let's suppose she can add that to the database.
+
+The whole purpose is to build the knowledge base, right? It is not just whatever is their story, so the knowledge base has to keep on improving somebody can add. For example, one of the things we should want to do is suppose somebody else has done a research and published or somebody else's.
+
+Got a project on this.
+
+[Speaker 2]
+That
+
+[Speaker 3]
+Kind of metadata will also be pushed in. Okay, it's not only just medical taking or medical Knowledge from data we want to build. Ramesh knowledge base means you need to have okay, yeah, somebody done some project here. Yeah, somebody did a research, or no, did somebody get a grant?
+
+Yeah. That will?
+
+Will see. Okay, the research part how to act, but it is only once you create that ability to insert, which is already there. No open MDR. That's an add-on right now. We are a little bit focused on only the medical records test records part. Yeah, other part is there, which is maybe how this is useful.
+
+How can we, you know, uh? Restrict, and all that was business. Yeah, one of the things that has to be done in this thing is anonymization. Okay, yeah, one thing, one minute. If the record is generated in Ramaya, you can store as it is a person's name. Everything has to be stored.
+
+As it
+
+[Speaker 2]
+Is, that is Health recorder, but suppose when you are pulling out. Okay, so there should be an option to anonymize or not Anonymous. Okay, if you
+
+[Speaker 1]
+Say
+
+[Speaker 2]
+Anonymate, that means name will be. Replacement name is a location mobile number. Okay, personal details. How do you mask? Okay, so that so that option should be there. It may be health record retrieval, then it is fine because I mean, ramaya, it is okay, I'll record conversational diosities, but suppose when you search and you say that, okay, that.
+
+I don't think they have implemented animation is actually okay. So, so we can do two. Part one is. So this anonymization?
+
+Okay, option. Okay. And second is use. Okay, so provide. Okay. Interactive as a VA. Okay, so? Va assistant. Interface. Just like a minute interface. Okay. So, but, of course, the technical part this part has to be done first. Okay, so, and then, uh, so this part. So, if you want to add anything to this?
+
+Uh, we need to create what is the best way to this. Dom is ready then, but if I want to add, let's suppose a medical condition condition. One, two, three, four, five. What is a better way to do?
+
+In the medical Anthology, do you have any condition for medical diseases or not?
+
+Just see the temperature it used to be quite cold again being, uh?
+
+[Speaker 1]
+Because these are all closations, there's no specifically for diseases. It's like if the sets.
+
+[Speaker 2]
+And you can also say whether the value is normally high or low that
+
+[Speaker 1]
+Consists. Oh okay, yeah, if ESR is there, that's okay. That is one part. Okay, so?
+
+So, then you will
+
+[Speaker 2]
+Have to see each node will have two things. It has a key again. A key value is that same as a, but let's suppose you can have a actual number. That's 58,
+
+[Speaker 1]
+But you
+
+[Speaker 2]
+Can also have, uh, additional, uh, thing. Where you will store it. So, that means the value will have, you know, I mean, it's, it's a. It's a let's suppose a dictionary itself. So, within a dictionary, yes, is there, but the value itself is another dictionary, the numerical value, and let's suppose the range are normal or something additional.
+
+Okay, so that kind of thing you can add? So, the value itself is a dictionary. S is the key, but value is dictionary with. Numerical value, and then let's suppose one, two, three other stuff. Okay, so?
+
+[Speaker 1]
+So, according to the ranges only, it will detect this normal or abnormal.
+
+[Speaker 2]
+That is correct, but let's suppose the person we don't have a thing like Latable vegetarian. Does he have covered? Where is that that doesn't have diseases at all in his medical until that's why you should look at? This is okay. Which first thing is to select an onology involved first restrict to ontologies, which describe only medical diagnostics?
+
+Okay, and in that you figure out whether? Disease conditioner medical conditions can be incorporated or not. Select one which has both normal values and medical and policymerical
+
+[Speaker 1]
+Conditions. If none of them have. Then we have to introduce ourselves to them to the ontology now. Which is good, only the more we do some maneuver. We can always.
+
+[Speaker 2]
+So, if they have some digital, and this is this condition that will be, you know, otherwise? Uh, how I would do is? We can go and search for anthology of medical diseases, conditions okay, and then pull that and put it. As you know, after this, Dom, no somewhere. We have to introduce them either, I know, either at the root or somewhere else.
+
+We need to add on that subtree mm. Well, that will be used though, but it is anyway, you just have to search through that and figure out only. No,
+
+[Speaker 1]
+Because I don't think something will have specifically both
+
+[Speaker 2]
+People work on this all the time. Okay, so search for those, you know, ontologies. Yeah, I think
+
+[Speaker 1]
+There will be a separate one for diseases, but the integration is also integration. So, what you do is you also do some literature search, right? So? First is. What is called is a diagnostic?
+
+Ontologies. And then.
+
+[Speaker 2]
+This is a medical condition. Or disease ontologies. Okay, these are two types, and let's suppose search for.
+
+For in their integration.
+
+Okay. Hey, if you ask a proper, uh, no, even charge GPT, it will give you. But, I told, you know, out of 10, 7 are useless. Okay, so all fictitious, only sometimes I. Title is correct. Press 10 dollar is useless. I went and searched everything I should do always.
+
+I don't send to me. Okay, you go and search and download the paper, and then only you can believe that this is correct, so I would have centralized. That means you would have been a laughing stock. Okay, so I downloaded every one of them, and I discovered so many things are missing wrong.
+
+Everything, all kinds of mixtures it has done. Yeah, luckily, yeah, and one I had to replace completely something else because it is nothing is it's arbit destruction. Okay, so? So
+
+[Speaker 1]
+Such
+
+[Speaker 2]
+Literature and find out, if okay. So, Gemini is very good, actually, generally. Okay, now, just go do Google and ask. No, introduce a better one actually than childhood emotion. Charging is good for ideas and all this stuff. Okay, so? When we stop using charity only Gemini videos, uh. So, because charge images can be driven well, you can drive it.
+
+Well, if you have an idea where to drive, you know? It can keep on asking to refine nicely. Yeah, so Gemini, I don't know, so I'm not. Why do you do? Yeah, yeah, so you can ask it and. But if your idea, no, your idea, it will. Then, the next person who asks the same question, so be careful what it.
+
+I never ask any new ideas, not disclose my ideas. Yeah, League specifically in literature. If you only want charging video, okay, I want to know what people have done, whether this you know if, what is the difference for this? Okay. Best for learning something you ask? No, I wonder this game is a plan means it will easily generate one nice plan.
+
+So also, the internal presentation like, have you taken slot? Yeah, no,
+
+[Speaker 1]
+No. She said that she sent same presentation slots as earlier she mentioned it will be the same.
+
+[Speaker 2]
+No,
+
+[Speaker 1]
+Why they won't say share the same information between students and guides. See, we don't get half the information that you people get, and then if they send one minute.
+
+[Speaker 4]
+Because last time we had to, I mean, no, no. Last
+
+[Speaker 1]
+Time
+
+[Speaker 4]
+I worked there for me and last year, you've done it. She, she
+
+[Speaker 1]
+Mentioned very clearly. Slots, oh, she has actually given the slots it's not share with you. No, no. That will not be shared with us now. This is the projects have been written exactly as per your brief presentation slots. Oh yeah, so, so I'm downloading, I don't know. Thursday, I think so, first, or we are no nothing.
+
+By the the last?
+
+[Speaker 5]
+There was only one day, no last time.
+
+[Speaker 1]
+My name is amber 24th Friday first. 10, 12, 30. Okay, should I do?
+
+[Speaker 2]
+Yeah, uh, the floor manager is. Panel one.
+
+Okay.
+
+[Speaker 1]
+No, no, no, I don't understand. Huh? Correct here, panel one. Slot is quantity slot. So, you want to go to that, like a presentation.
+
+[Speaker 2]
+Right, and difficult to come here. You don't
+
+[Speaker 1]
+Have any classes yourself under there.
+
+[Speaker 2]
+No, no, who I am. I'm building a department and engineering, so you're doing it.
+
+[Speaker 1]
+Okay, oh, okay, so?
+
+[Speaker 5]
+So, how do you travel so you live near Bajajo?
+
+[Speaker 2]
+Ha! This is okay, this is a cab or something. So when you go to Alanga, which is going to next month. So then I'll have all my this thing. So that time will be yes.
+
+[Speaker 4]
+So, would you like we have gotten like documents to be submitted?
+
+[Speaker 2]
+Are you all right report? No,
+
+[Speaker 4]
+Yeah.
+
+[Speaker 2]
+First chapters and three chapters introduction with literature review?
+
+There are a lot of references here now. See references are less means problem afterwards. Yeah, yeah, and all that to that. Yeah. So,
+
+[Speaker 4]
+Oh, so, what about? Does there like, draft copy of any of the following conference paper journal paper? Okay,
+
+[Speaker 2]
+Are you not written yet until your case see? Like that,
+
+[Speaker 1]
+Only they are doing
+
+[Speaker 2]
+Ai work. No, no, they don't Implement or do anything. Ask
+
+[Speaker 1]
+Me some work and right working projects, so everybody is working. That's all. Yeah.
+
+[Speaker 2]
+Now, it is blue complete version. Yeah, because they want to push Publications. Yeah, it's okay. To do a good project first. Tomorrow everything, all your entries will depend on this only. Because that is the only way they can check. Know what you have done? Yes, so this is
+
+[Speaker 4]
+Then. That's fine. No, like, because my uncle again be like, you guys have not yet applied like this. I mean, we want to make more. I mean, we can finish the first until that part. We can finish, like pushing up to that. And yes, but then making changes in the server and all that could be done after.
+
+[Speaker 3]
+That you can do after that. This is in a research Improvement, is not? I want this to be sought properly. Yeah, that means you need to find medical internation without discussed last week only. See yeah. Okay, Diagnostics and medical condition, right? These two ontologies, integrated or not, are out in degree, even if it is done this modest with this algorithm must be done.
+
+Has to be replaced with metal integrator. Okay, so if you cannot do the integration, but at least the medical entity, okay?
+
+[Speaker 1]
+How to integrategories?
+
+[Speaker 3]
+No, no, it depends on how to integrate to ontologies, right? They may have nothing common other than you create a new route and create. That is one thing, but generally they will have to search for something that can, for example, really. See what I expect is medical conditions? Suppose, covid, or something is there it will come under a whole bunch of stuff?
+
+Okay, and you don't need device. What do you call communicable decisions, then jutonic devices is then natural? So many things will come and go. We'll sit somewhere that is medical condition. Okay, and in that, they may have multiple stuff. For example, okay, so? Cos2 negative or something. Something probably there.
+
+But, on the other hand, this diagnostic side, we will not talk about covet directly, but unless it is covered, rtpcr test see under medical test, right? So, if this is my third one, we forgot, it's not only our ideology and medical, even a blood test is a softest thing like, and all the other days like Kobe RTV series is based on swap.
+
+Okay, so sorry was Bob, right? So yes. So, under that, you may be, say, yes, okay, what is the diagnostics as well as this one? And then, maybe some value rdb share value, okay. How many rounds? Yeah, more than 45 or something. Maybe, say, the quality or not now, this, and so that medical condition may be linked, but it looks like it doesn't have that.
+
+Is, so the condition part is not there. So, what you do is two of you want? How to build this algorithm of building the Dom tree as a soundtrack? Yeah, okay. Two of you work on integration part.
+
+[Speaker 6]
+Okay, okay, so once,
+
+[Speaker 3]
+So you have you've taken some ontology tree and you're trying to build, you know, build your Dom as a subtree of that, that part one this algorithm will be done now. Once the integrator alternology comes, you replace whatever these guys are using. Pick one of these and continue, but we bring replace with integrated art dollars.
+
+Okay. Then, no, that things will be combined. So, what we'll do is, we have our path is to actually. So,
+
+[Speaker 2]
+The
+
+[Speaker 3]
+Auto step one step is, uh, no. Algorithm. Dorm construction. Okay. Uh, subtree. So, this is one part. Another guy is just integrate, okay, build. Integrated ontology. Okay, so this part, so one these two can be integrated combined later.
+
+[Speaker 1]
+Okay,
+
+[Speaker 3]
+These guys can work with anyone ontology.
+
+[Speaker 2]
+Okay.
+
+[Speaker 7]
+Okay, this can you guys can work only? Oh no. Okay, so let's suppose diagnostic ontology only. To start with. Once this integrated comes low, this will be replaced with this guy integral anthology that is a manager. Then we can merge that code.
+
+[Speaker 3]
+Is algorithm you write, assuming you know some ontology is given to you? Oncology tree is given, what is the diagnostic ontology only? Don't bother what other stuff like medical conditions right now? So what this this thing is done? This guy comes with both our diagnosis as well as medical condition, and we look at the ontology and update this algorithm a little bit if needed, and that is an example.
+
+Yeah. Okay, so break like that and work again. Do one integration part one, the Dow Construction okay, at least. This one has to be finished by in dream. Okay, let us try to finish this part at least, so show that yes, we have done this. The next two, three days, no.
+
+So, this down construction is already there, but integrated into the using the on dollars. Okay, but keep this and do the literature review for this. Yes, so that this, we know how to go about doing this? After all, this comes the search him, so many fire that will be done little later.
+
+Yeah, that we have experienced now so we can do something better. But this. In this, we need to do. Okay, yeah, you can write a journal. The problem is, then it needs lot of testing, lot of viewing, and of course, specifically, a lot of lot of innovation. Also, it has to be there, but assuming that this is their.
+
+This algorithm is integration is there, and then some. Some Innovations will then you have such three components are there, so you can try. How
+
+[Speaker 2]
+Will you?
+
+[Speaker 5]
+Test this, because last time we used blue score and Rogue score, right, and?
+
+[Speaker 3]
+Ah, here it is. Yeah, in fact, that is. That is, for the AI part, maybe here. It is more or less actual stuff, right? Okay,
+
+[Speaker 5]
+We have to show like
+
+[Speaker 3]
+An actual real stuff. For example, did it go and develop the correct, uh, Dom tree or not? Yeah. It is plain old numerical key value pair search on testing. You build some Thing by yourself and see whether it's giving correctly or not.
+
+[Speaker 1]
+Those things we can. Yeah, so one way to test this is, suppose, I use this tree and reconstruct. Record.
+
+[Speaker 3]
+It should give match with the original, right? So when I search this yourself, but if they do such, it should give me for x-ray, it should give me similar, you know, you know, testing layer and integration testing?
+
+[Speaker 2]
+So now for inter. Like, how do we show the working
+
+[Speaker 3]
+Like, so sure? Yeah, get your screenshot and all right, okay, and show them looks scary. Like, if you want to see there is, this is the report here. It's a report into Dom. So, this is the report that was there.
+
+[Speaker 2]
+Yeah, one of the
+
+[Speaker 3]
+Things I want you people to change is yes, you can show it in an ID. Okay, that's correct.
+
+[Speaker 2]
+The
+
+[Speaker 3]
+Always show store it in a dot Json file and show that okay, don't show in an ID.
+
+[Speaker 2]
+Okay, okay,
+
+[Speaker 3]
+Your system should be working. Yeah, our output is different. Okay, yeah, this is the ring is fine. Yeah, yeah. What you do is use a visualizer, right? Okay, can you draw this Dom tree from a Dom tree? There will be hundreds of such packages available. It is okay, visualize just to visualize and show.
+
+This is a daunting constructed. This way, nobody can see Warriors okay. Dry it away from this regular rocketry with nodes listed there and? That will make it simple.
+
+Yeah, so work is cut out. Please do this. Okay, so what is today?
+
+Yeah, okay, so again, this. And s***, okay, and? Keep posting. We can have maybe online meetings. Okay, so?

@@ -1,0 +1,28 @@
+MedicalReport
+|-- PatientDemographics
+|   |-- PatientID: MR-2024-00312
+|   |-- PatientName: Priya Nair
+|   |-- Age: 28 years
+|   |-- Gender: Female
+|   `-- DateOfReport: 2024-12-10
+`-- BloodTests
+    |-- CBC
+    |   |-- Hemoglobin: 14.1 g/dL [normal]
+    |   |-- Hematocrit: 42.3 % [normal]
+    |   |-- WBC: 5.6 x10^3/uL [normal]
+    |   |-- RBC: 4.8 x10^6/uL [normal]
+    |   |-- PlateletCount: 245 x10^3/uL [normal]
+    |   |-- Neutrophils: 58 % [normal]
+    |   |-- Lymphocytes: 32 % [normal]
+    |   |-- Monocytes: 5 % [normal]
+    |   |-- Eosinophils: 4 % [normal]
+    |   |-- Basophils: 1 % [normal]
+    |   |-- MCV: 88.1 fL [normal]
+    |   |-- MCH: 29.4 pg [normal]
+    |   `-- MCHC: 33.3 g/dL [normal]
+    |-- LipidProfile
+    |   |-- TotalCholesterol: 178 mg/dL [normal]
+    |   |-- LDL: 95 mg/dL [normal]
+    |   |-- HDL: 52 mg/dL [normal]
+    |   `-- Triglycerides: 115 mg/dL [normal]
+    `-- CRP: 2.1 mg/L [normal]

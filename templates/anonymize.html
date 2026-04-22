@@ -1,0 +1,47 @@
+{% extends "_base.html" %}
+{% block title %}Anonymize · OpenMDR{% endblock %}
+{% block body %}
+
+<div class="card">
+  <h2 style="margin-top:0">Anonymization — retrieval-time PII masking</h2>
+  <p>Per the 4th-meeting mentor note: <em>"Health record is stored as it is… when you pull it out, there should be an option to anonymize. Name is replaced, location, mobile number — personal details."</em></p>
+  <p>The database always holds raw patient identifiers (health-record-level truth). Masking is applied at the retrieval boundary: PatientName → <code>[REDACTED]</code>, PatientID → stable anonymous hash, and any leaf tag matching <code>mobile/phone/email/address</code> is blanked. Age / gender / dates are kept — not identifying alone, and epidemiologically useful.</p>
+
+  {% if not report_id %}
+  <p class="muted">Pick a report to see it side-by-side:</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+    {% for r in reports %}
+      <a href="/dashboard/anonymize/{{ r.report_id }}" class="pill warn" style="text-decoration:none;padding:10px;display:block;text-align:center">
+        {{ r.patient_name or 'Unknown' }}<br>
+        <small style="opacity:0.7">{{ r.report_id }}</small>
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{% if report_id %}
+<div class="card">
+  <h3 style="margin-top:0">Side-by-side: <code>{{ report_id }}</code></h3>
+  <p class="muted">Same DOM — left is what's stored in the DB, right is what a retrieval with <code>--anonymize</code> returns.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <div style="background:#e5f8e5;color:#27ae60;padding:6px 10px;border-radius:4px;font-weight:600;font-size:12px;margin-bottom:6px">DB-SIDE · RAW</div>
+      <pre style="max-height:700px">{{ raw_xml }}</pre>
+    </div>
+    <div>
+      <div style="background:#fff4d6;color:#d4a017;padding:6px 10px;border-radius:4px;font-weight:600;font-size:12px;margin-bottom:6px">RETRIEVAL · ANONYMIZED</div>
+      <pre style="max-height:700px">{{ anon_xml }}</pre>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <a href="/dashboard/anonymize" class="muted" style="text-decoration:none">&larr; Pick another report</a>
+    <span style="margin:0 10px">·</span>
+    <a href="/dashboard/reports/{{ report_id }}">Open full report &rarr;</a>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

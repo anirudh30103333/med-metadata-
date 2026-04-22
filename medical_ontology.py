@@ -1,12 +1,50 @@
 """
-Medical Ontology Tree
-=====================
-Defines a hierarchical ontology of medical diagnostic tests.
-Used by the DOM generator to map extracted values from reports
-to standard medical terms.
+Medical Ontology Tree (Diagnostic)
+==================================
+Defines a hierarchical ontology of medical *diagnostic* tests — blood panels,
+radiology modalities, and patient demographics. Used by the DOM generator to
+map extracted values from reports to canonical terms.
 
-Based on standard medical terminologies (LOINC / SNOMED-CT inspired).
+Provenance
+----------
+- Blood-test leaf names and codes:  LOINC 2.78 (loinc.org), `LONG_COMMON_NAME`
+  vocabulary. Each numeric leaf carries a `loinc` code.
+- Radiology modality names and codes: SNOMED CT International Edition
+  (procedure hierarchy, parent 71388002 "Procedure"). Each modality carries
+  a `snomed` code.
+- Reference ranges: generic adult ranges from Tietz Textbook of Clinical
+  Chemistry and Molecular Diagnostics (6th ed., 2018). These are display
+  defaults — production deployments should override with lab-specific ranges.
+- Panel groupings (CBC, LipidProfile, ThyroidPanel, ...) are project-local
+  containers, not LOINC panels. Panel-level LOINC codes are attached via
+  `panel_loinc` where a direct LOINC panel exists.
+
+Scope (per 4th-meeting plan)
+----------------------------
+This file is the **diagnostic ontology only**. The integration with a separate
+**medical-condition / disease ontology** is owned by the other sub-team and
+will be merged later. When that integrated ontology lands, this module's
+`ONTOLOGY_TREE` will be extended (conditions attach below diagnostic leaves
+via the integrated ontology's linking rules); `resolve_alias`, `get_node`,
+and `prune_ontology` signatures will not change.
+
+Invariants
+----------
+- Every leaf dict MUST have `type` ("numeric" or "text") and `unit`
+  (explicit `None` allowed for text leaves and radiology findings).
+- Numeric leaves SHOULD have `ref_range`: either a `(low, high)` tuple (with
+  `None` meaning unbounded on that side) or a dict of gender -> (low, high).
+- Numeric leaves SHOULD carry a `loinc` code (LOINC 2.78).
+- Radiology leaves intentionally carry no `ref_range` — findings are free text.
+- Radiology modality nodes SHOULD carry a `snomed` code (procedure concept).
 """
+
+ONTOLOGY_VERSION = "0.1-diagnostic"  # bumped when ONTOLOGY_TREE changes
+ONTOLOGY_SOURCES = {
+    "loinc":  "LOINC 2.78 (https://loinc.org)",
+    "snomed": "SNOMED CT International Edition (https://browser.ihtsdotools.org)",
+    "ranges": "Tietz Textbook of Clinical Chemistry, 6th ed. (2018)",
+}
 
 # ──────────────────────────────────────────────────────────────────────
 #  ONTOLOGY TREE — nested dict structure
@@ -24,61 +62,68 @@ ONTOLOGY_TREE = {
         },
         "BloodTests": {
             "CBC": {
-                "Hemoglobin":     {"type": "numeric", "unit": "g/dL",     "ref_range": {"male": (13.0, 17.0), "female": (12.0, 15.5)}},
-                "Hematocrit":     {"type": "numeric", "unit": "%",        "ref_range": (36.0, 54.0)},
-                "WBC":            {"type": "numeric", "unit": "x10^3/uL", "ref_range": (4.5, 11.0)},
-                "RBC":            {"type": "numeric", "unit": "x10^6/uL", "ref_range": (4.0, 6.0)},
-                "PlateletCount":  {"type": "numeric", "unit": "x10^3/uL", "ref_range": (150, 400)},
-                "Neutrophils":    {"type": "numeric", "unit": "%",        "ref_range": (40, 70)},
-                "Lymphocytes":    {"type": "numeric", "unit": "%",        "ref_range": (20, 40)},
-                "Monocytes":      {"type": "numeric", "unit": "%",        "ref_range": (2, 8)},
-                "Eosinophils":    {"type": "numeric", "unit": "%",        "ref_range": (1, 4)},
-                "Basophils":      {"type": "numeric", "unit": "%",        "ref_range": (0, 1)},
-                "MCV":            {"type": "numeric", "unit": "fL",       "ref_range": (80, 100)},
-                "MCH":            {"type": "numeric", "unit": "pg",       "ref_range": (27, 33)},
-                "MCHC":           {"type": "numeric", "unit": "g/dL",     "ref_range": (32, 36)},
-                "ESR":            {"type": "numeric", "unit": "mm/hr",    "ref_range": (0, 20)},
+                "_panel_loinc": "58410-2",
+                "Hemoglobin":     {"type": "numeric", "unit": "g/dL",     "ref_range": {"male": (13.0, 17.0), "female": (12.0, 15.5)}, "loinc": "718-7"},
+                "Hematocrit":     {"type": "numeric", "unit": "%",        "ref_range": (36.0, 54.0), "loinc": "4544-3"},
+                "WBC":            {"type": "numeric", "unit": "x10^3/uL", "ref_range": (4.5, 11.0),  "loinc": "6690-2"},
+                "RBC":            {"type": "numeric", "unit": "x10^6/uL", "ref_range": (4.0, 6.0),   "loinc": "789-8"},
+                "PlateletCount":  {"type": "numeric", "unit": "x10^3/uL", "ref_range": (150, 400),   "loinc": "777-3"},
+                "Neutrophils":    {"type": "numeric", "unit": "%",        "ref_range": (40, 70),     "loinc": "770-8"},
+                "Lymphocytes":    {"type": "numeric", "unit": "%",        "ref_range": (20, 40),     "loinc": "736-9"},
+                "Monocytes":      {"type": "numeric", "unit": "%",        "ref_range": (2, 8),       "loinc": "5905-5"},
+                "Eosinophils":    {"type": "numeric", "unit": "%",        "ref_range": (1, 4),       "loinc": "713-8"},
+                "Basophils":      {"type": "numeric", "unit": "%",        "ref_range": (0, 1),       "loinc": "706-2"},
+                "MCV":            {"type": "numeric", "unit": "fL",       "ref_range": (80, 100),    "loinc": "787-2"},
+                "MCH":            {"type": "numeric", "unit": "pg",       "ref_range": (27, 33),     "loinc": "785-6"},
+                "MCHC":           {"type": "numeric", "unit": "g/dL",     "ref_range": (32, 36),     "loinc": "786-4"},
+                "ESR":            {"type": "numeric", "unit": "mm/hr",    "ref_range": (0, 20),      "loinc": "4537-7"},
             },
             "LipidProfile": {
-                "TotalCholesterol": {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 200)},
-                "LDL":              {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 100)},
-                "HDL":              {"type": "numeric", "unit": "mg/dL", "ref_range": (40, None)},
-                "Triglycerides":    {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 150)},
-                "VLDL":             {"type": "numeric", "unit": "mg/dL", "ref_range": (5, 40)},
+                "_panel_loinc": "57698-3",
+                "TotalCholesterol": {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 200),   "loinc": "2093-3"},
+                "LDL":              {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 100),   "loinc": "13457-7"},
+                "HDL":              {"type": "numeric", "unit": "mg/dL", "ref_range": (40, None), "loinc": "2085-9"},
+                "Triglycerides":    {"type": "numeric", "unit": "mg/dL", "ref_range": (0, 150),   "loinc": "2571-8"},
+                "VLDL":             {"type": "numeric", "unit": "mg/dL", "ref_range": (5, 40),    "loinc": "13458-5"},
             },
             "ThyroidPanel": {
-                "TSH":  {"type": "numeric", "unit": "mIU/L",  "ref_range": (0.4, 4.0)},
-                "T3":   {"type": "numeric", "unit": "ng/dL",  "ref_range": (80, 200)},
-                "T4":   {"type": "numeric", "unit": "ug/dL",  "ref_range": (5.0, 12.0)},
-                "FreeT3": {"type": "numeric", "unit": "pg/mL", "ref_range": (2.0, 4.4)},
-                "FreeT4": {"type": "numeric", "unit": "ng/dL", "ref_range": (0.8, 1.8)},
+                "_panel_loinc": "55204-1",
+                "TSH":    {"type": "numeric", "unit": "mIU/L", "ref_range": (0.4, 4.0),  "loinc": "3016-3"},
+                "T3":     {"type": "numeric", "unit": "ng/dL", "ref_range": (80, 200),   "loinc": "3053-6"},
+                "T4":     {"type": "numeric", "unit": "ug/dL", "ref_range": (5.0, 12.0), "loinc": "3026-2"},
+                "FreeT3": {"type": "numeric", "unit": "pg/mL", "ref_range": (2.0, 4.4),  "loinc": "3051-0"},
+                "FreeT4": {"type": "numeric", "unit": "ng/dL", "ref_range": (0.8, 1.8),  "loinc": "3024-7"},
             },
             "RenalPanel": {
-                "Creatinine":  {"type": "numeric", "unit": "mg/dL",  "ref_range": (0.6, 1.2)},
-                "BUN":         {"type": "numeric", "unit": "mg/dL",  "ref_range": (7, 20)},
-                "UricAcid":    {"type": "numeric", "unit": "mg/dL",  "ref_range": (3.0, 7.0)},
+                "Creatinine":  {"type": "numeric", "unit": "mg/dL", "ref_range": (0.6, 1.2), "loinc": "2160-0"},
+                "BUN":         {"type": "numeric", "unit": "mg/dL", "ref_range": (7, 20),    "loinc": "3094-0"},
+                "UricAcid":    {"type": "numeric", "unit": "mg/dL", "ref_range": (3.0, 7.0), "loinc": "3084-1"},
             },
             "LiverPanel": {
-                "ALT":            {"type": "numeric", "unit": "U/L",   "ref_range": (7, 56)},
-                "AST":            {"type": "numeric", "unit": "U/L",   "ref_range": (10, 40)},
-                "AlkalinePhosphatase": {"type": "numeric", "unit": "U/L", "ref_range": (44, 147)},
-                "TotalBilirubin": {"type": "numeric", "unit": "mg/dL", "ref_range": (0.1, 1.2)},
-                "Albumin":        {"type": "numeric", "unit": "g/dL",  "ref_range": (3.5, 5.5)},
+                "_panel_loinc": "24325-3",
+                "ALT":                 {"type": "numeric", "unit": "U/L",   "ref_range": (7, 56),     "loinc": "1742-6"},
+                "AST":                 {"type": "numeric", "unit": "U/L",   "ref_range": (10, 40),    "loinc": "1920-8"},
+                "AlkalinePhosphatase": {"type": "numeric", "unit": "U/L",   "ref_range": (44, 147),   "loinc": "6768-6"},
+                "TotalBilirubin":      {"type": "numeric", "unit": "mg/dL", "ref_range": (0.1, 1.2),  "loinc": "1975-2"},
+                "Albumin":             {"type": "numeric", "unit": "g/dL",  "ref_range": (3.5, 5.5),  "loinc": "1751-7"},
             },
             "DiabetesPanel": {
-                "FastingGlucose":  {"type": "numeric", "unit": "mg/dL", "ref_range": (70, 100)},
-                "HbA1c":           {"type": "numeric", "unit": "%",     "ref_range": (4.0, 5.6)},
-                "PostprandialGlucose": {"type": "numeric", "unit": "mg/dL", "ref_range": (70, 140)},
+                "FastingGlucose":      {"type": "numeric", "unit": "mg/dL", "ref_range": (70, 100), "loinc": "1558-6"},
+                "HbA1c":               {"type": "numeric", "unit": "%",     "ref_range": (4.0, 5.6),"loinc": "4548-4"},
+                "PostprandialGlucose": {"type": "numeric", "unit": "mg/dL", "ref_range": (70, 140), "loinc": "1521-4"},
             },
-            "CRP": {"type": "numeric", "unit": "mg/L", "ref_range": (0, 10)},
+            "CRP": {"type": "numeric", "unit": "mg/L", "ref_range": (0, 10), "loinc": "1988-5"},
         },
         "RadiologyTests": {
-            "XRay":  {"type": "text", "unit": None, "findings": True},
-            "CT":    {"type": "text", "unit": None, "findings": True},
-            "MRI":   {"type": "text", "unit": None, "findings": True},
-            "ECG":   {"type": "text", "unit": None, "findings": True},
-            "DEXA":  {"type": "text", "unit": None, "findings": True},
-            "Ultrasound": {"type": "text", "unit": None, "findings": True},
+            # Each modality is an internal node with Findings/Impression leaves,
+            # so every DOM node is an ontology term (4th-meeting invariant).
+            # SNOMED codes on the modality node point at the procedure concept.
+            "XRay":       {"_snomed": "363680008", "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
+            "CT":         {"_snomed": "77477000",  "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
+            "MRI":        {"_snomed": "113091000", "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
+            "ECG":        {"_snomed": "29303009",  "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
+            "DEXA":       {"_snomed": "312681000", "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
+            "Ultrasound": {"_snomed": "16310003",  "Findings": {"type": "text", "unit": None}, "Impression": {"type": "text", "unit": None}},
         },
     }
 }
@@ -256,6 +301,18 @@ def get_ontology_tree():
     return ONTOLOGY_TREE
 
 
+def _iter_children(node):
+    """Yield (key, child) for real ontology children, skipping metadata keys
+    like `_panel_loinc`, `_snomed`, etc., which decorate internal nodes but
+    are not themselves ontology terms."""
+    if not isinstance(node, dict):
+        return
+    for key, child in node.items():
+        if isinstance(key, str) and key.startswith("_"):
+            continue
+        yield key, child
+
+
 def get_node(path_tuple):
     """
     Navigate to a node in the ontology tree given a path tuple.
@@ -285,42 +342,61 @@ def get_all_leaf_terms():
         if isinstance(node, dict) and "type" in node:
             leaves.append(path[-1])
             return
-        if isinstance(node, dict):
-            for key, child in node.items():
-                _walk(child, path + [key])
+        for key, child in _iter_children(node):
+            _walk(child, path + [key])
     _walk(ONTOLOGY_TREE, [])
     return leaves
 
 
+def get_all_leaf_paths():
+    """Return every ontology leaf as a full path tuple (ontology order)."""
+    paths = []
+    def _walk(node, path):
+        if isinstance(node, dict) and "type" in node:
+            paths.append(tuple(path))
+            return
+        for key, child in _iter_children(node):
+            _walk(child, path + [key])
+    _walk(ONTOLOGY_TREE, [])
+    return paths
+
+
 def prune_ontology(found_terms):
     """
-    Given a set of found ontology path tuples, return a pruned copy
-    of the ontology tree that only contains the branches leading to
-    those terms.
-
-    Args:
-        found_terms: list of ontology path tuples
-                     e.g. [("MedicalReport","BloodTests","CBC","Hemoglobin"), ...]
-
-    Returns:
-        A pruned dict (same nested structure but only relevant branches).
+    Return a pruned copy of ONTOLOGY_TREE containing exactly the branches
+    leading to `found_terms`. Child order in the pruned tree follows the
+    ontology's own declaration order, NOT the caller's insertion order —
+    this guarantees the DOM is a true structural subtree of the ontology
+    regardless of extraction ordering.
     """
+    wanted = {tuple(p) for p in found_terms}
+
+    def _walk(node, path):
+        # Leaf in the ontology
+        if isinstance(node, dict) and "type" in node:
+            return dict(node) if path in wanted else None
+
+        if not isinstance(node, dict):
+            return None
+
+        out = {}
+        for key, child in _iter_children(node):  # ontology order, skip meta
+            child_path = path + (key,)
+            # Keep a node if it is a wanted path, or any descendant is wanted
+            if child_path in wanted and not (isinstance(child, dict) and "type" not in child):
+                out[key] = dict(child) if isinstance(child, dict) else child
+                continue
+            if child_path in wanted or any(w[:len(child_path)] == child_path for w in wanted):
+                sub = _walk(child, child_path)
+                if sub is not None:
+                    out[key] = sub
+        return out if out else None
+
     pruned = {}
-    for path in found_terms:
-        node = pruned
-        full_node = ONTOLOGY_TREE
-        for i, key in enumerate(path):
-            if isinstance(full_node, dict) and key in full_node:
-                full_node = full_node[key]
-            else:
-                break
-            if key not in node:
-                # If this is the leaf (last element), copy the leaf metadata
-                if i == len(path) - 1:
-                    node[key] = dict(full_node) if isinstance(full_node, dict) else full_node
-                else:
-                    node[key] = {}
-            node = node[key]
+    for top_key, top_node in ONTOLOGY_TREE.items():
+        sub = _walk(top_node, (top_key,))
+        if sub is not None:
+            pruned[top_key] = sub
     return pruned
 
 
@@ -330,18 +406,17 @@ def get_aliases_for_path(path_tuple):
 
 
 def print_ontology_tree(node=None, indent=0, name=""):
-    """Pretty-print the ontology tree."""
+    """Pretty-print the ontology tree. ASCII-only for cross-platform consoles."""
     if node is None:
         node = ONTOLOGY_TREE
         name = "Medical Ontology"
     prefix = "  " * indent
     if isinstance(node, dict) and "type" in node:
-        # Leaf node
         unit = node.get("unit", "")
-        print(f"{prefix}├── {name} [{unit or 'text'}]")
+        print(f"{prefix}|-- {name} [{unit or 'text'}]")
     elif isinstance(node, dict):
-        print(f"{prefix}{'└── ' if indent > 0 else ''}{name}")
-        for i, (key, child) in enumerate(node.items()):
+        print(f"{prefix}{'`-- ' if indent > 0 else ''}{name}")
+        for key, child in _iter_children(node):
             print_ontology_tree(child, indent + 1, key)
 
 

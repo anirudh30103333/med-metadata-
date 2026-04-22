@@ -19,15 +19,21 @@
         .abnormal { color: #e74c3c; font-weight: bold; }
         .normal { color: #27ae60; }
         .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
     
 </style></head><body>
 <div class='report'>
 <h1>Medical Report Metadata (DOM)</h1>
-<p class='meta'>Report ID: report_005_xray_cbc | Generated: 2026-04-18T20:55:29.241041</p>
+<p class='meta'>Report ID: report_005_xray_cbc | Generated: 2026-04-22T20:51:23.572049</p>
 <h2>Patient Demographics</h2>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
-<tr><td>Patient Name</td><td>Mohan Lal</td><td></td><td class='normal'></td></tr>
 <tr><td>Patient ID</td><td>MR-2024-00455</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient Name</td><td>Mohan Lal</td><td></td><td class='normal'></td></tr>
 <tr><td>Age</td><td>45</td><td>years</td><td class='normal'></td></tr>
 <tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
 <tr><td>Date Of Report</td><td>2024-11-28</td><td></td><td class='normal'></td></tr>
@@ -40,4 +46,22 @@
 <tr><td>Platelet Count</td><td>195</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
 <tr><td>Neutrophils</td><td>72</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 </table>
+<h2>Radiology Tests</h2>
+<h3>XRay</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Findings</td><td>- Heart size appears normal. Cardiothoracic ratio within normal limits.
+- Both lung fields are clear. No focal consolidation or mass lesion seen.
+- No pleural effusion noted bilaterally.
+- Costophrenic angles are sharp.
+- Mediastinal silhouette is normal.
+- Trachea is central.
+- Bony thorax appears intact. No fractures seen.
+- Bilateral hilar shadows are normal.</td><td></td><td class='normal'></td></tr>
+<tr><td>Impression</td><td>- Normal chest X-ray. No acute cardiopulmonary abnormality.</td><td></td><td class='normal'></td></tr>
+</table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Leukocytosis</td><td class='cond-codes'>Mondo:MONDO:0002608<br>SNOMED:52674009<br>ICD-10:D72.829<br>UMLS:C0023518</td><td class='cond-evidence'>WBC > 11.0 (observed 11.5 x10^3/uL)</td></tr>
+</table></div>
 </div></body></html>

@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% block title %}Reports · OpenMDR{% endblock %}
+{% block body %}
+
+<div class="card">
+  <h2 style="margin-top:0">All processed reports</h2>
+  <p class="muted">One card per sample report. Click to open the per-report drill-down (Raw → Extracted → DOM Tree → Conditions → Final).</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+  {% for r in reports %}
+  <a href="/dashboard/reports/{{ r.report_id }}" style="text-decoration:none;color:inherit">
+    <div class="card" style="transition:transform 0.1s;cursor:pointer" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <h3 style="margin:0 0 4px 0">{{ r.patient_name or 'Unknown' }}</h3>
+          <div class="muted">{{ r.report_id }}</div>
+        </div>
+        <span class="pill {{ 'warn' if r.report_type == 'radiology' else 'good' }}">{{ r.report_type }}</span>
+      </div>
+      <div style="margin-top:12px;font-size:13px">
+        <div><span class="muted">Age/Gender:</span> {{ r.patient_age or '—' }} / {{ r.patient_gender or '—' }}</div>
+        <div><span class="muted">Date:</span> {{ r.report_date or '—' }}</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+        {% if r.abnormal_count %}
+          <span class="pill bad">{{ r.abnormal_count }} abnormal</span>
+        {% endif %}
+        {% if r.condition_count %}
+          <span class="pill cond">{{ r.condition_count }} conditions</span>
+        {% endif %}
+        {% if not r.abnormal_count and not r.condition_count %}
+          <span class="pill good">all normal</span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+{% endblock %}

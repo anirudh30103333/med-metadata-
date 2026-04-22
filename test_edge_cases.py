@@ -342,7 +342,7 @@ class TestDOMEdgeCases(unittest.TestCase):
     """Edge cases for DOM generation."""
 
     def test_unmapped_test_name(self):
-        """Tests with names not in the alias map should go to UnmappedTests."""
+        """Tests with names not in the alias map should go to Extensions."""
         data = {
             "patient_info": {},
             "blood_tests": {
@@ -351,9 +351,9 @@ class TestDOMEdgeCases(unittest.TestCase):
             "radiology": {},
         }
         mapped = map_to_ontology(data)
-        # Should still produce a mapping (under UnmappedTests)
+        # Should still produce a mapping (under Extensions)
         self.assertEqual(len(mapped), 1)
-        self.assertIn("UnmappedTests", mapped[0][0])
+        self.assertIn("Extensions", mapped[0][0])
 
     def test_dom_with_radiology_findings(self):
         """DOM with radiology data should include Findings/Impression."""

@@ -1,18 +1,31 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_005_xray_cbc" generatedAt="2026-04-18T20:52:17.364119">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_005_xray_cbc" generatedAt="2026-04-22T14:11:41.927054">
   <PatientDemographics>
-    <PatientName dataType="text">Mohan Lal</PatientName>
     <PatientID dataType="text">MR-2024-00455</PatientID>
-    <Age dataType="numeric" unit="years" standardUnit="years">45</Age>
+    <PatientName dataType="text">Mohan Lal</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">45</Age>
     <Gender dataType="text">Male</Gender>
     <DateOfReport dataType="text">2024-11-28</DateOfReport>
   </PatientDemographics>
   <BloodTests>
     <CBC>
-      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">15.2</Hemoglobin>
-      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">11.5</WBC>
-      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">195</PlateletCount>
-      <Neutrophils unit="%" dataType="numeric" standardUnit="%" refLow="40" refHigh="70">72</Neutrophils>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="normal">15.2</Hemoglobin>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="abnormal">11.5</WBC>
+      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">195</PlateletCount>
+      <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="abnormal">72</Neutrophils>
     </CBC>
   </BloodTests>
+  <RadiologyTests>
+    <XRay>
+      <Findings dataType="text">- Heart size appears normal. Cardiothoracic ratio within normal limits.
+- Both lung fields are clear. No focal consolidation or mass lesion seen.
+- No pleural effusion noted bilaterally.
+- Costophrenic angles are sharp.
+- Mediastinal silhouette is normal.
+- Trachea is central.
+- Bony thorax appears intact. No fractures seen.
+- Bilateral hilar shadows are normal.</Findings>
+      <Impression dataType="text">- Normal chest X-ray. No acute cardiopulmonary abnormality.</Impression>
+    </XRay>
+  </RadiologyTests>
 </MedicalReport>

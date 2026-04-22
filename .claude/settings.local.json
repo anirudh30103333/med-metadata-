@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import graphviz; print\\(graphviz.__version__\\)\")",
+      "Bash(python dom_visualizer.py)"
+    ]
+  }
+}

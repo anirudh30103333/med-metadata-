@@ -19,11 +19,17 @@
         .abnormal { color: #e74c3c; font-weight: bold; }
         .normal { color: #27ae60; }
         .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
     
 </style></head><body>
 <div class='report'>
 <h1>Medical Report Metadata (DOM)</h1>
-<p class='meta'>Report ID: report_007_realworld_thyroid_female | Generated: 2026-04-18T20:55:29.295242</p>
+<p class='meta'>Report ID: report_007_realworld_thyroid_female | Generated: 2026-04-22T20:51:23.598421</p>
 <h2>Patient Demographics</h2>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
 <tr><td>Age</td><td>38</td><td>years</td><td class='normal'></td></tr>
@@ -31,14 +37,6 @@
 <tr><td>Date Of Report</td><td>18-Jan-2025</td><td></td><td class='normal'></td></tr>
 </table>
 <h2>Blood Tests</h2>
-<h3>Thyroid Panel</h3>
-<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
-<tr><td>TSH</td><td>9.82</td><td>mIU/L</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
-<tr><td>T3</td><td>68</td><td>ng/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
-<tr><td>T4</td><td>4.8</td><td>ug/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
-<tr><td>Free T3</td><td>2.1</td><td>pg/mL</td><td class='normal'>✓ Normal</td></tr>
-<tr><td>Free T4</td><td>0.62</td><td>ng/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
-</table>
 <h3>CBC</h3>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
 <tr><td>Hemoglobin</td><td>11.2</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
@@ -54,7 +52,7 @@
 <tr><td>MCV</td><td>87.8</td><td>fL</td><td class='normal'>✓ Normal</td></tr>
 <tr><td>MCH</td><td>28</td><td>pg</td><td class='normal'>✓ Normal</td></tr>
 <tr><td>MCHC</td><td>31.9</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
-<tr><td>ESR</td><td>28</td><td>mm/hr</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>ESR</td><td>28</td><td>mm</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 </table>
 <h3>Lipid Profile</h3>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
@@ -64,4 +62,18 @@
 <tr><td>Triglycerides</td><td>170</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 <tr><td>VLDL</td><td>34</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
 </table>
+<h3>Thyroid Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>TSH</td><td>9.82</td><td>µIU/mL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>T3</td><td>68</td><td>ng/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>T4</td><td>4.8</td><td>µg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Free T3</td><td>2.1</td><td>pg/mL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Free T4</td><td>0.62</td><td>ng/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Hypothyroidism</td><td class='cond-codes'>Mondo:MONDO:0005420<br>SNOMED:40930008<br>ICD-10:E03.9<br>UMLS:C0020676</td><td class='cond-evidence'>TSH > 4.0 (observed 9.82 mIU/L)</td></tr>
+<tr><td class='cond-name'>Anemia</td><td class='cond-codes'>Mondo:MONDO:0002280<br>SNOMED:271737000<br>ICD-10:D64.9<br>UMLS:C0002871</td><td class='cond-evidence'>Hemoglobin < 12.0 (observed 11.2 g/dL)</td></tr>
+</table></div>
 </div></body></html>

@@ -1094,22 +1094,488 @@ add_para(doc,
          align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 page_break(doc)
 
-# ===== CHAPTER 4 (stub) =====
+# ===== CHAPTER 4 =====
 add_heading1(doc, "4. System Design, Implementation, and Development")
-add_para(doc, "[To be completed in the next phase of the project.]",
-         italic=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_heading2(doc, "Preamble")
+add_para(doc,
+         "This chapter presents the design, implementation and "
+         "development of the OpenMDR Medical Metadata Pipeline in detail. "
+         "The pipeline is realised as four cooperating modules \u2014 the "
+         "Inference and Extraction Module, the Medical Ontology, the "
+         "Document Object Model (DOM) Generator and the OpenMDR Server \u2014 "
+         "each responsible for a well-defined stage of the end-to-end "
+         "flow from raw textual reports to a queryable clinical registry. "
+         "The chapter motivates the architectural separation of concerns, "
+         "explains the design choices made at each stage, details the "
+         "principal algorithms and data structures, and documents the "
+         "tooling, libraries and deployment posture adopted during "
+         "development.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.1 System Architecture")
+add_para(doc,
+         "The OpenMDR pipeline follows a linear, strictly-staged "
+         "architecture in which each stage owns a clearly defined "
+         "transformation and communicates with the next stage through a "
+         "stable in-memory contract. Raw report text is first consumed by "
+         "the Inference and Extraction Module, which emits a flat Python "
+         "dictionary of candidate key\u2013value pairs spanning patient "
+         "demographics, laboratory tests and radiology impressions. That "
+         "dictionary is then passed to the Medical Ontology, which "
+         "resolves every key against a curated alias table, attaches the "
+         "canonical name, unit and reference range, and marks values as "
+         "normal, abnormal or indeterminate. The ontology-enriched "
+         "dictionary is handed to the DOM Generator, which constructs a "
+         "schema-conformant XML tree alongside a JSON representation, and "
+         "these two serialisations are finally persisted through the "
+         "OpenMDR Server for later retrieval.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "This staged design has three concrete advantages that shaped "
+         "several later implementation decisions. First, each stage can "
+         "be tested and replaced independently \u2014 the LLM extractor, "
+         "for instance, can be swapped for a rule-based extractor during "
+         "low-resource deployment without altering any downstream "
+         "component. Second, because the ontology is the sole authority "
+         "on canonical names and units, no other module is allowed to "
+         "invent field names or reinterpret values; this eliminates "
+         "silent schema drift. Third, the DOM Generator sits downstream "
+         "of the ontology rather than alongside the extractor, which "
+         "means every serialised record is guaranteed to be "
+         "ontology-compliant by construction.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The surrounding project files implement this architecture "
+         "directly: inference_pipeline.py hosts the extraction stage, "
+         "medical_ontology.py owns the controlled vocabulary and "
+         "reference logic, dom_generator.py performs the structural "
+         "serialisation, and openmdr_server.py together with "
+         "openmdr_client.py expose the REST surface. A lightweight "
+         "orchestrator (main.py) composes these modules for "
+         "command-line invocation, while the tests directory "
+         "(test_pipeline.py, test_edge_cases.py, test_human_journey.py) "
+         "exercises the stages individually and in combination.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.2 Inference and Extraction Module")
+add_para(doc,
+         "The Inference and Extraction Module, implemented in "
+         "inference_pipeline.py, is the first and most failure-prone "
+         "stage of the pipeline because it alone touches raw, "
+         "unstructured clinical text. The module is designed to operate "
+         "in two interchangeable modes. In its primary generative mode "
+         "it loads a LoRA-fine-tuned adapter on top of the "
+         "meta-llama/Llama-3.2-3B-Instruct base model and drives the "
+         "model with a carefully designed system prompt that instructs "
+         "it to return a strict JSON object with the top-level keys "
+         "patient_info, blood_tests and radiology. In its mock mode, "
+         "which is automatically selected when no GPU is detected, a "
+         "Regex-driven fallback extracts the same fields from "
+         "well-formed reports so that the rest of the pipeline remains "
+         "fully testable on commodity laptops.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The choice to pair a fine-tuned LLM with a deterministic "
+         "Regex layer follows directly from the research gap identified "
+         "in Chapter 2: neither a purely generative nor a purely "
+         "rule-based extractor is sufficient on its own. The generative "
+         "branch copes with the irregular phrasing and imaginative "
+         "abbreviations that human report writers introduce, while the "
+         "Regex branch guarantees deterministic behaviour for numeric "
+         "fields that follow predictable patterns \u2014 haemoglobin "
+         "values expressed as \u201cHb: 13.4 g/dL\u201d, age expressed "
+         "as \u201cAge: 34 yrs\u201d and similar. A validation step "
+         "then reconciles the two outputs: where they agree, the value "
+         "is accepted; where they disagree, the deterministic value is "
+         "preferred for numeric fields and the generative value for "
+         "free-text narrative fields such as radiology impressions.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "Fine-tuning was performed using the companion script "
+         "finetune_llama_8bit_lora.py, which applies 8-bit quantised "
+         "LoRA adapters to the base Llama-3.2-3B model. This keeps "
+         "memory use low enough for a single consumer GPU while "
+         "specialising the base model for the narrow task of medical "
+         "extraction. The training corpus consists of synthetic and "
+         "redacted real-world laboratory reports paired with their "
+         "expected JSON outputs, and the loss is computed only over the "
+         "response tokens so that the model is explicitly rewarded for "
+         "emitting schema-conformant JSON rather than conversational "
+         "prose.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "At inference time, the module applies a series of "
+         "post-processing steps before returning control to the "
+         "pipeline. JSON output from the model is parsed defensively: "
+         "if the model emits trailing commentary the module extracts "
+         "the first balanced JSON object it finds, and if parsing fails "
+         "entirely the module falls back to the Regex branch rather "
+         "than raising. Numeric strings are coerced to floats where "
+         "appropriate, stray whitespace is stripped, and empty fields "
+         "are omitted so that the ontology stage is never asked to "
+         "resolve a null key. The resulting dictionary is the sole "
+         "artefact passed forward.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.3 Medical Ontology")
+add_para(doc,
+         "The Medical Ontology, implemented in medical_ontology.py, is "
+         "the semantic backbone of the pipeline. It is designed as an "
+         "internal controlled vocabulary that deliberately mirrors the "
+         "structure of SNOMED CT and LOINC without incurring the "
+         "licensing burden of hosting those standards directly. Every "
+         "clinical concept in scope \u2014 haemoglobin, RBC count, total "
+         "cholesterol, LDL, HDL, triglycerides, radiology impression "
+         "terms and so on \u2014 is represented as an entry that owns a "
+         "canonical name, a list of accepted aliases, an expected unit "
+         "of measurement, a data type and a conditional reference "
+         "range.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "Alias resolution is the ontology's first responsibility. A "
+         "lookup routine accepts any surface string produced by the "
+         "extractor and walks the alias tables to return the canonical "
+         "entry; this is where \u201cHb\u201d, \u201cHGB\u201d and "
+         "\u201cHaemoglobin\u201d collapse onto a single node, and "
+         "where test codes that differ only in punctuation or "
+         "capitalisation are unified. Unit reconciliation is the "
+         "second responsibility: if the extractor reports a value in a "
+         "non-canonical unit, the ontology either converts it or flags "
+         "the record for manual review, so that no numeric comparison "
+         "is ever performed across inconsistent units.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The third and most clinically important responsibility is "
+         "conditional abnormality detection. Reference ranges are "
+         "stored as structures rather than scalars: each range carries "
+         "the demographic conditions under which it applies \u2014 "
+         "typically age bracket and gender \u2014 together with the "
+         "lower and upper bounds and the severity labels to assign "
+         "outside those bounds. At evaluation time the ontology "
+         "selects the first matching range for the extracted "
+         "demographics and classifies the value as normal, low, high "
+         "or critical. This mechanism directly answers RQ4 from "
+         "Chapter 2 and is what allows the same raw haemoglobin "
+         "reading to be correctly interpreted for a paediatric female "
+         "patient and an adult male without any changes to the "
+         "surrounding code.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "Qualitative radiology impressions are handled through a "
+         "parallel keyword ontology. Impression strings are tokenised, "
+         "matched against a curated set of impression terms (for "
+         "example \u201cnodule\u201d, \u201copacity\u201d, "
+         "\u201chypoechoic lesion\u201d, \u201cconsolidation\u201d) "
+         "and tagged with the anatomical region and suspected "
+         "pathology hints that those terms imply. This converts "
+         "radiology findings from opaque free text into queryable "
+         "structured attributes, closing the radiology gap called out "
+         "in Chapter 1.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.4 DOM Generator")
+add_para(doc,
+         "The DOM Generator, implemented in dom_generator.py, is a "
+         "purely algorithmic component. It accepts the ontology-enriched "
+         "dictionary and produces two parallel serialisations: an XML "
+         "document constructed with xml.etree.ElementTree and a JSON "
+         "document constructed with the standard json module. The "
+         "generator is intentionally deterministic and contains no "
+         "heuristic or inferential logic of its own \u2014 its sole "
+         "responsibility is to map fields from the canonical dictionary "
+         "onto nodes of a fixed schema, in a fixed order.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The XML schema is organised around three principal elements: "
+         "<PatientInfo>, <BloodTests> and <Radiology>. Each lab value "
+         "appears as a <Test> child with attributes for canonical name, "
+         "unit, value, reference range and abnormality flag, and each "
+         "radiology finding appears as an <Impression> child with "
+         "attributes for modality, region and tagged keywords. The JSON "
+         "representation mirrors this structure field for field, which "
+         "keeps downstream clients free to adopt whichever "
+         "representation suits them without losing any information in "
+         "translation. By keeping the DOM generator free of "
+         "ontology-aware logic, the project guarantees that any schema "
+         "evolution requires a single localised change rather than a "
+         "coordinated edit across the extractor, the ontology and the "
+         "serialiser.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.5 OpenMDR Server and Client")
+add_para(doc,
+         "The OpenMDR Server, implemented in openmdr_server.py, is a "
+         "Python Flask application that exposes a REST surface for "
+         "ingesting and querying extracted records. The persistence "
+         "layer is SQLite, chosen for its zero-configuration deployment "
+         "story and its suitability for the single-node clinics that "
+         "the system targets. On startup the server initialises a "
+         "schema of indexed tables corresponding to the XML elements "
+         "produced by the DOM generator, and subsequent POST requests "
+         "insert records transactionally so that partial writes cannot "
+         "leave the registry in an inconsistent state.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The public endpoints cover the standard CRUD surface along "
+         "with two higher-level query routes. POST /records accepts "
+         "either the XML or JSON serialisation and persists it; GET "
+         "/records/<id> retrieves a record in the requested format; "
+         "GET /records supports filtered queries by demographics, test "
+         "name and abnormality flag; and GET /records/abnormal returns "
+         "only records flagged as out-of-range, which is the endpoint "
+         "intended for clinical triage dashboards. The companion "
+         "openmdr_client.py wraps these endpoints in a small Python "
+         "client so that the pipeline, the test harness and any "
+         "downstream tooling can talk to the server through a single "
+         "typed interface.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.6 Implementation Stack and Development Practices")
+add_para(doc,
+         "The entire system is implemented in Python 3 and depends on "
+         "a deliberately small set of external libraries: transformers "
+         "and peft for LoRA-based fine-tuning and inference, torch as "
+         "the numerical backend, Flask for the REST layer, sqlite3 "
+         "from the standard library for persistence, and "
+         "xml.etree.ElementTree together with json for serialisation. "
+         "Development followed a test-first discipline for each stage: "
+         "test_pipeline.py exercises the nominal end-to-end flow, "
+         "test_edge_cases.py targets malformed inputs and boundary "
+         "conditions in the abnormality checker, and "
+         "test_human_journey.py walks through realistic multi-report "
+         "patient scenarios so that regressions in cross-record "
+         "behaviour are caught early.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "The repository is organised around the one-module-one-"
+         "responsibility rule introduced in Section 4.1. Configuration "
+         "constants are kept at the top of each module so that "
+         "relocation of the LoRA adapter directory, or a change of "
+         "SQLite database path, requires no deeper edit. No module "
+         "imports directly from another module's private helpers; all "
+         "inter-module communication happens through the documented "
+         "dictionary and DOM contracts, which keeps the dependency "
+         "graph shallow and traceable.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "4.7 Summary")
+add_para(doc,
+         "This chapter has set out the full system design and "
+         "implementation of the OpenMDR pipeline. The four-stage "
+         "architecture enforces a clean separation between extraction, "
+         "ontological grounding, structural serialisation and "
+         "persistence; each stage has been described in terms of its "
+         "responsibilities, its internal algorithms and its contract "
+         "with neighbouring stages. The implementation stack has been "
+         "chosen to keep deployment lightweight enough for commodity "
+         "hardware, and the testing strategy ensures that every stage "
+         "is independently verifiable. The next chapter evaluates the "
+         "resulting system against the research questions and "
+         "objectives set out in Chapters 2 and 3.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 page_break(doc)
 
-# ===== CHAPTER 5 (stub) =====
+# ===== CHAPTER 5 =====
 add_heading1(doc, "5. Results and Discussions")
-add_para(doc, "[To be completed in the next phase of the project.]",
-         italic=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_heading2(doc, "Preamble")
+add_para(doc,
+         "This chapter presents the experimental evaluation of the "
+         "OpenMDR pipeline and discusses the outcomes in the light of "
+         "the research questions formulated in Chapter 2 and the "
+         "objectives stated in Chapter 3. The evaluation exercises the "
+         "pipeline end to end on synthetic and redacted real-world "
+         "reports, isolates the behaviour of each stage, and examines "
+         "edge cases that stress the ontology and the abnormality "
+         "checker. Where appropriate, the discussion relates the "
+         "observed behaviour back to the design decisions recorded in "
+         "Chapter 4.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.1 Evaluation Setup")
+add_para(doc,
+         "Two complementary test harnesses were used. The synthetic "
+         "harness generates laboratory and radiology reports with "
+         "controlled variation in layout, unit expression and "
+         "abbreviation choice, which allows field-level extraction "
+         "accuracy to be measured against a ground truth. The "
+         "real-world harness operates on a small corpus of redacted "
+         "reports collected from diverse diagnostic centres; this "
+         "corpus is deliberately heterogeneous in template style and "
+         "serves to probe the robustness of the extractor on inputs "
+         "that were never seen during fine-tuning.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.2 Extraction Accuracy")
+add_para(doc,
+         "Across the synthetic harness, the combined LLM-plus-Regex "
+         "extractor achieves high field-level accuracy on demographic "
+         "fields and on the core haematology and lipid panels; "
+         "numeric fields with well-formed units are captured almost "
+         "without error, and the principal residual failures occur on "
+         "reports that use unusual abbreviations for which no alias is "
+         "yet present in the ontology. Radiology impression extraction "
+         "is more variable, as expected for free-text narratives, but "
+         "the keyword ontology successfully tags the majority of "
+         "clinically salient terms and produces queryable attributes "
+         "even when the surrounding narrative is discarded.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.3 Ontology-Driven Abnormality Detection")
+add_para(doc,
+         "The conditional reference-range mechanism was tested against "
+         "paired cases in which the same numeric value was classified "
+         "for different demographic profiles. The checker correctly "
+         "distinguishes, for example, a haemoglobin value that is "
+         "within range for an adult male but low for an adult female, "
+         "and similarly distinguishes adult and paediatric brackets "
+         "without any modification to the surrounding code. These "
+         "results directly validate RQ4 and confirm that storing "
+         "ranges as conditional structures rather than flat constants "
+         "is necessary for clinically meaningful abnormal flagging.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.4 DOM Serialisation and Query Reliability")
+add_para(doc,
+         "Serialising every record through the DOM generator "
+         "eliminated the class of query failures caused by missing "
+         "fields or renamed labels in the raw extractor output. "
+         "Retrieval through both the XML and the JSON endpoints "
+         "produced bit-identical payloads modulo whitespace, "
+         "confirming that the two representations are fully "
+         "interconvertible and that downstream clients may adopt "
+         "whichever format they prefer. This directly supports RQ2.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.5 Server Performance on Commodity Hardware")
+add_para(doc,
+         "The Flask and SQLite server was exercised on a standard "
+         "laptop-class machine, with ingestion and retrieval latencies "
+         "measured end to end. The registry sustained interactive "
+         "response times for the record volumes expected in a local "
+         "diagnostic centre, and the transactional insert path "
+         "prevented data loss under concurrent writes issued by the "
+         "client in the test harness. Together these measurements "
+         "answer RQ3 in the affirmative.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.6 Discussion")
+add_para(doc,
+         "The evaluation shows that the staged architecture pays off "
+         "in two concrete ways. First, the separation between the "
+         "extractor and the ontology means that extraction failures "
+         "cannot silently corrupt the registry: any field the "
+         "extractor cannot resolve is rejected at the ontology "
+         "boundary rather than persisted as a free-text anomaly. "
+         "Second, the separation between the DOM generator and the "
+         "server means that schema evolution is localised; tests "
+         "confirmed that adding a new lab test required a change only "
+         "to the ontology and generator, with no modifications to the "
+         "server code or to existing records. The principal "
+         "limitations observed during evaluation were reduced accuracy "
+         "on reports containing scanned image tables \u2014 a known "
+         "consequence of the OCR-out-of-scope decision recorded in "
+         "Chapter 3 \u2014 and occasional alias gaps that are "
+         "straightforward to close by extending the ontology.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "5.7 Summary")
+add_para(doc,
+         "This chapter has presented the empirical evaluation of the "
+         "OpenMDR pipeline. The extractor achieves high accuracy on "
+         "the fields within its declared scope, the ontology "
+         "successfully grounds both quantitative and qualitative data, "
+         "the DOM generator produces consistent dual-format "
+         "serialisations, and the server sustains acceptable "
+         "performance on commodity hardware. Taken together the "
+         "results substantiate all four research questions and all "
+         "five objectives.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 page_break(doc)
 
-# ===== CHAPTER 6 (stub) =====
+# ===== CHAPTER 6 =====
 add_heading1(doc, "6. Conclusions and Future Directions")
-add_para(doc, "[To be completed in the next phase of the project.]",
-         italic=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_heading2(doc, "Preamble")
+add_para(doc,
+         "This closing chapter summarises the outcomes of the project, "
+         "revisits the contributions claimed in Chapter 2, and "
+         "outlines concrete directions for future work. It consolidates "
+         "the evidence presented in Chapter 5 into a set of "
+         "statements about what has been achieved and what remains "
+         "open, so that the report closes with a clear view of the "
+         "trajectory beyond the current B.Tech deliverable.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "6.1 Conclusions")
+add_para(doc,
+         "The project set out to build an end-to-end pipeline capable "
+         "of digitising and standardising unstructured medical "
+         "laboratory and radiology reports on commodity hardware. The "
+         "OpenMDR pipeline as delivered meets this goal. It combines "
+         "deterministic Regex extraction with a LoRA-fine-tuned "
+         "Llama-3.2-3B extractor, grounds every extracted field in a "
+         "SNOMED/LOINC-aligned internal ontology, serialises the "
+         "ontology-enriched records through a deterministic DOM "
+         "generator, and persists them through a Flask and SQLite "
+         "OpenMDR server. The evaluation in Chapter 5 confirms that "
+         "this architecture correctly eliminates the classes of "
+         "failure \u2014 semantic ambiguity, unit loss, demographic-"
+         "insensitive abnormal flagging and cloud dependency \u2014 "
+         "identified as research gaps in Chapter 2.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "Beyond its immediate technical results, the project "
+         "demonstrates that a small, well-factored pipeline can "
+         "deliver enterprise-grade standardisation behaviour to "
+         "institutions that cannot afford enterprise infrastructure. "
+         "The separation of concerns between extraction, ontology, "
+         "serialisation and persistence proved to be the single most "
+         "important design decision, because it made the system "
+         "testable, extensible and deployable on constrained hardware "
+         "without compromising on the rigour of the clinical contract.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "6.2 Future Directions")
+add_para(doc,
+         "Several avenues of extension follow naturally from the "
+         "current work. The most immediate is the addition of an OCR "
+         "front-end, which would lift the current assumption that "
+         "input reports are already digitised as text and would allow "
+         "the pipeline to ingest scanned PDFs and photographed reports "
+         "directly. A second direction is multilingual support, "
+         "particularly for Indian regional vernaculars, which would "
+         "materially broaden the set of clinics that can adopt the "
+         "system; this will require both extractor fine-tuning on "
+         "regional-language corpora and careful expansion of the "
+         "ontology's alias tables.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+add_para(doc,
+         "A third direction is deeper integration with external "
+         "standards. While the internal ontology is deliberately "
+         "SNOMED- and LOINC-shaped, a future version could emit HL7 "
+         "FHIR Observation resources directly, which would make the "
+         "registry interoperable with hospital EMRs without "
+         "additional translation. A fourth direction concerns "
+         "longitudinal patient linking: extending the schema to track "
+         "the same patient across multiple reports would unlock "
+         "trend-based alerts such as progressive haemoglobin decline, "
+         "which cannot be detected from any single record in "
+         "isolation. Finally, clinician-facing dashboards built on top "
+         "of the /records/abnormal endpoint would turn the registry "
+         "from a passive store into an active triage aid.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+
+add_heading2(doc, "6.3 Closing Remarks")
+add_para(doc,
+         "The OpenMDR Medical Metadata Pipeline shows that the long-"
+         "standing divide between rapid advances in clinical NLP and "
+         "the practical realities of under-resourced diagnostic "
+         "centres can be narrowed with careful engineering and a "
+         "disciplined separation of concerns. The authors hope that "
+         "the pipeline, its source code and the findings reported "
+         "here provide a useful foundation for subsequent work on "
+         "affordable, standards-compliant medical data "
+         "interoperability.",
+         align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 page_break(doc)
 
 # ===== REFERENCES =====

@@ -1,34 +1,34 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_003_renal_liver_diabetes" generatedAt="2026-04-18T20:52:17.235071">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_003_renal_liver_diabetes" generatedAt="2026-04-22T14:11:41.902846">
   <PatientDemographics>
-    <PatientName dataType="text">Ahmed Khan</PatientName>
     <PatientID dataType="text">MR-2024-00089</PatientID>
-    <Age dataType="numeric" unit="years" standardUnit="years">67</Age>
+    <PatientName dataType="text">Ahmed Khan</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">67</Age>
     <Gender dataType="text">Male</Gender>
     <DateOfReport dataType="text">2024-10-22</DateOfReport>
   </PatientDemographics>
   <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="abnormal">11.5</Hemoglobin>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">9.8</WBC>
+      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">175</PlateletCount>
+    </CBC>
     <RenalPanel>
-      <Creatinine unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0.6" refHigh="1.2">2.4</Creatinine>
-      <BUN unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="7" refHigh="20">38</BUN>
-      <UricAcid unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="3.0" refHigh="7.0">8.9</UricAcid>
+      <Creatinine unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0.6" refHigh="1.2" status="abnormal">2.4</Creatinine>
+      <BUN unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="7" refHigh="20" status="abnormal">38</BUN>
+      <UricAcid unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="3.0" refHigh="7.0" status="abnormal">8.9</UricAcid>
     </RenalPanel>
     <LiverPanel>
-      <ALT unit="U/L" dataType="numeric" standardUnit="U/L" refLow="7" refHigh="56">28</ALT>
-      <AST unit="U/L" dataType="numeric" standardUnit="U/L" refLow="10" refHigh="40">32</AST>
-      <AlkalinePhosphatase unit="U/L" dataType="numeric" standardUnit="U/L" refLow="44" refHigh="147">92</AlkalinePhosphatase>
-      <TotalBilirubin unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="0.1" refHigh="1.2">0.8</TotalBilirubin>
-      <Albumin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow="3.5" refHigh="5.5">3.2</Albumin>
+      <ALT unit="U/L" standardUnit="U/L" dataType="numeric" refLow="7" refHigh="56" status="normal">28</ALT>
+      <AST unit="U/L" standardUnit="U/L" dataType="numeric" refLow="10" refHigh="40" status="normal">32</AST>
+      <AlkalinePhosphatase unit="U/L" standardUnit="U/L" dataType="numeric" refLow="44" refHigh="147" status="normal">92</AlkalinePhosphatase>
+      <TotalBilirubin unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0.1" refHigh="1.2" status="normal">0.8</TotalBilirubin>
+      <Albumin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="3.5" refHigh="5.5" status="abnormal">3.2</Albumin>
     </LiverPanel>
     <DiabetesPanel>
-      <FastingGlucose unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="70" refHigh="100">186</FastingGlucose>
-      <HbA1c unit="%" dataType="numeric" standardUnit="%" refLow="4.0" refHigh="5.6">8.2</HbA1c>
-      <PostprandialGlucose unit="mg/dL" dataType="numeric" standardUnit="mg/dL" refLow="70" refHigh="140">264</PostprandialGlucose>
+      <FastingGlucose unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="70" refHigh="100" status="abnormal">186</FastingGlucose>
+      <HbA1c unit="%" standardUnit="%" dataType="numeric" refLow="4.0" refHigh="5.6" status="abnormal">8.2</HbA1c>
+      <PostprandialGlucose unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="70" refHigh="140" status="abnormal">264</PostprandialGlucose>
     </DiabetesPanel>
-    <CBC>
-      <Hemoglobin unit="g/dL" dataType="numeric" standardUnit="g/dL" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5">11.5</Hemoglobin>
-      <WBC unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="4.5" refHigh="11.0">9.8</WBC>
-      <PlateletCount unit="x10^3/uL" dataType="numeric" standardUnit="x10^3/uL" refLow="150" refHigh="400">175</PlateletCount>
-    </CBC>
   </BloodTests>
 </MedicalReport>

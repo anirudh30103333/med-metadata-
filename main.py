@@ -30,6 +30,8 @@ from dom_generator import (
     map_to_ontology, generate_dom_from_extraction,
     dom_to_xml_string, save_dom_xml, save_dom_json, save_dom_html
 )
+from anonymizer import anonymize_dom, anonymize_results
+from dom_visualizer import visualize as visualize_dom
 from openmdr_server import (
     init_db, reset_db, create_record, search, full_text_search,
     print_store_summary, list_all_records, get_all_terms,
@@ -51,7 +53,7 @@ def dom_to_dict_simple(extracted_data):
     return extracted_data
 
 
-def run_pipeline(use_llm=False, run_validation=True):
+def run_pipeline(use_llm=False, run_validation=True, visualize=False, anonymize=False):
     """
     Run the complete metadata extraction pipeline.
 
@@ -72,12 +74,23 @@ def run_pipeline(use_llm=False, run_validation=True):
     print("=" * 70)
     print("  MEDICAL METADATA EXTRACTION PIPELINE")
     print("  Mode:", "LLM (Fine-tuned Llama + LoRA)" if use_llm else "Regex (Mock Mode)")
+    if anonymize:
+        print("  Anonymization: ON (output files mask PII; DB stays raw)")
     print("=" * 70)
 
     # ── Step 0: Show ontology info ────────────────────────────────
     print("\n[STEP 0] Medical Ontology")
     print(f"  Leaf terms defined: {len(get_all_leaf_terms())}")
     print(f"  Aliases mapped:     {len(ALIAS_MAP)}")
+
+    # Truncate the unmapped-terms log so this run's coverage is auditable
+    # on its own, not mixed with prior runs'.
+    try:
+        log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "unmapped_terms.log")
+        open(log_path, "w", encoding="utf-8").close()
+    except OSError:
+        pass
 
     # ── Step 1: Initialize database ──────────────────────────────
     print("\n[STEP 1] Initializing OpenMDR Store")
@@ -102,9 +115,12 @@ def run_pipeline(use_llm=False, run_validation=True):
     xml_dir = os.path.join(OUTPUT_DIR, "xml")
     json_dir = os.path.join(OUTPUT_DIR, "json")
     html_dir = os.path.join(OUTPUT_DIR, "html")
+    tree_dir = os.path.join(OUTPUT_DIR, "tree")
     os.makedirs(xml_dir, exist_ok=True)
     os.makedirs(json_dir, exist_ok=True)
     os.makedirs(html_dir, exist_ok=True)
+    if visualize:
+        os.makedirs(tree_dir, exist_ok=True)
 
     stored_count = 0
 
@@ -119,7 +135,19 @@ def run_pipeline(use_llm=False, run_validation=True):
         # Step 3b: Build DOM tree (algorithmic — NOT LLM-based)
         dom, _ = generate_dom_from_extraction(extracted_data, report_id)
 
-        # Step 3c: Serialize to XML, JSON, HTML
+        # Step 3c: Store in OpenMDR (CRUD: Create) — always with RAW data,
+        # per mentor: "Health record will be stored as it is."
+        xml_str = dom_to_xml_string(dom)
+        json_str = json.dumps(
+            {"report": dom_to_dict_simple(extracted_data)}, indent=2
+        )
+
+        # Step 3d: Optionally anonymize the DOM for the file outputs.
+        # Anonymization is a retrieval-time op; the DB row above is raw.
+        if anonymize:
+            anonymize_dom(dom, id_salt=report_id)
+
+        # Step 3e: Serialize (possibly anonymized) DOM to XML, JSON, HTML
         base = os.path.splitext(fname)[0]
         xml_path = os.path.join(xml_dir, f"{base}.xml")
         json_path = os.path.join(json_dir, f"{base}.json")
@@ -129,11 +157,9 @@ def run_pipeline(use_llm=False, run_validation=True):
         save_dom_json(dom, json_path)
         save_dom_html(dom, html_path)
 
-        # Step 3d: Store in OpenMDR (CRUD: Create)
-        xml_str = dom_to_xml_string(dom)
-        json_str = json.dumps(
-            {"report": dom_to_dict_simple(extracted_data)}, indent=2
-        )
+        if visualize:
+            tree_artifact = visualize_dom(dom, tree_dir, fname)
+            print(f"  Saved tree: {tree_artifact}")
 
         # Determine report type from extraction data
         report_type = "blood"
@@ -171,8 +197,8 @@ def run_pipeline(use_llm=False, run_validation=True):
 
     # ── Step 6: Run validation searches ──────────────────────────
     if run_validation:
-        run_demo_searches()
-        run_abnormal_scan()
+        run_demo_searches(anonymize=anonymize)
+        run_abnormal_scan(anonymize=anonymize)
 
     # ── Final Summary ────────────────────────────────────────────
     print(f"\n{'=' * 70}")
@@ -188,7 +214,7 @@ def run_pipeline(use_llm=False, run_validation=True):
     print()
 
 
-def run_demo_searches():
+def run_demo_searches(anonymize=False):
     """
     Run demonstration search queries to validate the stored data.
 
@@ -240,6 +266,8 @@ def run_demo_searches():
     for q in demo_queries:
         print(f"\n  Query: {q['desc']}")
         results = search(**q["params"])
+        if anonymize:
+            results = anonymize_results(results)
         if results:
             total_matched += 1
             for r in results:
@@ -256,7 +284,7 @@ def run_demo_searches():
     print(f"\n  Results: {total_matched} / {total_queries} queries returned matches")
 
 
-def run_abnormal_scan():
+def run_abnormal_scan(anonymize=False):
     """
     Scan all stored records for abnormal lab values.
     Uses ontology reference ranges to determine abnormalities.
@@ -269,6 +297,8 @@ def run_abnormal_scan():
     print(f"{'=' * 70}")
 
     abnormals = get_abnormal_values()
+    if anonymize:
+        abnormals = anonymize_results(abnormals)
 
     if abnormals:
         print(f"  Found {len(abnormals)} abnormal values across all patients:\n")
@@ -304,7 +334,14 @@ def run_ontology_path_search():
         print(f"  Found in {len(unique_reports)} reports, {len(results)} total values")
         for r in results[:5]:  # show first 5
             name = r.get('patient_name', 'Unknown') or 'Unknown'
-            print(f"    -> {name:<25} {r['term_name']:<20} = {r.get('numeric_value', 'N/A')} {r.get('unit', '')}")
+            val = r.get('numeric_value')
+            if val is None:
+                text = str(r.get('text_value') or '').strip().replace('\n', ' ')
+                val = (text[:60] + '...') if len(text) > 60 else (text or 'N/A')
+                unit = ''
+            else:
+                unit = r.get('unit', '') or ''
+            print(f"    -> {name:<25} {r['term_name']:<20} = {val} {unit}")
         if len(results) > 5:
             print(f"    ... and {len(results) - 5} more values")
 
@@ -313,20 +350,33 @@ def run_ontology_path_search():
 if __name__ == "__main__":
     use_llm = "--llm" in sys.argv or "--use-llm" in sys.argv
     run_validation = "--validate" in sys.argv or "--no-validate" not in sys.argv
+    visualize = "--visualize" in sys.argv or "--validate" in sys.argv
+    anonymize = "--anonymize" in sys.argv
+    demo_mode = "--demo" in sys.argv
 
-    run_pipeline(use_llm=use_llm, run_validation=run_validation)
+    # --demo: one-command judge-ready walkthrough — process all reports,
+    # spin up the dashboard, open it in the default browser.
+    if demo_mode:
+        run_pipeline(use_llm=use_llm, run_validation=False,
+                     visualize=True, anonymize=False)
+    else:
+        run_pipeline(use_llm=use_llm, run_validation=run_validation,
+                     visualize=visualize, anonymize=anonymize)
 
-    # Ontology path search demo
-    if "--validate" in sys.argv:
-        run_ontology_path_search()
+        # Ontology path search demo
+        if "--validate" in sys.argv:
+            run_ontology_path_search()
 
-    # Start REST API server
-    if "--serve" in sys.argv:
+    # Start REST API server (explicit --serve OR --demo)
+    if "--serve" in sys.argv or demo_mode:
         from openmdr_server import create_flask_app
         app = create_flask_app()
         if app:
             print("\n" + "=" * 70)
-            print("  Starting OpenMDR REST API server...")
+            print("  Starting OpenMDR dashboard + REST API...")
             print("  http://localhost:5000")
             print("=" * 70 + "\n")
+            if demo_mode:
+                import threading, webbrowser
+                threading.Timer(1.2, lambda: webbrowser.open("http://localhost:5000/")).start()
             app.run(debug=False, port=5000)

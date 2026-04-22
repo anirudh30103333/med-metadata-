@@ -1,90 +1,94 @@
 {
   "MedicalReport": {
-    "@attributes": {
+    "_meta": {
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_005_xray_cbc",
-      "generatedAt": "2026-04-18T20:55:29.241041"
+      "generatedAt": "2026-04-22T20:51:23.572049"
     },
     "PatientDemographics": {
-      "PatientName": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Mohan Lal"
-      },
-      "PatientID": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "MR-2024-00455"
-      },
+      "PatientID": "MR-2024-00455",
+      "PatientName": "Mohan Lal",
       "Age": {
-        "@attributes": {
-          "dataType": "numeric",
-          "unit": "years",
-          "standardUnit": "years"
-        },
-        "@value": 45
+        "value": 45,
+        "unit": "years",
+        "status": "unknown"
       },
-      "Gender": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Male"
-      },
-      "DateOfReport": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "2024-11-28"
-      }
+      "Gender": "Male",
+      "DateOfReport": "2024-11-28"
     },
     "BloodTests": {
       "CBC": {
         "Hemoglobin": {
-          "@attributes": {
-            "unit": "g/dL",
-            "dataType": "numeric",
-            "standardUnit": "g/dL",
-            "refLow_male": "13.0",
-            "refHigh_male": "17.0",
-            "refLow_female": "12.0",
-            "refHigh_female": "15.5"
+          "value": 15.2,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
           },
-          "@value": 15.2
+          "status": "normal"
         },
         "WBC": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "4.5",
-            "refHigh": "11.0"
-          },
-          "@value": 11.5
+          "value": 11.5,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "abnormal"
         },
         "PlateletCount": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "150",
-            "refHigh": "400"
-          },
-          "@value": 195
+          "value": 195,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
         },
         "Neutrophils": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "40",
-            "refHigh": "70"
-          },
-          "@value": 72
+          "value": 72,
+          "unit": "%",
+          "ref_range": [
+            40,
+            70
+          ],
+          "status": "abnormal"
         }
       }
-    }
+    },
+    "RadiologyTests": {
+      "XRay": {
+        "Findings": "- Heart size appears normal. Cardiothoracic ratio within normal limits.\n- Both lung fields are clear. No focal consolidation or mass lesion seen.\n- No pleural effusion noted bilaterally.\n- Costophrenic angles are sharp.\n- Mediastinal silhouette is normal.\n- Trachea is central.\n- Bony thorax appears intact. No fractures seen.\n- Bilateral hilar shadows are normal.",
+        "Impression": "- Normal chest X-ray. No acute cardiopulmonary abnormality."
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Leukocytosis",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002608",
+          "snomed": "52674009",
+          "icd10": "D72.829",
+          "umls_cui": "C0023518"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/WBC",
+            "op": ">",
+            "threshold": 11,
+            "observed": 11.5,
+            "unit": "x10^3/uL"
+          }
+        ]
+      }
+    ]
   }
 }

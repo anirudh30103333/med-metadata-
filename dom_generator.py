@@ -2,11 +2,18 @@
 DOM Generator — Document Object Model for Medical Metadata
 ============================================================
 Takes extracted key-value pairs from the inference pipeline and maps
-them to the medical ontology tree, producing a pruned DOM.
+them to the medical ontology tree, producing a pruned DOM that is a
+**strict subtree of the ontology**, extended only at the bottom.
 
-This is ALGORITHMIC logic (not LLM-based), as per the mentor's guidance:
+Algorithmic (not LLM-based), per the mentor's 3rd-meeting guidance:
   "If you generate DOM from LLM, it may create all kinds of nonsense.
    Just implement an algorithm to create the tree."
+
+4th-meeting invariants enforced by build_dom:
+  1. Every DOM node's tag comes from an ontology term.
+  2. The DOM's non-Extensions subtree is a strict subtree of the ontology.
+  3. Terms not in the ontology attach only as leaves under <Extensions>.
+  4. Each leaf carries a value-dict (value + unit + ref_range + status).
 
 Output formats: XML and JSON.
 """
@@ -37,6 +44,66 @@ def _sanitize_xml_tag(name):
     return name or "Unknown"
 
 
+def _normalize_gender(g):
+    if not g:
+        return None
+    g = str(g).strip().lower()
+    if g in ("m", "male"):
+        return "male"
+    if g in ("f", "female"):
+        return "female"
+    return None
+
+
+def _compute_status(value, ref_range, ref_range_gendered, gender):
+    """Return "normal" | "abnormal" | "unknown" for a leaf value.
+
+    Handles unbounded ranges (None low or high) and gender-specific ranges.
+    """
+    if not isinstance(value, (int, float)):
+        return "unknown"
+    rng = None
+    if ref_range_gendered and gender and gender in ref_range_gendered:
+        rng = ref_range_gendered[gender]
+    elif ref_range is not None:
+        rng = ref_range
+    if rng is None:
+        return "unknown"
+    low, high = rng
+    if low is not None and value < low:
+        return "abnormal"
+    if high is not None and value > high:
+        return "abnormal"
+    return "normal"
+
+
+def _enrich_value_dict(base, ontology_node, gender):
+    """Attach ref_range / ref_range_gendered / status to a leaf value dict.
+
+    Status is only computed for numeric leaves — text leaves (demographics,
+    radiology findings) do not carry a status field.
+    """
+    enriched = dict(base)
+    leaf_type = None
+    if isinstance(ontology_node, dict):
+        leaf_type = ontology_node.get("type")
+        ref = ontology_node.get("ref_range")
+        if isinstance(ref, tuple):
+            enriched["ref_range"] = list(ref)
+        elif isinstance(ref, dict):
+            enriched["ref_range_gendered"] = {g: list(rng) for g, rng in ref.items()}
+        if not enriched.get("unit") and ontology_node.get("unit"):
+            enriched["unit"] = ontology_node["unit"]
+    if leaf_type == "numeric":
+        enriched["status"] = _compute_status(
+            enriched.get("value"),
+            enriched.get("ref_range"),
+            enriched.get("ref_range_gendered"),
+            gender,
+        )
+    return enriched
+
+
 # ──────────────────────────────────────────────────────────────────────
 #  STEP 1: MAP extracted values → ontology paths
 # ──────────────────────────────────────────────────────────────────────
@@ -57,20 +124,21 @@ def map_to_ontology(extracted_data):
         List of (ontology_path_tuple, value_dict) tuples.
     """
     mapped = []
+    pi = extracted_data.get("patient_info") or {}
+    gender = _normalize_gender(pi.get("gender"))
 
     # ── Patient Demographics ──────────────────────────────────────
-    if "patient_info" in extracted_data:
-        pi = extracted_data["patient_info"]
-        demo_map = {
-            "name":   ("MedicalReport", "PatientDemographics", "PatientName"),
-            "id":     ("MedicalReport", "PatientDemographics", "PatientID"),
-            "age":    ("MedicalReport", "PatientDemographics", "Age"),
-            "gender": ("MedicalReport", "PatientDemographics", "Gender"),
-            "date":   ("MedicalReport", "PatientDemographics", "DateOfReport"),
-        }
-        for key, path in demo_map.items():
-            if key in pi and pi[key]:
-                mapped.append((path, {"value": pi[key]}))
+    demo_map = {
+        "name":   ("MedicalReport", "PatientDemographics", "PatientName"),
+        "id":     ("MedicalReport", "PatientDemographics", "PatientID"),
+        "age":    ("MedicalReport", "PatientDemographics", "Age"),
+        "gender": ("MedicalReport", "PatientDemographics", "Gender"),
+        "date":   ("MedicalReport", "PatientDemographics", "DateOfReport"),
+    }
+    for key, path in demo_map.items():
+        if key in pi and pi[key]:
+            base = {"value": pi[key]}
+            mapped.append((path, _enrich_value_dict(base, get_node(path), gender)))
 
     # ── Blood Test Results ────────────────────────────────────────
     if "blood_tests" in extracted_data:
@@ -109,8 +177,8 @@ def map_to_ontology(extracted_data):
                     elif leaf == "RBC" and unit_norm in ("mill/cumm", "million/cumm", "x10^6/ul", "x10^6/µl"):
                         # already in the right scale, just normalize the unit string
                         unit = "x10^6/uL"
-                value_dict = {"value": value, "unit": unit} if unit else {"value": value}
-                mapped.append((path, value_dict))
+                base = {"value": value, "unit": unit} if unit else {"value": value}
+                mapped.append((path, _enrich_value_dict(base, get_node(path), gender)))
             else:
                 # Log unknown terms so the ontology can be expanded deliberately
                 try:
@@ -122,19 +190,33 @@ def map_to_ontology(extracted_data):
                         )
                 except OSError:
                     pass
-                # Store under a generic "UnmappedTests" node so data isn't lost
-                generic_path = ("MedicalReport", "UnmappedTests", _sanitize_xml_tag(test_name))
-                mapped.append((generic_path, {"value": info.get("value"), "unit": info.get("unit", "")}))
+                # Attach under a per-branch <Extensions> leaf so "additional
+                # only at the bottom" holds LOCALLY to the branch the term
+                # came from. The Extensions sentinel carries its home branch
+                # as path[1:-1]; build_dom recognises it and routes accordingly.
+                generic_path = (
+                    "MedicalReport", "Extensions",
+                    "BloodTests", _sanitize_xml_tag(test_name),
+                )
+                base = {"value": info.get("value"), "unit": info.get("unit", "")}
+                mapped.append((generic_path, base))
 
     # ── Radiology ─────────────────────────────────────────────────
+    # Each modality is an ontology sub-tree with Findings + Impression leaves,
+    # so we emit one (path, value) pair per leaf — never any non-ontology tag.
     if "radiology" in extracted_data:
         for modality, info in extracted_data["radiology"].items():
-            path = resolve_alias(modality)
-            if path:
-                mapped.append((path, {
-                    "findings": info.get("findings", ""),
-                    "impression": info.get("impression", ""),
-                }))
+            modality_path = resolve_alias(modality)
+            if not modality_path:
+                continue
+            for sub_key, ont_key in (("findings", "Findings"),
+                                     ("impression", "Impression")):
+                text = info.get(sub_key)
+                if not text:
+                    continue
+                leaf_path = modality_path + (ont_key,)
+                base = {"value": text}
+                mapped.append((leaf_path, _enrich_value_dict(base, get_node(leaf_path), gender)))
 
     return mapped
 
@@ -145,80 +227,135 @@ def map_to_ontology(extracted_data):
 
 def build_dom(mapped_data, report_id=None):
     """
-    Build an XML ElementTree DOM from mapped ontology data.
+    Build a DOM XML tree as a strict subtree of the medical ontology.
 
-    The DOM structure mirrors the ontology tree, pruned to only include
-    branches that have actual data from the report.
+    Algorithm (4th-meeting mentor spec — recursive, explicit):
 
-    Args:
-        mapped_data: list of (ontology_path, value_dict) from map_to_ontology()
-        report_id: optional identifier for this report
+      Phase A — Locate + collect:
+        Split mapped_data into resolved (ontology-backed paths) and
+        extensions (terms routed to the Extensions sentinel by
+        map_to_ontology because they had no ontology match).
 
-    Returns:
-        xml.etree.ElementTree.Element (root of the DOM)
+      Phase B — Prune:
+        Call prune_ontology(resolved_paths) to produce a nested-dict
+        subtree containing exactly the ancestors + leaves of every
+        resolved term. This is THE subtree that becomes the DOM.
+
+      Phase C — Recursively materialize:
+        Walk the pruned subtree with _materialize(). For every
+        non-leaf node create a matching XML element. For every leaf
+        attach the extracted value-dict (value + unit + ref_range +
+        status) as text + attributes. Every DOM node by construction
+        comes from an ontology term.
+
+      Phase D — Extensions at the bottom:
+        If any terms didn't resolve, attach a single <Extensions>
+        element directly under the root with one leaf per extension.
+        Per mentor: "additional only at the bottom."
     """
     root = ET.Element("MedicalReport")
     root.set("xmlns", "http://openmdr.org/medical/metadata")
     root.set("version", "1.0")
-
     if report_id:
         root.set("reportId", str(report_id))
     root.set("generatedAt", datetime.now().isoformat())
 
+    # Phase A — partition resolved paths from Extensions. Extensions carry
+    # their home branch (e.g. "BloodTests") as path[2]; we group them so
+    # each branch gets its own <Extensions> child, not one flat root bucket.
+    resolved = []
+    extensions_by_branch = {}  # branch_name -> [(tag, value_dict), ...]
     for path, value_dict in mapped_data:
-        # Navigate / create the path in the DOM tree
-        current = root
-        for i, node_name in enumerate(path):
-            if i == 0:
-                # Skip "MedicalReport" — it's the root
-                continue
+        if len(path) >= 2 and path[1] == "Extensions":
+            branch = path[2] if len(path) >= 4 else "Other"
+            extensions_by_branch.setdefault(branch, []).append((path[-1], value_dict))
+        else:
+            resolved.append((tuple(path), value_dict))
 
-            # Find or create child element
-            child = current.find(node_name)
-            if child is None:
-                child = ET.SubElement(current, node_name)
-            current = child
+    # Phase B — prune the ontology to the subtree covering resolved paths
+    values_by_path = {p: v for p, v in resolved}
+    subtree = prune_ontology([list(p) for p in values_by_path.keys()])
 
-        # Set values on the leaf node
-        for attr_key, attr_val in value_dict.items():
-            if attr_val is not None and attr_val != "":
-                if attr_key == "value":
-                    current.text = str(attr_val)
-                elif attr_key in ("findings", "impression"):
-                    sub = ET.SubElement(current, attr_key.capitalize())
-                    sub.text = str(attr_val)
-                else:
-                    current.set(attr_key, str(attr_val))
+    # Phase C — recursively materialize the pruned subtree into XML
+    inner = subtree.get("MedicalReport", {}) if isinstance(subtree, dict) else {}
+    _materialize(inner, root, values_by_path, ("MedicalReport",))
 
-        # Add ontology metadata from the ontology tree
-        ontology_node = get_node(path)
-        if isinstance(ontology_node, dict):
-            # 1. dataType — tells any parser how to cast the value ("numeric" or "text")
-            if "type" in ontology_node:
-                current.set("dataType", ontology_node["type"])
-
-            # 2. unit — always write from ontology (overrides or fills if extractor missed it)
-            if "unit" in ontology_node and ontology_node["unit"]:
-                current.set("unit", str(ontology_node["unit"]))
-                current.set("standardUnit", str(ontology_node["unit"]))
-
-            # 3. Reference ranges (skip None bounds — means "unbounded on that side")
-            if "ref_range" in ontology_node:
-                ref = ontology_node["ref_range"]
-                if isinstance(ref, tuple):
-                    if ref[0] is not None:
-                        current.set("refLow", str(ref[0]))
-                    if ref[1] is not None:
-                        current.set("refHigh", str(ref[1]))
-                elif isinstance(ref, dict):
-                    # Gender-specific ranges
-                    for gender, (low, high) in ref.items():
-                        if low is not None:
-                            current.set(f"refLow_{gender}", str(low))
-                        if high is not None:
-                            current.set(f"refHigh_{gender}", str(high))
+    # Phase D — extensions attach only at the bottom, one per branch,
+    # preserving mentor's "additional only at the bottom" locally.
+    for branch, items in extensions_by_branch.items():
+        parent = root.find(branch)
+        if parent is None:
+            parent = ET.SubElement(root, branch)
+        ext_el = ET.SubElement(parent, "Extensions")
+        for tag, value_dict in items:
+            leaf = ET.SubElement(ext_el, _sanitize_xml_tag(tag))
+            _write_leaf_value(leaf, value_dict, ontology_node=None)
 
     return root
+
+
+def _materialize(subtree_node, dom_parent, values_by_path, path_so_far):
+    """Recursively walk a pruned ontology subtree and build XML under dom_parent.
+
+    Leaves in the pruned tree are identified by the presence of 'type' in
+    their metadata dict (ontology leaf convention). Internal nodes only
+    contain child-name -> child-dict mappings.
+    """
+    if not isinstance(subtree_node, dict):
+        return
+
+    if "type" in subtree_node:  # leaf metadata reached
+        _write_leaf_value(
+            dom_parent,
+            values_by_path.get(path_so_far, {}),
+            ontology_node=subtree_node,
+        )
+        return
+
+    for child_key, child_node in subtree_node.items():
+        child_el = ET.SubElement(dom_parent, child_key)
+        _materialize(child_node, child_el, values_by_path, path_so_far + (child_key,))
+
+
+def _write_leaf_value(element, value_dict, ontology_node):
+    """Write a leaf's value-dict onto an XML element as text + attributes."""
+    value_dict = value_dict or {}
+
+    val = value_dict.get("value")
+    if val is not None and val != "":
+        element.text = str(val)
+
+    # Radiology-style sub-elements
+    for sub_key in ("findings", "impression"):
+        sub_val = value_dict.get(sub_key)
+        if sub_val:
+            sub = ET.SubElement(element, sub_key.capitalize())
+            sub.text = str(sub_val)
+
+    unit = value_dict.get("unit") or (ontology_node.get("unit") if isinstance(ontology_node, dict) else None)
+    if unit:
+        element.set("unit", str(unit))
+        element.set("standardUnit", str(unit))
+
+    if isinstance(ontology_node, dict):
+        if "type" in ontology_node:
+            element.set("dataType", ontology_node["type"])
+        ref = ontology_node.get("ref_range")
+        if isinstance(ref, tuple):
+            if ref[0] is not None:
+                element.set("refLow", str(ref[0]))
+            if ref[1] is not None:
+                element.set("refHigh", str(ref[1]))
+        elif isinstance(ref, dict):
+            for g, (low, high) in ref.items():
+                if low is not None:
+                    element.set(f"refLow_{g}", str(low))
+                if high is not None:
+                    element.set(f"refHigh_{g}", str(high))
+
+    status = value_dict.get("status")
+    if status:
+        element.set("status", status)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -240,40 +377,127 @@ def save_dom_xml(root, filepath):
     print(f"  Saved XML: {filepath}")
 
 
-def dom_to_dict(element):
-    """Recursively convert an ElementTree element to a nested dict."""
+def _as_num_or_none(s):
+    if s is None:
+        return None
+    try:
+        v = float(s)
+        return int(v) if v == int(v) else v
+    except (ValueError, TypeError):
+        return s
+
+
+_INTERNAL_ATTRS = {"dataType", "standardUnit"}
+# Root-only metadata attributes — emitted under a dedicated "_meta" key in
+# JSON rather than the generic "@attributes" bucket, so demographics /
+# BloodTests / RadiologyTests remain the real top-level entries.
+_ROOT_META_ATTRS = {"xmlns", "version", "reportId", "generatedAt"}
+
+
+def dom_to_dict(element, _is_root=True):
+    """Convert an ElementTree element to a clean nested dict.
+
+    Leaves (elements with no children and optional text + attrs) collapse
+    into a flat value-dict shaped like:
+
+        {"value": 14.5, "unit": "g/dL",
+         "ref_range": [13.0, 17.0], "status": "normal"}
+
+    Gender-specific ranges become `ref_range_gendered: {"male": [...], ...}`.
+    Text-only leaves with no attrs collapse to the raw value. This matches
+    the mentor's "value itself is a dictionary" intent and leaves room for
+    additional keys (e.g. medical conditions) without a schema change.
+    """
+    # Dedicated rendering for the condition-linker branch — flatten to
+    # a clean list of condition dicts rather than the generic nested form.
+    if element.tag == "Conditions":
+        conds = []
+        for c in element.findall("Condition"):
+            entry = {
+                "name":     c.get("name"),
+                "category": c.get("category"),
+                "codes": {
+                    "mondo":    c.get("mondo"),
+                    "snomed":   c.get("snomed"),
+                    "icd10":    c.get("icd10"),
+                    "umls_cui": c.get("umls_cui"),
+                },
+                "evidence": [
+                    {
+                        "leaf":      ev.get("leaf"),
+                        "op":        ev.get("op"),
+                        "threshold": _as_num_or_none(ev.get("threshold")),
+                        "observed":  _as_num_or_none(ev.get("observed")),
+                        "unit":      ev.get("unit"),
+                    }
+                    for ev in c.findall("Evidence")
+                ],
+            }
+            entry["codes"] = {k: v for k, v in entry["codes"].items() if v}
+            conds.append(entry)
+        return conds
+
+    has_children = len(list(element)) > 0
+
+    if not has_children:
+        text = (element.text or "").strip()
+        val = None
+        if text:
+            try:
+                v = float(text)
+                val = int(v) if v == int(v) else v
+            except ValueError:
+                val = text
+
+        attrs = {k: v for k, v in element.attrib.items() if k not in _INTERNAL_ATTRS}
+
+        if not attrs:
+            return val if val is not None else ""
+
+        out = {}
+        if val is not None:
+            out["value"] = val
+        if "unit" in attrs:
+            out["unit"] = attrs.pop("unit")
+
+        low = attrs.pop("refLow", None)
+        high = attrs.pop("refHigh", None)
+        if low is not None or high is not None:
+            out["ref_range"] = [_as_num_or_none(low), _as_num_or_none(high)]
+
+        gendered = {}
+        for g in ("male", "female"):
+            gl = attrs.pop(f"refLow_{g}", None)
+            gh = attrs.pop(f"refHigh_{g}", None)
+            if gl is not None or gh is not None:
+                gendered[g] = [_as_num_or_none(gl), _as_num_or_none(gh)]
+        if gendered:
+            out["ref_range_gendered"] = gendered
+
+        if "status" in attrs:
+            out["status"] = attrs.pop("status")
+        if attrs:
+            out["attributes"] = attrs
+        return out
+
+    # Internal element — recurse
     result = {}
+    kept = {k: v for k, v in element.attrib.items() if k not in _INTERNAL_ATTRS}
+    if _is_root:
+        meta = {k: kept.pop(k) for k in list(kept) if k in _ROOT_META_ATTRS}
+        if meta:
+            result["_meta"] = meta
+    if kept:
+        result["@attributes"] = kept
 
-    # Attributes
-    if element.attrib:
-        result["@attributes"] = dict(element.attrib)
-
-    # Text content
-    if element.text and element.text.strip():
-        text = element.text.strip()
-        # Try to convert numeric values
-        try:
-            text = float(text)
-            if text == int(text):
-                text = int(text)
-        except ValueError:
-            pass
-        result["@value"] = text
-
-    # Children
     for child in element:
-        child_dict = dom_to_dict(child)
+        child_dict = dom_to_dict(child, _is_root=False)
         if child.tag in result:
-            # Multiple children with same tag → make a list
             if not isinstance(result[child.tag], list):
                 result[child.tag] = [result[child.tag]]
             result[child.tag].append(child_dict)
         else:
             result[child.tag] = child_dict
-
-    # Simplify: if only value and no children/attributes, return just the value
-    if len(result) == 1 and "@value" in result:
-        return result["@value"]
 
     return result
 
@@ -304,6 +528,13 @@ def generate_dom_from_extraction(extracted_data, report_id=None):
     """
     mapped = map_to_ontology(extracted_data)
     dom = build_dom(mapped, report_id)
+
+    # Post-pass: attach inferred conditions. Kept as an explicit call so
+    # the diagnostic DOM returned by build_dom stays a strict ontology
+    # subtree in isolation — the <Conditions> branch is layered on after.
+    from condition_linker import attach_conditions
+    attach_conditions(dom)
+
     return dom, mapped
 
 
@@ -356,6 +587,12 @@ def dom_to_html(root):
         .abnormal { color: #e74c3c; font-weight: bold; }
         .normal { color: #27ae60; }
         .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
     """)
     html.append("</style></head><body>")
     html.append("<div class='report'>")
@@ -365,9 +602,44 @@ def dom_to_html(root):
     gen_time = root.get("generatedAt", "N/A")
     html.append(f"<p class='meta'>Report ID: {report_id} | Generated: {gen_time}</p>")
 
+    def render_conditions(cond_el):
+        """Dedicated block for the post-pass <Conditions> branch."""
+        conds = cond_el.findall("Condition")
+        if not conds:
+            return
+        html.append("<div class='conditions'>")
+        html.append("<h2>Diagnosed Conditions (inferred)</h2>")
+        html.append("<table><tr><th>Condition</th><th>Codes</th>"
+                    "<th>Evidence</th></tr>")
+        for c in conds:
+            name = c.get("name", "")
+            code_bits = []
+            for attr, label in (("mondo", "Mondo"), ("snomed", "SNOMED"),
+                                ("icd10", "ICD-10"), ("umls_cui", "UMLS")):
+                v = c.get(attr)
+                if v:
+                    code_bits.append(f"{label}:{v}")
+            codes_html = "<br>".join(code_bits)
+            ev_bits = []
+            for ev in c.findall("Evidence"):
+                leaf = ev.get("leaf", "").split("/")[-1]
+                ev_bits.append(
+                    f"{leaf} {ev.get('op','')} {ev.get('threshold','')} "
+                    f"(observed {ev.get('observed','')}"
+                    f"{' ' + ev.get('unit') if ev.get('unit') else ''})"
+                )
+            ev_html = "<br>".join(ev_bits)
+            html.append(f"<tr><td class='cond-name'>{_humanize(name)}</td>"
+                        f"<td class='cond-codes'>{codes_html}</td>"
+                        f"<td class='cond-evidence'>{ev_html}</td></tr>")
+        html.append("</table></div>")
+
     def render_section(element, level=2):
         for child in element:
             tag = child.tag
+            if tag == "Conditions":
+                render_conditions(child)
+                continue
             # Section headers
             if len(list(child)) > 0 and child.text is None:
                 html.append(f"<h{min(level, 4)}>{_humanize(tag)}</h{min(level, 4)}>")

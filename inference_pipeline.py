@@ -220,32 +220,34 @@ def extract_with_regex(report_text):
             }
 
     # ── Radiology Findings ────────────────────────────────────────
+    # Modality patterns use word boundaries, not line anchors, so compound
+    # headers like "RADIOLOGY REPORT - CHEST X-RAY (PA VIEW)" still match.
     radiology_types = {
-        'x-ray': r'(?:^|\n)\s*(?:X-?RAY|CHEST\s+X-?RAY|X\s+RAY)',
-        'ct':    r'(?:^|\n)\s*(?:CT\s+SCAN|COMPUTED\s+TOMOGRAPHY)',
-        'mri':   r'(?:^|\n)\s*(?:MRI|MAGNETIC\s+RESONANCE)',
-        'ecg':   r'(?:^|\n)\s*(?:ECG|EKG|ELECTROCARDIOGRAM)',
-        'ultrasound': r'(?:^|\n)\s*ULTRASOUND',
+        'x-ray':      r'\b(?:CHEST\s+X[-\s]?RAY|X[-\s]?RAY)\b',
+        'ct':         r'\b(?:CT\s+SCAN|COMPUTED\s+TOMOGRAPHY)\b',
+        'mri':        r'\b(?:MRI|MAGNETIC\s+RESONANCE)\b',
+        'ecg':        r'\b(?:ECG|EKG|ELECTROCARDIOGRAM)\b',
+        'ultrasound': r'\bULTRASOUND\b',
     }
+
+    findings_match = re.search(
+        r'FINDINGS\s*:\s*(.*?)(?=(?:IMPRESSION\s*:|NOTES\s*:|COMPLETE\s+BLOOD|PATIENT\s+INFORMATION|\Z))',
+        report_text, re.DOTALL | re.IGNORECASE,
+    )
+    impression_match = re.search(
+        r'IMPRESSION\s*:\s*(.*?)(?=(?:NOTES\s*:|COMPLETE\s+BLOOD|PATIENT\s+INFORMATION|FINDINGS\s*:|\Z))',
+        report_text, re.DOTALL | re.IGNORECASE,
+    )
+    findings_text = findings_match.group(1).strip() if findings_match else ""
+    impression_text = impression_match.group(1).strip() if impression_match else ""
 
     for modality, pattern in radiology_types.items():
         if re.search(pattern, report_text, re.IGNORECASE):
-            # Extract findings section
-            findings_match = re.search(
-                r'FINDINGS\s*:\s*(.*?)(?=(?:IMPRESSION|NOTES|COMPLETE|PATIENT|\Z))',
-                report_text,
-                re.DOTALL | re.IGNORECASE
-            )
-            impression_match = re.search(
-                r'IMPRESSION\s*:\s*(.*?)(?=(?:NOTES|COMPLETE|PATIENT|\Z))',
-                report_text,
-                re.DOTALL | re.IGNORECASE
-            )
-
             result["radiology"][modality] = {
-                "findings": findings_match.group(1).strip() if findings_match else "",
-                "impression": impression_match.group(1).strip() if impression_match else "",
+                "findings": findings_text,
+                "impression": impression_text,
             }
+            break  # avoid matching the same report as multiple modalities
 
     return result
 

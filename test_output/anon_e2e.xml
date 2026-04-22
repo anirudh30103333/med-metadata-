@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="ANON-E2E" generatedAt="2026-04-22T17:33:51.572730">
+  <PatientDemographics>
+    <PatientID dataType="text">ANON-0B77A033</PatientID>
+    <PatientName dataType="text">[REDACTED]</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">52</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">2024-11-15</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="abnormal">11.0</Hemoglobin>
+    </CBC>
+    <DiabetesPanel>
+      <HbA1c unit="%" standardUnit="%" dataType="numeric" refLow="4.0" refHigh="5.6" status="abnormal">7.2</HbA1c>
+    </DiabetesPanel>
+  </BloodTests>
+  <Conditions>
+    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+      <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/HbA1c" op="&gt;=" threshold="6.5" observed="7.2" unit="%"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="11.0" unit="g/dL"/>
+    </Condition>
+  </Conditions>
+</MedicalReport>

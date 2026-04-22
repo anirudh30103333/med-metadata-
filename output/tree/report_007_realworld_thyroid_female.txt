@@ -1,0 +1,33 @@
+MedicalReport
+|-- PatientDemographics
+|   |-- Age: 38 years
+|   |-- Gender: Female
+|   `-- DateOfReport: 18-Jan-2025
+`-- BloodTests
+    |-- CBC
+    |   |-- Hemoglobin: 11.2 g/dL [abnormal]
+    |   |-- Hematocrit: 35.1 % [abnormal]
+    |   |-- WBC: 7.4 x10^3/uL [normal]
+    |   |-- RBC: 4 x10^6/uL [normal]
+    |   |-- PlateletCount: 230.0 x10^3/uL [normal]
+    |   |-- Neutrophils: 58 % [normal]
+    |   |-- Lymphocytes: 34 % [normal]
+    |   |-- Monocytes: 4 % [normal]
+    |   |-- Eosinophils: 3 % [normal]
+    |   |-- Basophils: 1 % [normal]
+    |   |-- MCV: 87.8 fL [normal]
+    |   |-- MCH: 28 pg [normal]
+    |   |-- MCHC: 31.9 g/dL [abnormal]
+    |   `-- ESR: 28 mm [abnormal]
+    |-- LipidProfile
+    |   |-- TotalCholesterol: 196 mg/dL [normal]
+    |   |-- LDL: 118 mg/dL [abnormal]
+    |   |-- HDL: 44 mg/dL [normal]
+    |   |-- Triglycerides: 170 mg/dL [abnormal]
+    |   `-- VLDL: 34 mg/dL [normal]
+    `-- ThyroidPanel
+        |-- TSH: 9.82 µIU/mL [abnormal]
+        |-- T3: 68 ng/dL [abnormal]
+        |-- T4: 4.8 µg/dL [abnormal]
+        |-- FreeT3: 2.1 pg/mL [normal]
+        `-- FreeT4: 0.62 ng/dL [abnormal]

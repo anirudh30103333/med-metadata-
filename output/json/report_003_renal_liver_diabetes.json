@@ -1,196 +1,260 @@
 {
   "MedicalReport": {
-    "@attributes": {
+    "_meta": {
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_003_renal_liver_diabetes",
-      "generatedAt": "2026-04-18T20:55:29.184510"
+      "generatedAt": "2026-04-22T20:51:23.547806"
     },
     "PatientDemographics": {
-      "PatientName": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Ahmed Khan"
-      },
-      "PatientID": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "MR-2024-00089"
-      },
+      "PatientID": "MR-2024-00089",
+      "PatientName": "Ahmed Khan",
       "Age": {
-        "@attributes": {
-          "dataType": "numeric",
-          "unit": "years",
-          "standardUnit": "years"
-        },
-        "@value": 67
+        "value": 67,
+        "unit": "years",
+        "status": "unknown"
       },
-      "Gender": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "Male"
-      },
-      "DateOfReport": {
-        "@attributes": {
-          "dataType": "text"
-        },
-        "@value": "2024-10-22"
-      }
+      "Gender": "Male",
+      "DateOfReport": "2024-10-22"
     },
     "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "value": 11.5,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
+          },
+          "status": "abnormal"
+        },
+        "WBC": {
+          "value": 9.8,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "normal"
+        },
+        "PlateletCount": {
+          "value": 175,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
+        }
+      },
       "RenalPanel": {
         "Creatinine": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0.6",
-            "refHigh": "1.2"
-          },
-          "@value": 2.4
+          "value": 2.4,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "abnormal"
         },
         "BUN": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "7",
-            "refHigh": "20"
-          },
-          "@value": 38
+          "value": 38,
+          "unit": "mg/dL",
+          "ref_range": [
+            7,
+            20
+          ],
+          "status": "abnormal"
         },
         "UricAcid": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "3.0",
-            "refHigh": "7.0"
-          },
-          "@value": 8.9
+          "value": 8.9,
+          "unit": "mg/dL",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "abnormal"
         }
       },
       "LiverPanel": {
         "ALT": {
-          "@attributes": {
-            "unit": "U/L",
-            "dataType": "numeric",
-            "standardUnit": "U/L",
-            "refLow": "7",
-            "refHigh": "56"
-          },
-          "@value": 28
+          "value": 28,
+          "unit": "U/L",
+          "ref_range": [
+            7,
+            56
+          ],
+          "status": "normal"
         },
         "AST": {
-          "@attributes": {
-            "unit": "U/L",
-            "dataType": "numeric",
-            "standardUnit": "U/L",
-            "refLow": "10",
-            "refHigh": "40"
-          },
-          "@value": 32
+          "value": 32,
+          "unit": "U/L",
+          "ref_range": [
+            10,
+            40
+          ],
+          "status": "normal"
         },
         "AlkalinePhosphatase": {
-          "@attributes": {
-            "unit": "U/L",
-            "dataType": "numeric",
-            "standardUnit": "U/L",
-            "refLow": "44",
-            "refHigh": "147"
-          },
-          "@value": 92
+          "value": 92,
+          "unit": "U/L",
+          "ref_range": [
+            44,
+            147
+          ],
+          "status": "normal"
         },
         "TotalBilirubin": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "0.1",
-            "refHigh": "1.2"
-          },
-          "@value": 0.8
+          "value": 0.8,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.1,
+            1.2
+          ],
+          "status": "normal"
         },
         "Albumin": {
-          "@attributes": {
-            "unit": "g/dL",
-            "dataType": "numeric",
-            "standardUnit": "g/dL",
-            "refLow": "3.5",
-            "refHigh": "5.5"
-          },
-          "@value": 3.2
+          "value": 3.2,
+          "unit": "g/dL",
+          "ref_range": [
+            3.5,
+            5.5
+          ],
+          "status": "abnormal"
         }
       },
       "DiabetesPanel": {
         "FastingGlucose": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "70",
-            "refHigh": "100"
-          },
-          "@value": 186
+          "value": 186,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "abnormal"
         },
         "HbA1c": {
-          "@attributes": {
-            "unit": "%",
-            "dataType": "numeric",
-            "standardUnit": "%",
-            "refLow": "4.0",
-            "refHigh": "5.6"
-          },
-          "@value": 8.2
+          "value": 8.2,
+          "unit": "%",
+          "ref_range": [
+            4,
+            5.6
+          ],
+          "status": "abnormal"
         },
         "PostprandialGlucose": {
-          "@attributes": {
-            "unit": "mg/dL",
-            "dataType": "numeric",
-            "standardUnit": "mg/dL",
-            "refLow": "70",
-            "refHigh": "140"
-          },
-          "@value": 264
-        }
-      },
-      "CBC": {
-        "Hemoglobin": {
-          "@attributes": {
-            "unit": "g/dL",
-            "dataType": "numeric",
-            "standardUnit": "g/dL",
-            "refLow_male": "13.0",
-            "refHigh_male": "17.0",
-            "refLow_female": "12.0",
-            "refHigh_female": "15.5"
-          },
-          "@value": 11.5
-        },
-        "WBC": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "4.5",
-            "refHigh": "11.0"
-          },
-          "@value": 9.8
-        },
-        "PlateletCount": {
-          "@attributes": {
-            "unit": "x10^3/uL",
-            "dataType": "numeric",
-            "standardUnit": "x10^3/uL",
-            "refLow": "150",
-            "refHigh": "400"
-          },
-          "@value": 175
+          "value": 264,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            140
+          ],
+          "status": "abnormal"
         }
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "DiabetesMellitusType2",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 6.5,
+            "observed": 8.2,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "name": "DiabetesMellitusType2_FPG",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/FastingGlucose",
+            "op": ">=",
+            "threshold": 126,
+            "observed": 186,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 11.5,
+            "unit": "g/dL"
+          }
+        ]
+      },
+      {
+        "name": "ChronicKidneyDisease",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0005300",
+          "snomed": "709044004",
+          "icd10": "N18.9",
+          "umls_cui": "C1561643"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/Creatinine",
+            "op": ">",
+            "threshold": 1.2,
+            "observed": 2.4,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hyperuricemia",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0004989",
+          "snomed": "35885006",
+          "icd10": "E79.0",
+          "umls_cui": "C0740394"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/UricAcid",
+            "op": ">",
+            "threshold": 7,
+            "observed": 8.9,
+            "unit": "mg/dL"
+          }
+        ]
+      }
+    ]
   }
 }
