@@ -1,0 +1,60 @@
+{
+  "patient_info": {
+    "name": "Sunita Devi",
+    "id": "MR-2024-00203",
+    "age": 34,
+    "gender": "Female",
+    "date": "2024-12-01"
+  },
+  "blood_tests": {
+    "TSH": {
+      "value": 8.7,
+      "unit": "mIU/L"
+    },
+    "T3": {
+      "value": 95,
+      "unit": "ng/dL"
+    },
+    "T4": {
+      "value": 4.1,
+      "unit": "ug/dL"
+    },
+    "Free T3": {
+      "value": 2.8,
+      "unit": "pg/mL"
+    },
+    "Free T4": {
+      "value": 0.6,
+      "unit": "ng/dL"
+    },
+    "Hemoglobin": {
+      "value": 10.2,
+      "unit": "g/dL"
+    },
+    "Hematocrit": {
+      "value": 32.1,
+      "unit": "%"
+    },
+    "WBC": {
+      "value": 6.8,
+      "unit": "x10^3/uL"
+    },
+    "RBC": {
+      "value": 3.9,
+      "unit": "x10^6/uL"
+    },
+    "Platelet Count": {
+      "value": 280,
+      "unit": "x10^3/uL"
+    },
+    "Neutrophils": {
+      "value": 55,
+      "unit": "%"
+    },
+    "Lymphocytes": {
+      "value": 35,
+      "unit": "%"
+    }
+  },
+  "radiology": {}
+}

@@ -47,6 +47,7 @@ const bulkIndex = function bulkIndex(index, type, data) {
             });
             
             console.log(`Successfully indexed ${data.length - errorCount} out of ${data.length} items`);
+            setTimeout(() => process.exit(0), 1000);
         })
         .catch(console.err);
     elasticClient.indices.putMapping

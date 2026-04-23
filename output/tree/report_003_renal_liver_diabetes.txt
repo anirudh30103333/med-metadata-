@@ -1,26 +1,37 @@
 MedicalReport
 |-- PatientDemographics
-|   |-- PatientID: MR-2024-00089
-|   |-- PatientName: Ahmed Khan
+|   |-- PatientID: ANON-C13067D5
+|   |-- PatientName: [REDACTED]
 |   |-- Age: 67 years
 |   |-- Gender: Male
 |   `-- DateOfReport: 2024-10-22
-`-- BloodTests
-    |-- CBC
-    |   |-- Hemoglobin: 11.5 g/dL [abnormal]
-    |   |-- WBC: 9.8 x10^3/uL [normal]
-    |   `-- PlateletCount: 175 x10^3/uL [normal]
-    |-- RenalPanel
-    |   |-- Creatinine: 2.4 mg/dL [abnormal]
-    |   |-- BUN: 38 mg/dL [abnormal]
-    |   `-- UricAcid: 8.9 mg/dL [abnormal]
-    |-- LiverPanel
-    |   |-- ALT: 28 U/L [normal]
-    |   |-- AST: 32 U/L [normal]
-    |   |-- AlkalinePhosphatase: 92 U/L [normal]
-    |   |-- TotalBilirubin: 0.8 mg/dL [normal]
-    |   `-- Albumin: 3.2 g/dL [abnormal]
-    `-- DiabetesPanel
-        |-- FastingGlucose: 186 mg/dL [abnormal]
-        |-- HbA1c: 8.2 % [abnormal]
-        `-- PostprandialGlucose: 264 mg/dL [abnormal]
+|-- BloodTests
+|   |-- CBC
+|   |   |-- Hemoglobin: 11.5 g/dL [abnormal]
+|   |   |-- WBC: 9.8 x10^3/uL [normal]
+|   |   `-- PlateletCount: 175 x10^3/uL [normal]
+|   |-- RenalPanel
+|   |   |-- Creatinine: 2.4 mg/dL [abnormal]
+|   |   |-- BUN: 38 mg/dL [abnormal]
+|   |   `-- UricAcid: 8.9 mg/dL [abnormal]
+|   |-- LiverPanel
+|   |   |-- ALT: 28 U/L [normal]
+|   |   |-- AST: 32 U/L [normal]
+|   |   |-- AlkalinePhosphatase: 92 U/L [normal]
+|   |   |-- TotalBilirubin: 0.8 mg/dL [normal]
+|   |   `-- Albumin: 3.2 g/dL [abnormal]
+|   `-- DiabetesPanel
+|       |-- FastingGlucose: 186 mg/dL [abnormal]
+|       |-- HbA1c: 8.2 % [abnormal]
+|       `-- PostprandialGlucose: 264 mg/dL [abnormal]
+`-- Conditions
+    |-- Condition: DiabetesMellitusType2 (E11)
+    |   `-- Evidence: HbA1c >= 6.5 (obs 8.2 %)
+    |-- Condition: DiabetesMellitusType2_FPG (E11)
+    |   `-- Evidence: FastingGlucose >= 126 (obs 186.0 mg/dL)
+    |-- Condition: Anemia (D64.9)
+    |   `-- Evidence: Hemoglobin < 12.0 (obs 11.5 g/dL)
+    |-- Condition: ChronicKidneyDisease (N18.9)
+    |   `-- Evidence: Creatinine > 1.2 (obs 2.4 mg/dL)
+    `-- Condition: Hyperuricemia (E79.0)
+        `-- Evidence: UricAcid > 7.0 (obs 8.9 mg/dL)

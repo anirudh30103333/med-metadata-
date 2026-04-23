@@ -13,9 +13,16 @@ tree. There will be hundreds of such packages available."
 import os
 
 
+def _local_name(tag):
+    """Strip XML namespace prefix like {http://...}Tag → Tag."""
+    if isinstance(tag, str) and tag.startswith("{"):
+        return tag.split("}", 1)[1]
+    return tag
+
+
 def _leaf_label(element):
     """Compose a short label for a leaf element: "Tag: value [unit] (status)"."""
-    tag = element.tag
+    tag = _local_name(element.tag)
     text = (element.text or "").strip()
     unit = element.get("unit", "") or element.get("standardUnit", "")
     status = element.get("status", "")
@@ -184,15 +191,16 @@ def render_svg(root, highlight_tags=("Conditions",)):
 
     def fill_for(el):
         status = el.get("status", "")
-        if el.tag in highlight_tags or el.tag == "Condition":
+        local = _local_name(el.tag)
+        if local in highlight_tags or local == "Condition":
             return "#ffe5e5", "#c0392b"
-        if el.tag == "Evidence":
+        if local == "Evidence":
             return "#fff6f6", "#e29999"
         if status == "abnormal":
             return "#ffe5e5", "#e74c3c"
         if status == "normal":
             return "#e5f8e5", "#27ae60"
-        if el.tag == "Extensions":
+        if local == "Extensions":
             return "#fff4d6", "#d4a017"
         return "#eef5ff", "#6c8ebf"
 
@@ -222,7 +230,7 @@ def render_svg(root, highlight_tags=("Conditions",)):
         el = n["el"]
         cx, cy = pos(n)
         fill, stroke = fill_for(el)
-        label = el.tag if list(el) else _leaf_label(el)
+        label = _local_name(el.tag) if list(el) else _leaf_label(el)
         # Truncate overly long labels so layout doesn't explode
         if len(label) > 38:
             label = label[:35] + "…"

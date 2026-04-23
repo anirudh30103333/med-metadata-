@@ -63,7 +63,7 @@
       <td><span class="pill bad">{{ spotlight.abnormal_count }} abnormal</span></td>
       <td>
         {% for c in spotlight.conditions %}
-          <span class="pill cond" title="ICD-10 {{ c.icd10 }}">{{ c.name }}</span>
+          <span class="pill cond" title="ICD-10 {{ c.codes.icd10 or '—' }}">{{ c.name }}</span>
         {% else %}
           <span class="muted">none</span>
         {% endfor %}

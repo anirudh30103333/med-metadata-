@@ -711,12 +711,18 @@ def create_flask_app():
         records = list_all_records()
         spotlight = None
         if records:
+            # Build per-report abnormal counts from the ontology-aware detector
+            # (metadata_values has no 'status' column — get_abnormal_values()
+            # correctly checks ref ranges).
+            all_abnormals = get_abnormal_values()
+            abn_by_report = {}
+            for a in all_abnormals:
+                abn_by_report[a["report_id"]] = abn_by_report.get(a["report_id"], 0) + 1
+
             best = None
             for r in records:
                 rec = read_record(r["report_id"])
-                abn = sum(1 for v in (read_record_values(r["report_id"]) or [])
-                          if v.get("numeric_value") is not None
-                          and (v.get("status") == "abnormal"))
+                abn = abn_by_report.get(r["report_id"], 0)
                 conds = _extract_conditions_from_xml(
                     (rec or {}).get("xml_content", "")
                 )
@@ -732,19 +738,158 @@ def create_flask_app():
         return render_template("overview.html",
                                spotlight=spotlight, **_ctx("overview"))
 
+    # ── Dashboard: upload a new report ────────────────────────────
+    @app.route('/dashboard/upload', methods=['GET', 'POST'])
+    def dash_upload():
+        if request.method == 'GET':
+            return render_template("upload.html", result=None, **_ctx("upload"))
+
+        # ── POST: process uploaded file ──
+        f = request.files.get("report_file")
+        if not f or f.filename == '':
+            return render_template("upload.html",
+                                   result={"error": "No file selected."},
+                                   **_ctx("upload"))
+
+        filename = f.filename.lower()
+        try:
+            # ── Step 1: extract raw text from the file ──
+            if filename.endswith('.txt'):
+                report_text = f.read().decode('utf-8', errors='replace')
+
+            elif filename.endswith('.pdf'):
+                import PyPDF2, io
+                reader = PyPDF2.PdfReader(io.BytesIO(f.read()))
+                report_text = "\n".join(
+                    page.extract_text() or "" for page in reader.pages
+                )
+
+            elif filename.endswith('.docx'):
+                import docx, io
+                doc = docx.Document(io.BytesIO(f.read()))
+                report_text = "\n".join(p.text for p in doc.paragraphs)
+
+            else:
+                return render_template("upload.html",
+                    result={"error": f"Unsupported file type: {filename}. "
+                                     f"Please upload .txt, .pdf, or .docx."},
+                    **_ctx("upload"))
+
+            if not report_text.strip():
+                return render_template("upload.html",
+                    result={"error": "The uploaded file appears to be empty or "
+                                     "unreadable. Please check the file."},
+                    **_ctx("upload"))
+
+            # ── Step 2: NLP extraction ──
+            from inference_pipeline import extract_metadata
+            extracted = extract_metadata(report_text, use_llm=False)
+
+            # ── Step 3: DOM generation + conditions ──
+            from dom_generator import generate_dom_from_extraction
+            from condition_linker import evaluate_conditions, attach_conditions
+            import xml.etree.ElementTree as ET
+            import uuid, os, json
+
+            # Build a report ID from filename
+            base = os.path.splitext(os.path.basename(f.filename))[0]
+            report_id = base.replace(' ', '_').replace('-', '_').lower()
+
+            # Make unique if it already exists
+            if read_record(report_id):
+                report_id = f"{report_id}_{uuid.uuid4().hex[:6]}"
+
+            dom_root, term_map = generate_dom_from_extraction(extracted, report_id)
+
+            # Condition inference post-pass
+            matches = evaluate_conditions(dom_root)
+            if matches:
+                attach_conditions(dom_root, matches)
+
+            xml_content = ET.tostring(dom_root, encoding='unicode',
+                                      xml_declaration=True)
+
+            # Build JSON
+            json_content = json.dumps(extracted, indent=2, ensure_ascii=False)
+
+            # ── Step 4: Store in database ──
+            pi = extracted.get("patient_info", {})
+            patient_name = pi.get("name", "")
+            report_type  = "radiology" if extracted.get("radiology") else "blood"
+
+            create_record(
+                report_id=report_id,
+                xml_content=xml_content,
+                json_content=json_content,
+                extracted_data=extracted,
+                mapped_data=term_map,
+                report_type=report_type,
+            )
+
+            # Automatically push to the original MongoDB Registry (localhost:8080)
+            from openmdr_bridge import push_one
+            push_one(report_id)
+
+            # Save output files
+            out_base = os.path.join(os.path.dirname(__file__), "output")
+            os.makedirs(os.path.join(out_base, "xml"),  exist_ok=True)
+            
+            # Save the raw text to sample_reports so the dashboard can load it
+            with open(os.path.join(SAMPLE_DIR, f"{report_id}.txt"), "w", encoding="utf-8") as f_out:
+                f_out.write(report_text)
+            os.makedirs(os.path.join(out_base, "json"), exist_ok=True)
+            os.makedirs(os.path.join(out_base, "html"), exist_ok=True)
+
+            with open(os.path.join(out_base, "xml", f"{report_id}.xml"), "w",
+                      encoding="utf-8") as fp:
+                fp.write(xml_content)
+            with open(os.path.join(out_base, "json", f"{report_id}.json"), "w",
+                      encoding="utf-8") as fp:
+                fp.write(json_content)
+
+            # Generate standalone HTML
+            from dom_generator import save_dom_html
+            save_dom_html(dom_root, os.path.join(out_base, "html", f"{report_id}.html"))
+
+            # Count results for the result card
+            vals = read_record_values(report_id) or []
+            conds = _extract_conditions_from_xml(xml_content)
+            all_abn = get_abnormal_values()
+            abn_count = sum(1 for a in all_abn if a["report_id"] == report_id)
+
+            return render_template("upload.html", result={
+                "report_id": report_id,
+                "patient_name": patient_name or "Unknown",
+                "report_type": report_type,
+                "value_count": len(vals),
+                "abnormal_count": abn_count,
+                "condition_count": len(conds),
+            }, **_ctx("upload"))
+
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            return render_template("upload.html",
+                result={"error": f"Processing failed: {str(e)}"},
+                **_ctx("upload"))
+
     # ── Dashboard: reports gallery ────────────────────────────────
     @app.route('/dashboard/reports')
     def dash_reports():
         records = list_all_records()
+        # Build per-report abnormal counts from the ontology-aware detector
+        # (metadata_values has no 'status' column).
+        all_abnormals = get_abnormal_values()
+        abn_by_report = {}
+        for a in all_abnormals:
+            abn_by_report[a["report_id"]] = abn_by_report.get(a["report_id"], 0) + 1
+
         enriched = []
         for r in records:
             rec = read_record(r["report_id"])
-            vals = read_record_values(r["report_id"]) or []
-            abn = sum(1 for v in vals if v.get("status") == "abnormal"
-                      and v.get("numeric_value") is not None)
             conds = _extract_conditions_from_xml((rec or {}).get("xml_content", ""))
             row = dict(r)
-            row["abnormal_count"] = abn
+            row["abnormal_count"] = abn_by_report.get(r["report_id"], 0)
             row["condition_count"] = len(conds)
             enriched.append(row)
         return render_template("reports_gallery.html",

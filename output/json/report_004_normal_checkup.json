@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_004_normal_checkup",
-      "generatedAt": "2026-04-22T20:51:23.560210"
+      "generatedAt": "2026-04-23T14:53:58.523144"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00312",

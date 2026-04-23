@@ -1,37 +1,54 @@
 MedicalReport
 |-- PatientDemographics
-|   |-- PatientID: APL-2025-09234
-|   |-- PatientName: Venkataraman Subramaniam
+|   |-- PatientID: ANON-FC0DE393
+|   |-- PatientName: [REDACTED]
 |   |-- Age: 64 years
 |   |-- Gender: Male
 |   `-- DateOfReport: 05-Mar-2025
-`-- BloodTests
-    |-- CBC
-    |   |-- Hemoglobin: 10.9 g/dL [abnormal]
-    |   |-- Hematocrit: 33.4 % [abnormal]
-    |   |-- WBC: 9.2 x10^3/uL [normal]
-    |   |-- RBC: 4.1 x10^6/uL [normal]
-    |   |-- PlateletCount: 168.0 x10^3/uL [normal]
-    |   |-- Neutrophils: 68 % [normal]
-    |   |-- Lymphocytes: 24 % [normal]
-    |   |-- Monocytes: 5 % [normal]
-    |   |-- Eosinophils: 2 % [normal]
-    |   |-- Basophils: 1 % [normal]
-    |   |-- MCV: 81.5 fL [normal]
-    |   |-- MCH: 26.6 pg [abnormal]
-    |   |-- MCHC: 32.6 g/dL [normal]
-    |   `-- ESR: 34 mm/1hr [abnormal]
-    |-- LipidProfile
-    |   |-- TotalCholesterol: 218 mg/dL [abnormal]
-    |   |-- LDL: 141 mg/dL [abnormal]
-    |   |-- HDL: 36 mg/dL [abnormal]
-    |   |-- Triglycerides: 204 mg/dL [abnormal]
-    |   `-- VLDL: 41 mg/dL [abnormal]
-    |-- RenalPanel
-    |   |-- Creatinine: 1.8 mg/dL [abnormal]
-    |   |-- BUN: 28 mg/dL [abnormal]
-    |   `-- UricAcid: 7.2 mg/dL [abnormal]
-    |-- DiabetesPanel
-    |   |-- FastingGlucose: 127 mg/dL [abnormal]
-    |   `-- HbA1c: 7.1 % [abnormal]
-    `-- CRP: 14.2 mg/L [abnormal]
+|-- BloodTests
+|   |-- CBC
+|   |   |-- Hemoglobin: 10.9 g/dL [abnormal]
+|   |   |-- Hematocrit: 33.4 % [abnormal]
+|   |   |-- WBC: 9.2 x10^3/uL [normal]
+|   |   |-- RBC: 4.1 x10^6/uL [normal]
+|   |   |-- PlateletCount: 168.0 x10^3/uL [normal]
+|   |   |-- Neutrophils: 68 % [normal]
+|   |   |-- Lymphocytes: 24 % [normal]
+|   |   |-- Monocytes: 5 % [normal]
+|   |   |-- Eosinophils: 2 % [normal]
+|   |   |-- Basophils: 1 % [normal]
+|   |   |-- MCV: 81.5 fL [normal]
+|   |   |-- MCH: 26.6 pg [abnormal]
+|   |   |-- MCHC: 32.6 g/dL [normal]
+|   |   `-- ESR: 34 mm/1hr [abnormal]
+|   |-- LipidProfile
+|   |   |-- TotalCholesterol: 218 mg/dL [abnormal]
+|   |   |-- LDL: 141 mg/dL [abnormal]
+|   |   |-- HDL: 36 mg/dL [abnormal]
+|   |   |-- Triglycerides: 204 mg/dL [abnormal]
+|   |   `-- VLDL: 41 mg/dL [abnormal]
+|   |-- RenalPanel
+|   |   |-- Creatinine: 1.8 mg/dL [abnormal]
+|   |   |-- BUN: 28 mg/dL [abnormal]
+|   |   `-- UricAcid: 7.2 mg/dL [abnormal]
+|   |-- DiabetesPanel
+|   |   |-- FastingGlucose: 127 mg/dL [abnormal]
+|   |   `-- HbA1c: 7.1 % [abnormal]
+|   `-- CRP: 14.2 mg/L [abnormal]
+`-- Conditions
+    |-- Condition: DiabetesMellitusType2 (E11)
+    |   `-- Evidence: HbA1c >= 6.5 (obs 7.1 %)
+    |-- Condition: DiabetesMellitusType2_FPG (E11)
+    |   `-- Evidence: FastingGlucose >= 126 (obs 127.0 mg/dL)
+    |-- Condition: Dyslipidemia (E78.5)
+    |   `-- Evidence: LDL >= 130 (obs 141.0 mg/dL)
+    |-- Condition: Hypertriglyceridemia (E78.1)
+    |   `-- Evidence: Triglycerides >= 200 (obs 204.0 mg/dL)
+    |-- Condition: Anemia (D64.9)
+    |   `-- Evidence: Hemoglobin < 12.0 (obs 10.9 g/dL)
+    |-- Condition: ChronicKidneyDisease (N18.9)
+    |   `-- Evidence: Creatinine > 1.2 (obs 1.8 mg/dL)
+    |-- Condition: Hyperuricemia (E79.0)
+    |   `-- Evidence: UricAcid > 7.0 (obs 7.2 mg/dL)
+    `-- Condition: SystemicInflammation (R79.89)
+        `-- Evidence: CRP > 10 (obs 14.2 mg/L)

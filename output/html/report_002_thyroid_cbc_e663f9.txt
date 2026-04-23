@@ -1,0 +1,27 @@
+MedicalReport
+|-- PatientDemographics
+|   |-- PatientID: MR-2024-00203
+|   |-- PatientName: Sunita Devi
+|   |-- Age: 34 years
+|   |-- Gender: Female
+|   `-- DateOfReport: 2024-12-01
+|-- BloodTests
+|   |-- CBC
+|   |   |-- Hemoglobin: 10.2 g/dL [abnormal]
+|   |   |-- Hematocrit: 32.1 % [abnormal]
+|   |   |-- WBC: 6.8 x10^3/uL [normal]
+|   |   |-- RBC: 3.9 x10^6/uL [abnormal]
+|   |   |-- PlateletCount: 280 x10^3/uL [normal]
+|   |   |-- Neutrophils: 55 % [normal]
+|   |   `-- Lymphocytes: 35 % [normal]
+|   `-- ThyroidPanel
+|       |-- TSH: 8.7 mIU/L [abnormal]
+|       |-- T3: 95 ng/dL [normal]
+|       |-- T4: 4.1 ug/dL [abnormal]
+|       |-- FreeT3: 2.8 pg/mL [normal]
+|       `-- FreeT4: 0.6 ng/dL [abnormal]
+`-- Conditions
+    |-- Condition: Hypothyroidism (E03.9)
+    |   `-- Evidence: TSH > 4.0 (obs 8.7 mIU/L)
+    `-- Condition: Anemia (D64.9)
+        `-- Evidence: Hemoglobin < 12.0 (obs 10.2 g/dL)

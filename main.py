@@ -359,6 +359,16 @@ if __name__ == "__main__":
     if demo_mode:
         run_pipeline(use_llm=use_llm, run_validation=False,
                      visualize=True, anonymize=False)
+        # Mirror records into the original OpenMDR Node.js Storage
+        # service (port 3032) so the AngularJS registry UI at port 8080
+        # can display them. Silently skipped if the Node service or
+        # MongoDB is not running.
+        try:
+            from openmdr_bridge import push_all
+            print("\n[demo] Pushing records to OpenMDR Node Storage service...")
+            push_all()
+        except Exception as e:
+            print(f"[demo] OpenMDR bridge skipped: {e}")
     else:
         run_pipeline(use_llm=use_llm, run_validation=run_validation,
                      visualize=visualize, anonymize=anonymize)

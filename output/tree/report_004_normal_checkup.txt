@@ -1,7 +1,7 @@
 MedicalReport
 |-- PatientDemographics
-|   |-- PatientID: MR-2024-00312
-|   |-- PatientName: Priya Nair
+|   |-- PatientID: ANON-4FD4C20E
+|   |-- PatientName: [REDACTED]
 |   |-- Age: 28 years
 |   |-- Gender: Female
 |   `-- DateOfReport: 2024-12-10

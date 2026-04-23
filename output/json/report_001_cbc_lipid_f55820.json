@@ -1,0 +1,88 @@
+{
+  "patient_info": {
+    "name": "Ramesh Kumar",
+    "id": "MR-2024-00147",
+    "age": 52,
+    "gender": "Male",
+    "date": "2024-11-15"
+  },
+  "blood_tests": {
+    "Hemoglobin": {
+      "value": 12.8,
+      "unit": "g/dL"
+    },
+    "Hematocrit": {
+      "value": 38.2,
+      "unit": "%"
+    },
+    "WBC (White Blood Cells)": {
+      "value": 7.2,
+      "unit": "x10^3/uL"
+    },
+    "RBC (Red Blood Cells)": {
+      "value": 4.5,
+      "unit": "x10^6/uL"
+    },
+    "Platelet Count": {
+      "value": 210,
+      "unit": "x10^3/uL"
+    },
+    "Neutrophils": {
+      "value": 62,
+      "unit": "%"
+    },
+    "Lymphocytes": {
+      "value": 28,
+      "unit": "%"
+    },
+    "Monocytes": {
+      "value": 6,
+      "unit": "%"
+    },
+    "Eosinophils": {
+      "value": 3,
+      "unit": "%"
+    },
+    "Basophils": {
+      "value": 1,
+      "unit": "%"
+    },
+    "MCV": {
+      "value": 84.9,
+      "unit": "fL"
+    },
+    "MCH": {
+      "value": 28.4,
+      "unit": "pg"
+    },
+    "MCHC": {
+      "value": 33.5,
+      "unit": "g/dL"
+    },
+    "ESR": {
+      "value": 18,
+      "unit": "mm/hr"
+    },
+    "Total Cholesterol": {
+      "value": 245,
+      "unit": "mg/dL"
+    },
+    "LDL Cholesterol": {
+      "value": 162,
+      "unit": "mg/dL"
+    },
+    "HDL Cholesterol": {
+      "value": 38,
+      "unit": "mg/dL"
+    },
+    "Triglycerides": {
+      "value": 225,
+      "unit": "mg/dL"
+    },
+    "VLDL": {
+      "value": 45,
+      "unit": "mg/dL"
+    }
+  },
+  "radiology": {}
+}
