@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "services": "concurrently --kill-others \"cd 'Metadata Registry/' && npm start\" \"cd 'Access Control Service/' && npm start\" \"cd 'Create Service/' && npm start\" \"cd 'Storage Service/' && npm start\" \"cd 'Search Service/' && npm start\""
+    "services": "concurrently --kill-others \"npm start --prefix \\\"Metadata Registry\\\"\" \"npm start --prefix \\\"Access Control Service\\\"\" \"npm start --prefix \\\"Create Service\\\"\" \"npm start --prefix \\\"Storage Service\\\"\" \"npm start --prefix \\\"Search Service\\\"\""
   },
   "repository": {
     "type": "git",
@@ -17,6 +17,8 @@
   },
   "homepage": "https://github.com/mittalchirag/MetadataRegistryServices#readme",
   "dependencies": {
-    "concurrently": "^4.1.0"
+    "bson": "^7.2.0",
+    "concurrently": "^4.1.0",
+    "mongodb": "^7.2.0"
   }
 }

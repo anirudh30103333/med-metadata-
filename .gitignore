@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 OpenMDRServer/MetadataRegistryServices_ProjectVideo.mp4
+node_modules/
+elasticsearch/
+elasticsearch.zip
+*.db
