@@ -1,0 +1,52 @@
+{
+  "patient_info": {
+    "name": "MR.SURESH",
+    "id": "10250067351",
+    "age": 55,
+    "date": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28",
+    "gender": "Male"
+  },
+  "blood_tests": {
+    "Cholesterol Total": {
+      "value": 196.54,
+      "unit": "mg/dL"
+    },
+    "Triglycerides": {
+      "value": 159.68,
+      "unit": "mg/dL"
+    },
+    "HDL Cholesterol": {
+      "value": 44.12,
+      "unit": "mg/dL"
+    },
+    "Non-High density lipoprotein": {
+      "value": 152,
+      "unit": "mg/dL"
+    },
+    "LDL Cholesterol": {
+      "value": 120,
+      "unit": "mg/dL"
+    },
+    "VLDL CHOLESTEROL": {
+      "value": 31.94,
+      "unit": "mg/dL"
+    },
+    "Triglyceride/HDL Ratio": {
+      "value": 3.62,
+      "unit": ""
+    },
+    "HDL/LDL Ratio": {
+      "value": 0.29,
+      "unit": ""
+    },
+    "LDL/ HDL Ratio": {
+      "value": 3.45,
+      "unit": ""
+    },
+    "Cholesterol : HDL Ratio": {
+      "value": 4.45,
+      "unit": ""
+    }
+  },
+  "radiology": {}
+}

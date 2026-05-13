@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_006_realworld_cardiac",
-      "generatedAt": "2026-04-23T14:53:58.552875"
+      "generatedAt": "2026-05-13T15:36:45.287379"
     },
     "PatientDemographics": {
       "PatientID": "APL-2025-09234",
@@ -34,15 +34,6 @@
           },
           "status": "abnormal"
         },
-        "Hematocrit": {
-          "value": 33.4,
-          "unit": "%",
-          "ref_range": [
-            36,
-            54
-          ],
-          "status": "abnormal"
-        },
         "WBC": {
           "value": 9.2,
           "unit": "x10^3/uL",
@@ -58,60 +49,6 @@
           "ref_range": [
             4,
             6
-          ],
-          "status": "normal"
-        },
-        "PlateletCount": {
-          "value": 168,
-          "unit": "x10^3/uL",
-          "ref_range": [
-            150,
-            400
-          ],
-          "status": "normal"
-        },
-        "Neutrophils": {
-          "value": 68,
-          "unit": "%",
-          "ref_range": [
-            40,
-            70
-          ],
-          "status": "normal"
-        },
-        "Lymphocytes": {
-          "value": 24,
-          "unit": "%",
-          "ref_range": [
-            20,
-            40
-          ],
-          "status": "normal"
-        },
-        "Monocytes": {
-          "value": 5,
-          "unit": "%",
-          "ref_range": [
-            2,
-            8
-          ],
-          "status": "normal"
-        },
-        "Eosinophils": {
-          "value": 2,
-          "unit": "%",
-          "ref_range": [
-            1,
-            4
-          ],
-          "status": "normal"
-        },
-        "Basophils": {
-          "value": 1,
-          "unit": "%",
-          "ref_range": [
-            0,
-            1
           ],
           "status": "normal"
         },
@@ -180,15 +117,6 @@
           ],
           "status": "abnormal"
         },
-        "Triglycerides": {
-          "value": 204,
-          "unit": "mg/dL",
-          "ref_range": [
-            0,
-            150
-          ],
-          "status": "abnormal"
-        },
         "VLDL": {
           "value": 41,
           "unit": "mg/dL",
@@ -200,15 +128,6 @@
         }
       },
       "RenalPanel": {
-        "Creatinine": {
-          "value": 1.8,
-          "unit": "mg/dL",
-          "ref_range": [
-            0.6,
-            1.2
-          ],
-          "status": "abnormal"
-        },
         "BUN": {
           "value": 28,
           "unit": "mg/dL",
@@ -237,15 +156,6 @@
             100
           ],
           "status": "abnormal"
-        },
-        "HbA1c": {
-          "value": 7.1,
-          "unit": "%",
-          "ref_range": [
-            4,
-            5.6
-          ],
-          "status": "abnormal"
         }
       },
       "CRP": {
@@ -256,28 +166,12 @@
           10
         ],
         "status": "abnormal"
+      },
+      "Extensions": {
+        "Greams_Road_Chennai": 600
       }
     },
     "Conditions": [
-      {
-        "name": "DiabetesMellitusType2",
-        "category": "Diseases/Endocrine",
-        "codes": {
-          "mondo": "MONDO:0005148",
-          "snomed": "44054006",
-          "icd10": "E11",
-          "umls_cui": "C0011860"
-        },
-        "evidence": [
-          {
-            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
-            "op": ">=",
-            "threshold": 6.5,
-            "observed": 7.1,
-            "unit": "%"
-          }
-        ]
-      },
       {
         "name": "DiabetesMellitusType2_FPG",
         "category": "Diseases/Endocrine",
@@ -317,25 +211,6 @@
         ]
       },
       {
-        "name": "Hypertriglyceridemia",
-        "category": "Diseases/Cardiovascular",
-        "codes": {
-          "mondo": "MONDO:0005441",
-          "snomed": "302870006",
-          "icd10": "E78.1",
-          "umls_cui": "C0020557"
-        },
-        "evidence": [
-          {
-            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
-            "op": ">=",
-            "threshold": 200,
-            "observed": 204,
-            "unit": "mg/dL"
-          }
-        ]
-      },
-      {
         "name": "Anemia",
         "category": "Diseases/Hematologic",
         "codes": {
@@ -351,25 +226,6 @@
             "threshold": 12,
             "observed": 10.9,
             "unit": "g/dL"
-          }
-        ]
-      },
-      {
-        "name": "ChronicKidneyDisease",
-        "category": "Diseases/Renal",
-        "codes": {
-          "mondo": "MONDO:0005300",
-          "snomed": "709044004",
-          "icd10": "N18.9",
-          "umls_cui": "C1561643"
-        },
-        "evidence": [
-          {
-            "leaf": "MedicalReport/BloodTests/RenalPanel/Creatinine",
-            "op": ">",
-            "threshold": 1.2,
-            "observed": 1.8,
-            "unit": "mg/dL"
           }
         ]
       },

@@ -46,7 +46,7 @@ def map_record(rec, values):
     for v in values:
         tests.append({
             "name": v.get("term_name") or "",
-            "presence": v.get("numeric_value") if v.get("numeric_value") is not None else v.get("text_value"),
+            "presence": str(v.get("numeric_value")) if v.get("numeric_value") is not None else (v.get("text_value") or ""),
             "unit": v.get("unit") or "",
             "ontology_path": v.get("ontology_path") or "",
         })

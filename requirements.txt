@@ -1,0 +1,20 @@
+# Core pipeline (always required)
+flask>=2.0
+markupsafe>=2.0
+
+# PDF / DOCX ingestion for the dashboard's upload route. pdfplumber is the
+# primary PDF parser (preserves column geometry on real-world clinical reports
+# such as serum-protein-electrophoresis tables); PyPDF2 stays as a fallback.
+pdfplumber>=0.10
+PyPDF2>=3.0
+python-docx>=0.8
+
+# OpenMDR Node bridge uses only urllib + json from the standard library —
+# no Python dependencies beyond those listed above.
+
+# Optional — only needed when running the LLM extractor (not required for the
+# regex-only pipeline that the dashboard upload path uses by default):
+# transformers>=4.40
+# peft>=0.10
+# torch>=2.1
+# bitsandbytes>=0.43

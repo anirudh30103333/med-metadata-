@@ -556,7 +556,7 @@ def create_flask_app():
     try:
         from flask import (
             Flask, request, jsonify, send_from_directory, render_template,
-            Response, abort,
+            Response, abort, redirect,
         )
     except ImportError:
         print("  Flask not installed. Install with: pip install flask")
@@ -678,7 +678,7 @@ def create_flask_app():
     # ── Landing Page (content-negotiated) ─────────────────────────
     @app.route('/')
     def home():
-        # API clients asking for JSON get the old response.
+        # API clients asking for JSON get the endpoint index.
         wants_html = "text/html" in (request.headers.get("Accept") or "")
         if not wants_html:
             records = list_all_records()
@@ -690,7 +690,7 @@ def create_flask_app():
                 "records": len(records),
                 "unique_terms": len(terms),
                 "endpoints": {
-                    "dashboard":    "GET  /   (with Accept: text/html)",
+                    "dashboard":    "GET  /dashboard/reports",
                     "list_all":     "GET  /api/metadata",
                     "read_one":     "GET  /api/metadata/<report_id>",
                     "read_values":  "GET  /api/metadata/<report_id>/values",
@@ -706,37 +706,8 @@ def create_flask_app():
                 }
             })
 
-        # Dashboard landing — pick the report with the most abnormals + conditions
-        # to spotlight, so the demo opens on something interesting.
-        records = list_all_records()
-        spotlight = None
-        if records:
-            # Build per-report abnormal counts from the ontology-aware detector
-            # (metadata_values has no 'status' column — get_abnormal_values()
-            # correctly checks ref ranges).
-            all_abnormals = get_abnormal_values()
-            abn_by_report = {}
-            for a in all_abnormals:
-                abn_by_report[a["report_id"]] = abn_by_report.get(a["report_id"], 0) + 1
-
-            best = None
-            for r in records:
-                rec = read_record(r["report_id"])
-                abn = abn_by_report.get(r["report_id"], 0)
-                conds = _extract_conditions_from_xml(
-                    (rec or {}).get("xml_content", "")
-                )
-                score = abn + len(conds) * 3
-                if best is None or score > best[0]:
-                    best = (score, r, abn, conds)
-            if best:
-                _, r, abn, conds = best
-                spotlight = dict(r)
-                spotlight["abnormal_count"] = abn
-                spotlight["conditions"] = conds[:5]
-
-        return render_template("overview.html",
-                               spotlight=spotlight, **_ctx("overview"))
+        # Browser landing — go straight to the reports gallery.
+        return redirect("/dashboard/reports")
 
     # ── Dashboard: upload a new report ────────────────────────────
     @app.route('/dashboard/upload', methods=['GET', 'POST'])
@@ -758,11 +729,11 @@ def create_flask_app():
                 report_text = f.read().decode('utf-8', errors='replace')
 
             elif filename.endswith('.pdf'):
-                import PyPDF2, io
-                reader = PyPDF2.PdfReader(io.BytesIO(f.read()))
-                report_text = "\n".join(
-                    page.extract_text() or "" for page in reader.pages
-                )
+                # Delegate to the pipeline's PDF extractor — it prefers
+                # pdfplumber (preserves column geometry) and strips header /
+                # footer / method-of-measurement noise before regex sees it.
+                from inference_pipeline import extract_pdf_text
+                report_text = extract_pdf_text(f.read())
 
             elif filename.endswith('.docx'):
                 import docx, io
@@ -1008,41 +979,6 @@ def create_flask_app():
         )
 
     # ── Dashboard: anonymization split view ───────────────────────
-    @app.route('/dashboard/anonymize')
-    def dash_anonymize_picker():
-        return render_template(
-            "anonymize.html", report_id=None,
-            reports=list_all_records(), **_ctx("anonymize"),
-        )
-
-    @app.route('/dashboard/anonymize/<report_id>')
-    def dash_anonymize_detail(report_id):
-        rec = read_record(report_id)
-        if not rec or not rec.get("xml_content"):
-            abort(404)
-        raw_xml = rec["xml_content"]
-        try:
-            dom_root = _ET.fromstring(raw_xml)
-            # Strip namespaces so anonymize_dom's tag matches (PatientName,
-            # PatientID) resolve against local names, not {uri}PatientName.
-            for el in dom_root.iter():
-                if isinstance(el.tag, str) and el.tag.startswith("{"):
-                    el.tag = el.tag.split("}", 1)[1]
-            anonymize_dom(dom_root, id_salt=report_id)
-            anon_xml = _ET.tostring(dom_root, encoding="unicode")
-            from xml.dom import minidom as _minidom
-            anon_xml = _minidom.parseString(anon_xml).toprettyxml(indent="  ")
-        except _ET.ParseError:
-            anon_xml = "<error/>"
-        return render_template(
-            "anonymize.html",
-            report_id=report_id,
-            raw_xml=raw_xml,
-            anon_xml=anon_xml,
-            reports=list_all_records(),
-            **_ctx("anonymize"),
-        )
-
     # ── Metadata Registry (list / read / delete) ─────────────────
     @app.route('/api/metadata', methods=['GET'])
     def api_list():

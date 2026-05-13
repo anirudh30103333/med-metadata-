@@ -55,15 +55,12 @@
 <body>
 <header>
   <h1>OpenMDR Metadata Registry</h1>
-  <span class="tag">BTech Interim Review · {{ stats.records }} reports · {{ stats.terms }} ontology terms</span>
 </header>
 <nav>
-  <a href="/" class="{{ 'active' if active=='overview' else '' }}">Overview</a>
   <a href="/dashboard/upload" class="{{ 'active' if active=='upload' else '' }}">⬆ Upload</a>
   <a href="/dashboard/reports" class="{{ 'active' if active=='reports' else '' }}">Reports</a>
   <a href="/dashboard/ontology" class="{{ 'active' if active=='ontology' else '' }}">Ontology</a>
   <a href="/dashboard/search" class="{{ 'active' if active=='search' else '' }}">Search</a>
-  <a href="/dashboard/anonymize" class="{{ 'active' if active=='anonymize' else '' }}">Anonymize</a>
 </nav>
 <main>
   {% block body %}{% endblock %}

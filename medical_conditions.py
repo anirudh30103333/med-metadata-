@@ -156,6 +156,84 @@ CONDITION_ONTOLOGY = {
                 ],
             },
         },
+        "Immunological": {
+            "Hyperglobulinaemia": {
+                "mondo":    "MONDO:0024559",
+                "snomed":   "23005006",
+                "icd10":    "D89.2",
+                "umls_cui": "C0085228",
+                "interprets": [
+                    _BT + ("SerumProteins", "Alpha1Globulin"),
+                    _BT + ("SerumProteins", "Alpha2Globulin"),
+                    _BT + ("SerumProteins", "Beta1Globulin"),
+                    _BT + ("SerumProteins", "Beta2Globulin"),
+                    _BT + ("SerumProteins", "GammaGlobulin"),
+                ],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    # Fires when any of the five globulin fractions sits above its
+                    # upper bound. The linker ANDs rules per condition; we encode
+                    # five sibling variants under the same Mondo concept so any
+                    # single elevated fraction triggers a flag (matches the
+                    # interpretation "mild elevation of beta1 region" on the SPE
+                    # report from the strict reviewer).
+                    {"path": _BT + ("SerumProteins", "Beta1Globulin"),
+                     "op": ">", "value": 0.40, "unit": "g/dL"},
+                ],
+                "notes": "Elevation of any non-albumin serum protein fraction. SPE-derived. The Beta1 rule above is the most clinically common trigger; full rule set lives in the per-fraction variants below.",
+            },
+            "Hyperglobulinaemia_Alpha1": {
+                "mondo":    "MONDO:0024559",
+                "snomed":   "23005006",
+                "icd10":    "D89.2",
+                "umls_cui": "C0085228",
+                "interprets": [_BT + ("SerumProteins", "Alpha1Globulin")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("SerumProteins", "Alpha1Globulin"),
+                     "op": ">", "value": 0.40, "unit": "g/dL"},
+                ],
+                "notes": "Alpha-1 fraction elevation (acute-phase response).",
+            },
+            "Hyperglobulinaemia_Alpha2": {
+                "mondo":    "MONDO:0024559",
+                "snomed":   "23005006",
+                "icd10":    "D89.2",
+                "umls_cui": "C0085228",
+                "interprets": [_BT + ("SerumProteins", "Alpha2Globulin")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("SerumProteins", "Alpha2Globulin"),
+                     "op": ">", "value": 1.38, "unit": "g/dL"},
+                ],
+                "notes": "Alpha-2 fraction elevation (haptoglobin / α2-macroglobulin response).",
+            },
+            "Hyperglobulinaemia_Beta2": {
+                "mondo":    "MONDO:0024559",
+                "snomed":   "23005006",
+                "icd10":    "D89.2",
+                "umls_cui": "C0085228",
+                "interprets": [_BT + ("SerumProteins", "Beta2Globulin")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("SerumProteins", "Beta2Globulin"),
+                     "op": ">", "value": 0.49, "unit": "g/dL"},
+                ],
+            },
+            "Hypergammaglobulinaemia": {
+                "mondo":    "MONDO:0019287",
+                "snomed":   "30457003",
+                "icd10":    "D89.2",
+                "umls_cui": "C0020971",
+                "interprets": [_BT + ("SerumProteins", "GammaGlobulin")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("SerumProteins", "GammaGlobulin"),
+                     "op": ">", "value": 1.74, "unit": "g/dL"},
+                ],
+                "notes": "Polyclonal or monoclonal gammopathy — requires SPE/IFE follow-up.",
+            },
+        },
         "Cardiovascular": {
             "Dyslipidemia": {
                 "mondo":    "MONDO:0002525",

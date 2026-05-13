@@ -21,15 +21,10 @@
 {% block body %}
 
 <div class="card" style="padding-bottom:0">
-  <div style="display:flex;justify-content:space-between;align-items:start">
-    <div>
-      <a href="/dashboard/reports" class="muted" style="text-decoration:none">&larr; All reports</a>
-      <h1 style="margin:4px 0">{{ report.patient_name or 'Unknown' }}</h1>
-      <div class="muted">{{ report.report_id }} · {{ report.patient_age or '—' }} / {{ report.patient_gender or '—' }} · {{ report.report_date or '—' }}</div>
-    </div>
-    <div style="text-align:right">
-      <a href="/dashboard/anonymize/{{ report.report_id }}" class="pill warn" style="text-decoration:none;padding:6px 12px">&#128274; Anonymize view</a>
-    </div>
+  <div>
+    <a href="/dashboard/reports" class="muted" style="text-decoration:none">&larr; All reports</a>
+    <h1 style="margin:4px 0">{{ report.patient_name or 'Unknown' }}</h1>
+    <div class="muted">{{ report.report_id }} · {{ report.patient_age or '—' }} / {{ report.patient_gender or '—' }} · {{ report.report_date or '—' }}</div>
   </div>
 </div>
 

@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_007_realworld_thyroid_female",
-      "generatedAt": "2026-04-23T14:53:58.566378"
+      "generatedAt": "2026-05-13T15:36:45.309981"
     },
     "PatientDemographics": {
       "Age": {
@@ -32,84 +32,12 @@
           },
           "status": "abnormal"
         },
-        "Hematocrit": {
-          "value": 35.1,
-          "unit": "%",
-          "ref_range": [
-            36,
-            54
-          ],
-          "status": "abnormal"
-        },
-        "WBC": {
-          "value": 7.4,
-          "unit": "x10^3/uL",
-          "ref_range": [
-            4.5,
-            11
-          ],
-          "status": "normal"
-        },
         "RBC": {
           "value": 4,
           "unit": "x10^6/uL",
           "ref_range": [
             4,
             6
-          ],
-          "status": "normal"
-        },
-        "PlateletCount": {
-          "value": 230,
-          "unit": "x10^3/uL",
-          "ref_range": [
-            150,
-            400
-          ],
-          "status": "normal"
-        },
-        "Neutrophils": {
-          "value": 58,
-          "unit": "%",
-          "ref_range": [
-            40,
-            70
-          ],
-          "status": "normal"
-        },
-        "Lymphocytes": {
-          "value": 34,
-          "unit": "%",
-          "ref_range": [
-            20,
-            40
-          ],
-          "status": "normal"
-        },
-        "Monocytes": {
-          "value": 4,
-          "unit": "%",
-          "ref_range": [
-            2,
-            8
-          ],
-          "status": "normal"
-        },
-        "Eosinophils": {
-          "value": 3,
-          "unit": "%",
-          "ref_range": [
-            1,
-            4
-          ],
-          "status": "normal"
-        },
-        "Basophils": {
-          "value": 1,
-          "unit": "%",
-          "ref_range": [
-            0,
-            1
           ],
           "status": "normal"
         },
@@ -178,15 +106,6 @@
           ],
           "status": "normal"
         },
-        "Triglycerides": {
-          "value": 170,
-          "unit": "mg/dL",
-          "ref_range": [
-            0,
-            150
-          ],
-          "status": "abnormal"
-        },
         "VLDL": {
           "value": 34,
           "unit": "mg/dL",
@@ -198,33 +117,6 @@
         }
       },
       "ThyroidPanel": {
-        "TSH": {
-          "value": 9.82,
-          "unit": "µIU/mL",
-          "ref_range": [
-            0.4,
-            4
-          ],
-          "status": "abnormal"
-        },
-        "T3": {
-          "value": 68,
-          "unit": "ng/dL",
-          "ref_range": [
-            80,
-            200
-          ],
-          "status": "abnormal"
-        },
-        "T4": {
-          "value": 4.8,
-          "unit": "µg/dL",
-          "ref_range": [
-            5,
-            12
-          ],
-          "status": "abnormal"
-        },
         "FreeT3": {
           "value": 2.1,
           "unit": "pg/mL",
@@ -243,28 +135,12 @@
           ],
           "status": "abnormal"
         }
+      },
+      "Extensions": {
+        "Cunningham_Road_Bengaluru": 560
       }
     },
     "Conditions": [
-      {
-        "name": "Hypothyroidism",
-        "category": "Diseases/Endocrine",
-        "codes": {
-          "mondo": "MONDO:0005420",
-          "snomed": "40930008",
-          "icd10": "E03.9",
-          "umls_cui": "C0020676"
-        },
-        "evidence": [
-          {
-            "leaf": "MedicalReport/BloodTests/ThyroidPanel/TSH",
-            "op": ">",
-            "threshold": 4,
-            "observed": 9.82,
-            "unit": "mIU/L"
-          }
-        ]
-      },
       {
         "name": "Anemia",
         "category": "Diseases/Hematologic",
