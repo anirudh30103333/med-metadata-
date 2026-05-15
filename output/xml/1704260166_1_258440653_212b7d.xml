@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="1704260166_1_258440653_212b7d" generatedAt="2026-05-15T13:53:42.869126">
+  <PatientDemographics>
+    <PatientID dataType="text">1712250201</PatientID>
+    <PatientName dataType="text">MR. SURESH M C</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">56</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">17-Apr-2026 06:29 PM</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <LiverPanel>
+      <Albumin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="3.5" refHigh="5.5" status="normal">4.06</Albumin>
+    </LiverPanel>
+    <SerumProteins>
+      <TotalProtein unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="6.4" refHigh="8.1" status="normal">7.31</TotalProtein>
+      <Alpha1Globulin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="0.2" refHigh="0.4" status="normal">0.23</Alpha1Globulin>
+      <Alpha2Globulin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="0.46" refHigh="1.38" status="normal">0.71</Alpha2Globulin>
+      <Beta1Globulin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="0.14" refHigh="0.4" status="abnormal">0.47</Beta1Globulin>
+      <Beta2Globulin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="0.16" refHigh="0.49" status="normal">0.38</Beta2Globulin>
+      <GammaGlobulin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow="0.74" refHigh="1.74" status="normal">1.45</GammaGlobulin>
+      <AGRatio dataType="numeric" refLow="0.9" refHigh="2.0" status="normal">1.25</AGRatio>
+    </SerumProteins>
+  </BloodTests>
+  <Conditions>
+    <Condition name="Hyperglobulinaemia" mondo="MONDO:0024559" snomed="23005006" icd10="D89.2" umls_cui="C0085228" category="Diseases/Immunological">
+      <Evidence leaf="MedicalReport/BloodTests/SerumProteins/Beta1Globulin" op="&gt;" threshold="0.4" observed="0.47" unit="g/dL"/>
+    </Condition>
+  </Conditions>
+</MedicalReport>

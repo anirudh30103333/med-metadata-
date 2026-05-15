@@ -1,0 +1,76 @@
+{
+  "patient_info": {
+    "name": "Lakshmi Iyer",
+    "id": "MR-2026-04127",
+    "age": 47,
+    "gender": "Female",
+    "date": "2026-04-27"
+  },
+  "blood_tests": {
+    "Hemoglobin": {
+      "value": 10.8,
+      "unit": "g/dL"
+    },
+    "Hematocrit": {
+      "value": 33.5,
+      "unit": "%"
+    },
+    "WBC": {
+      "value": 8.2,
+      "unit": "x10^3/uL"
+    },
+    "RBC": {
+      "value": 4,
+      "unit": "x10^6/uL"
+    },
+    "Platelet Count": {
+      "value": 245,
+      "unit": "x10^3/uL"
+    },
+    "MCV": {
+      "value": 84.2,
+      "unit": "fL"
+    },
+    "MCH": {
+      "value": 27,
+      "unit": "pg"
+    },
+    "Total Cholesterol": {
+      "value": 218,
+      "unit": "mg/dL"
+    },
+    "LDL Cholesterol": {
+      "value": 142,
+      "unit": "mg/dL"
+    },
+    "HDL Cholesterol": {
+      "value": 41,
+      "unit": "mg/dL"
+    },
+    "Triglycerides": {
+      "value": 198,
+      "unit": "mg/dL"
+    },
+    "TSH": {
+      "value": 6.4,
+      "unit": "uIU/mL"
+    },
+    "Free T4": {
+      "value": 0.9,
+      "unit": "ng/dL"
+    },
+    "Fasting Glucose": {
+      "value": 132,
+      "unit": "mg/dL"
+    },
+    "HbA1c": {
+      "value": 6.8,
+      "unit": "%"
+    },
+    "Creatinine": {
+      "value": 1,
+      "unit": "mg/dL"
+    }
+  },
+  "radiology": {}
+}

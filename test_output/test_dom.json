@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "TEST-001",
-      "generatedAt": "2026-04-22T14:11:41.795349"
+      "generatedAt": "2026-05-14T13:25:28.622265"
     },
     "PatientDemographics": {
       "PatientID": "TP-001",
@@ -64,6 +64,27 @@
           "status": "abnormal"
         }
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">=",
+            "threshold": 130,
+            "observed": 162,
+            "unit": "mg/dL"
+          }
+        ]
+      }
+    ]
   }
 }

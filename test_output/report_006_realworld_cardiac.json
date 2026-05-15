@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_006_realworld_cardiac",
-      "generatedAt": "2026-04-22T14:11:41.939859"
+      "generatedAt": "2026-05-14T13:25:29.005923"
     },
     "PatientDemographics": {
       "PatientID": "APL-2025-09234",
@@ -58,15 +58,6 @@
           "ref_range": [
             4,
             6
-          ],
-          "status": "normal"
-        },
-        "PlateletCount": {
-          "value": 168,
-          "unit": "x10^3/uL",
-          "ref_range": [
-            150,
-            400
           ],
           "status": "normal"
         },
@@ -256,7 +247,167 @@
           10
         ],
         "status": "abnormal"
+      },
+      "Extensions": {
+        "Greams_Road_Chennai": 600,
+        "Platelets_1_68_000_cumm": 150000,
+        "TC_HDL_Ratio": 6.1,
+        "Report_Printed_05_Mar_2025_19": 10
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "DiabetesMellitusType2",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 6.5,
+            "observed": 7.1,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "name": "DiabetesMellitusType2_FPG",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/FastingGlucose",
+            "op": ">=",
+            "threshold": 126,
+            "observed": 127,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">=",
+            "threshold": 130,
+            "observed": 141,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypertriglyceridemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005441",
+          "snomed": "302870006",
+          "icd10": "E78.1",
+          "umls_cui": "C0020557"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">=",
+            "threshold": 200,
+            "observed": 204,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 10.9,
+            "unit": "g/dL"
+          }
+        ]
+      },
+      {
+        "name": "ChronicKidneyDisease",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0005300",
+          "snomed": "709044004",
+          "icd10": "N18.9",
+          "umls_cui": "C1561643"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/Creatinine",
+            "op": ">",
+            "threshold": 1.2,
+            "observed": 1.8,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hyperuricemia",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0004989",
+          "snomed": "35885006",
+          "icd10": "E79.0",
+          "umls_cui": "C0740394"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/UricAcid",
+            "op": ">",
+            "threshold": 7,
+            "observed": 7.2,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "SystemicInflammation",
+        "category": "Diseases/Inflammatory",
+        "codes": {
+          "mondo": "MONDO:0021166",
+          "snomed": "472791002",
+          "icd10": "R79.89",
+          "umls_cui": "C0021368"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CRP",
+            "op": ">",
+            "threshold": 10,
+            "observed": 14.2,
+            "unit": "mg/L"
+          }
+        ]
+      }
+    ]
   }
 }

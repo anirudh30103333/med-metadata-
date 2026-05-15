@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: demo_upload_lakshmi_iyer_7fc813 | Generated: 2026-04-28T11:55:55.116110</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient ID</td><td>MR-2026-04127</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient Name</td><td>Lakshmi Iyer</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>47</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Female</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>2026-04-27</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>CBC</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Hemoglobin</td><td>10.8</td><td>g/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hematocrit</td><td>33.5</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>WBC</td><td>8.2</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>RBC</td><td>4</td><td>x10^6/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Platelet Count</td><td>245</td><td>x10^3/uL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>MCV</td><td>84.2</td><td>fL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>MCH</td><td>27</td><td>pg</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Lipid Profile</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Total Cholesterol</td><td>218</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>LDL</td><td>142</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>HDL</td><td>41</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Triglycerides</td><td>198</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<h3>Thyroid Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>TSH</td><td>6.4</td><td>uIU/mL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Free T4</td><td>0.9</td><td>ng/dL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Renal Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Creatinine</td><td>1</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Diabetes Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Fasting Glucose</td><td>132</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Hb A1c</td><td>6.8</td><td>%</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+</table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Diabetes Mellitus Type2</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>HbA1c >= 6.5 (observed 6.8 %)</td></tr>
+<tr><td class='cond-name'>Diabetes Mellitus Type2_FPG</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>FastingGlucose >= 126 (observed 132.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Hypothyroidism</td><td class='cond-codes'>Mondo:MONDO:0005420<br>SNOMED:40930008<br>ICD-10:E03.9<br>UMLS:C0020676</td><td class='cond-evidence'>TSH > 4.0 (observed 6.4 mIU/L)</td></tr>
+<tr><td class='cond-name'>Dyslipidemia</td><td class='cond-codes'>Mondo:MONDO:0002525<br>SNOMED:370992007<br>ICD-10:E78.5<br>UMLS:C0242339</td><td class='cond-evidence'>LDL >= 130 (observed 142.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Anemia</td><td class='cond-codes'>Mondo:MONDO:0002280<br>SNOMED:271737000<br>ICD-10:D64.9<br>UMLS:C0002871</td><td class='cond-evidence'>Hemoglobin < 12.0 (observed 10.8 g/dL)</td></tr>
+</table></div>
+</div></body></html>

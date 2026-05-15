@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="synthetic_prose_only" generatedAt="2026-05-14T13:25:29.091501">
+  <PatientDemographics>
+    <PatientName dataType="text">Generic Test</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">50</Age>
+    <Gender dataType="text">Male</Gender>
+  </PatientDemographics>
+</MedicalReport>

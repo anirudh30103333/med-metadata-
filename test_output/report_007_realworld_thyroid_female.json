@@ -4,9 +4,10 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_007_realworld_thyroid_female",
-      "generatedAt": "2026-04-22T14:11:41.983103"
+      "generatedAt": "2026-05-14T13:25:29.032403"
     },
     "PatientDemographics": {
+      "PatientName": "Mrs. Kavitha Reddy",
       "Age": {
         "value": 38,
         "unit": "years",
@@ -42,13 +43,13 @@
           "status": "abnormal"
         },
         "WBC": {
-          "value": 7.4,
+          "value": 4000,
           "unit": "x10^3/uL",
           "ref_range": [
             4.5,
             11
           ],
-          "status": "normal"
+          "status": "abnormal"
         },
         "RBC": {
           "value": 4,
@@ -56,15 +57,6 @@
           "ref_range": [
             4,
             6
-          ],
-          "status": "normal"
-        },
-        "PlateletCount": {
-          "value": 230,
-          "unit": "x10^3/uL",
-          "ref_range": [
-            150,
-            400
           ],
           "status": "normal"
         },
@@ -243,7 +235,70 @@
           ],
           "status": "abnormal"
         }
+      },
+      "Extensions": {
+        "Cunningham_Road_Bengaluru": 560,
+        "Platelet_Count_2_30_000_cumm": 150000
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "Hypothyroidism",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005420",
+          "snomed": "40930008",
+          "icd10": "E03.9",
+          "umls_cui": "C0020676"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/ThyroidPanel/TSH",
+            "op": ">",
+            "threshold": 4,
+            "observed": 9.82,
+            "unit": "mIU/L"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 11.2,
+            "unit": "g/dL"
+          }
+        ]
+      },
+      {
+        "name": "Leukocytosis",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002608",
+          "snomed": "52674009",
+          "icd10": "D72.829",
+          "umls_cui": "C0023518"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/WBC",
+            "op": ">",
+            "threshold": 11,
+            "observed": 4000,
+            "unit": "x10^3/uL"
+          }
+        ]
+      }
+    ]
   }
 }

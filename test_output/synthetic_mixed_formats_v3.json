@@ -1,0 +1,184 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "synthetic_mixed_formats_v3",
+      "generatedAt": "2026-05-14T13:25:29.081111"
+    },
+    "PatientDemographics": {
+      "PatientID": "HOS-2026-00417",
+      "PatientName": "Asha Verma",
+      "Age": {
+        "value": 42,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "2026-05-13"
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "value": 12.4,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
+          },
+          "status": "normal"
+        },
+        "PlateletCount": {
+          "value": 245,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 192,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        },
+        "LDL": {
+          "value": 118,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HDL": {
+          "value": 48,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 140,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "normal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 2.8,
+          "unit": "mIU/L",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "normal"
+        },
+        "FreeT4": {
+          "value": 1.2,
+          "unit": "ng/dL",
+          "ref_range": [
+            0.8,
+            1.8
+          ],
+          "status": "normal"
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "value": 0.92,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "normal"
+        }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "value": 96,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "normal"
+        },
+        "HbA1c": {
+          "value": 5.8,
+          "unit": "%",
+          "ref_range": [
+            4,
+            5.6
+          ],
+          "status": "abnormal"
+        }
+      },
+      "Extensions": {
+        "WBC_Count": {
+          "value": 7.5,
+          "unit": "x10^3/uL"
+        },
+        "Hydroxy_Vitamin_D": {
+          "value": 32,
+          "unit": "ng/mL"
+        },
+        "Vitamin_B12": {
+          "value": 380,
+          "unit": "pg/mL"
+        },
+        "eGFR": {
+          "value": 87,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Prediabetes",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005051",
+          "snomed": "714628002",
+          "icd10": "R73.03",
+          "umls_cui": "C0362046"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 5.7,
+            "observed": 5.8,
+            "unit": "%"
+          },
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": "<",
+            "threshold": 6.5,
+            "observed": 5.8,
+            "unit": "%"
+          }
+        ]
+      }
+    ]
+  }
+}

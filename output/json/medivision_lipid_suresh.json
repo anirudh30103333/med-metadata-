@@ -1,52 +1,103 @@
 {
-  "patient_info": {
-    "name": "MR.SURESH",
-    "id": "10250067351",
-    "age": 55,
-    "date": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28",
-    "gender": "Male"
-  },
-  "blood_tests": {
-    "Cholesterol Total": {
-      "value": 196.54,
-      "unit": "mg/dL"
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "medivision_lipid_suresh",
+      "generatedAt": "2026-05-15T13:53:42.989096"
     },
-    "Triglycerides": {
-      "value": 159.68,
-      "unit": "mg/dL"
+    "PatientDemographics": {
+      "PatientID": 10250067351,
+      "PatientName": "MR.SURESH",
+      "Age": {
+        "value": 55,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28"
     },
-    "HDL Cholesterol": {
-      "value": 44.12,
-      "unit": "mg/dL"
-    },
-    "Non-High density lipoprotein": {
-      "value": 152,
-      "unit": "mg/dL"
-    },
-    "LDL Cholesterol": {
-      "value": 120,
-      "unit": "mg/dL"
-    },
-    "VLDL CHOLESTEROL": {
-      "value": 31.94,
-      "unit": "mg/dL"
-    },
-    "Triglyceride/HDL Ratio": {
-      "value": 3.62,
-      "unit": ""
-    },
-    "HDL/LDL Ratio": {
-      "value": 0.29,
-      "unit": ""
-    },
-    "LDL/ HDL Ratio": {
-      "value": 3.45,
-      "unit": ""
-    },
-    "Cholesterol : HDL Ratio": {
-      "value": 4.45,
-      "unit": ""
+    "BloodTests": {
+      "LipidProfile": {
+        "LDL": {
+          "value": 120,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HDL": {
+          "value": 44.12,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 159.68,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "abnormal"
+        },
+        "VLDL": {
+          "value": 31.94,
+          "unit": "mg/dL",
+          "ref_range": [
+            5,
+            40
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidRatios": {
+        "NonHDL": {
+          "value": 152,
+          "unit": "mg/dL",
+          "ref_range": [
+            null,
+            130
+          ],
+          "status": "abnormal"
+        },
+        "TriglycerideHDLRatio": {
+          "value": 3.62,
+          "ref_range": [
+            0,
+            3.75
+          ],
+          "status": "normal"
+        },
+        "HDLLDLRatio": {
+          "value": 0.29,
+          "ref_range": [
+            0.4,
+            null
+          ],
+          "status": "abnormal"
+        },
+        "CholesterolHDLRatio": {
+          "value": 4.45,
+          "ref_range": [
+            3,
+            5
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Cholesterol_Total": {
+          "value": 196.54,
+          "unit": "mg/dL"
+        },
+        "LDL_HDL_Ratio": 3.45
+      }
     }
-  },
-  "radiology": {}
+  }
 }

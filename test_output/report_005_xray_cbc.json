@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_005_xray_cbc",
-      "generatedAt": "2026-04-22T14:11:41.927054"
+      "generatedAt": "2026-05-14T13:25:28.992540"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00455",
@@ -68,6 +68,27 @@
         "Findings": "- Heart size appears normal. Cardiothoracic ratio within normal limits.\n- Both lung fields are clear. No focal consolidation or mass lesion seen.\n- No pleural effusion noted bilaterally.\n- Costophrenic angles are sharp.\n- Mediastinal silhouette is normal.\n- Trachea is central.\n- Bony thorax appears intact. No fractures seen.\n- Bilateral hilar shadows are normal.",
         "Impression": "- Normal chest X-ray. No acute cardiopulmonary abnormality."
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "Leukocytosis",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002608",
+          "snomed": "52674009",
+          "icd10": "D72.829",
+          "umls_cui": "C0023518"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/WBC",
+            "op": ">",
+            "threshold": 11,
+            "observed": 11.5,
+            "unit": "x10^3/uL"
+          }
+        ]
+      }
+    ]
   }
 }

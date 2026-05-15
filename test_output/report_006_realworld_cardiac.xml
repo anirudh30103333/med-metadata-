@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_006_realworld_cardiac" generatedAt="2026-04-22T14:11:41.939859">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_006_realworld_cardiac" generatedAt="2026-05-14T13:25:29.005923">
   <PatientDemographics>
     <PatientID dataType="text">APL-2025-09234</PatientID>
     <PatientName dataType="text">Venkataraman Subramaniam</PatientName>
@@ -13,7 +13,6 @@
       <Hematocrit unit="%" standardUnit="%" dataType="numeric" refLow="36.0" refHigh="54.0" status="abnormal">33.4</Hematocrit>
       <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">9.2</WBC>
       <RBC unit="x10^6/uL" standardUnit="x10^6/uL" dataType="numeric" refLow="4.0" refHigh="6.0" status="normal">4.1</RBC>
-      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">168.0</PlateletCount>
       <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="normal">68</Neutrophils>
       <Lymphocytes unit="%" standardUnit="%" dataType="numeric" refLow="20" refHigh="40" status="normal">24</Lymphocytes>
       <Monocytes unit="%" standardUnit="%" dataType="numeric" refLow="2" refHigh="8" status="normal">5</Monocytes>
@@ -41,5 +40,37 @@
       <HbA1c unit="%" standardUnit="%" dataType="numeric" refLow="4.0" refHigh="5.6" status="abnormal">7.1</HbA1c>
     </DiabetesPanel>
     <CRP unit="mg/L" standardUnit="mg/L" dataType="numeric" refLow="0" refHigh="10" status="abnormal">14.2</CRP>
+    <Extensions>
+      <Greams_Road_Chennai>600</Greams_Road_Chennai>
+      <Platelets_1_68_000_cumm>150000</Platelets_1_68_000_cumm>
+      <TC_HDL_Ratio>6.1</TC_HDL_Ratio>
+      <Report_Printed_05_Mar_2025_19>10</Report_Printed_05_Mar_2025_19>
+    </Extensions>
   </BloodTests>
+  <Conditions>
+    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+      <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/HbA1c" op="&gt;=" threshold="6.5" observed="7.1" unit="%"/>
+    </Condition>
+    <Condition name="DiabetesMellitusType2_FPG" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+      <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/FastingGlucose" op="&gt;=" threshold="126" observed="127.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;=" threshold="130" observed="141.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Hypertriglyceridemia" mondo="MONDO:0005441" snomed="302870006" icd10="E78.1" umls_cui="C0020557" category="Diseases/Cardiovascular">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;=" threshold="200" observed="204.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="10.9" unit="g/dL"/>
+    </Condition>
+    <Condition name="ChronicKidneyDisease" mondo="MONDO:0005300" snomed="709044004" icd10="N18.9" umls_cui="C1561643" category="Diseases/Renal">
+      <Evidence leaf="MedicalReport/BloodTests/RenalPanel/Creatinine" op="&gt;" threshold="1.2" observed="1.8" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Hyperuricemia" mondo="MONDO:0004989" snomed="35885006" icd10="E79.0" umls_cui="C0740394" category="Diseases/Renal">
+      <Evidence leaf="MedicalReport/BloodTests/RenalPanel/UricAcid" op="&gt;" threshold="7.0" observed="7.2" unit="mg/dL"/>
+    </Condition>
+    <Condition name="SystemicInflammation" mondo="MONDO:0021166" snomed="472791002" icd10="R79.89" umls_cui="C0021368" category="Diseases/Inflammatory">
+      <Evidence leaf="MedicalReport/BloodTests/CRP" op="&gt;" threshold="10" observed="14.2" unit="mg/L"/>
+    </Condition>
+  </Conditions>
 </MedicalReport>

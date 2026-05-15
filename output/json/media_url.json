@@ -1,0 +1,54 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "media_url",
+      "generatedAt": "2026-05-15T13:53:42.978400"
+    },
+    "PatientDemographics": {
+      "PatientID": "OHPJHHGA1878145"
+    },
+    "BloodTests": {
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 101,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Available_in": {
+          "value": 6,
+          "unit": "cities"
+        },
+        "Fluoride_Plasma_Glucose_Oxidase": {
+          "value": 80,
+          "unit": "mg/dL"
+        },
+        "Post_Prandial_Sugar_Sample_taken_after": {
+          "value": 2,
+          "unit": "Hrs"
+        },
+        "High_Performance_Liquid_Chromatography": {
+          "value": 5.3,
+          "unit": "%"
+        },
+        "Cholesterol_Esterase_Cholesterol": {
+          "value": 163,
+          "unit": "mg/dL"
+        },
+        "Lipoprotein_HDL_Ratio": 4.8,
+        "Concentration_MCHC": 33.1,
+        "Hard_copies_can_be_delivered_within": {
+          "value": 24,
+          "unit": "hours"
+        }
+      }
+    }
+  }
+}

@@ -47,6 +47,40 @@
   <div class="panel" id="panel-extracted">
     <h3 style="margin-top:0">Extracted metadata</h3>
     <p class="muted">After NLP extraction — before ontology mapping. Patient demographics, lab values with units, radiology sections.</p>
+
+    {% if extraction_empty and diagnostics %}
+    <div style="background:#fff8e1;border-left:4px solid #f9a825;padding:12px 16px;margin-bottom:14px;border-radius:4px">
+      <strong style="color:#8d6e00">Extraction warning — no lab rows matched.</strong>
+      <p style="margin:6px 0 4px 0">
+        The source text has <strong>{{ diagnostics.candidate_lines }}</strong>
+        candidate data line(s) (containing both letters and digits), but the
+        regex pipeline matched <strong>{{ diagnostics.matched_lines }}</strong>
+        of them. This means the PDF uses a row format the extractor does not
+        yet recognise — re-export the source as plain text and inspect a few
+        lines, or open a format-gap ticket with the samples below.
+      </p>
+      {% if diagnostics.rejected %}
+      <details style="margin-top:6px">
+        <summary style="cursor:pointer;color:#8d6e00">Rejection breakdown</summary>
+        <ul style="margin:6px 0 0 18px;font-size:13px">
+          {% for reason, count in diagnostics.rejected.items() %}
+            {% if count and count > 0 %}
+            <li><code>{{ reason }}</code>: {{ count }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+      {% if diagnostics.sample_rejections %}
+      <details style="margin-top:6px" open>
+        <summary style="cursor:pointer;color:#8d6e00">First {{ diagnostics.sample_rejections|length }} unmatched line(s) — check the row format</summary>
+        <pre style="font-size:12px;background:#fffefa;padding:8px;border-radius:4px;margin-top:6px;white-space:pre-wrap">{% for line in diagnostics.sample_rejections %}{{ loop.index }}. {{ line }}
+{% endfor %}</pre>
+      </details>
+      {% endif %}
+    </div>
+    {% endif %}
+
     <pre style="max-height:700px">{{ extracted_json }}</pre>
   </div>
 

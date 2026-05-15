@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_002_thyroid_cbc_3d5381" generatedAt="2026-05-15T13:53:43.046653">
+  <PatientDemographics>
+    <PatientID dataType="text">MR-2024-00203</PatientID>
+    <PatientName dataType="text">Sunita Devi</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">34</Age>
+    <Gender dataType="text">Female</Gender>
+    <DateOfReport dataType="text">2024-12-01</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="abnormal">10.2</Hemoglobin>
+      <Hematocrit unit="%" standardUnit="%" dataType="numeric" refLow="36.0" refHigh="54.0" status="abnormal">32.1</Hematocrit>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">6.8</WBC>
+      <RBC unit="x10^6/uL" standardUnit="x10^6/uL" dataType="numeric" refLow="4.0" refHigh="6.0" status="abnormal">3.9</RBC>
+      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">280</PlateletCount>
+      <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="normal">55</Neutrophils>
+      <Lymphocytes unit="%" standardUnit="%" dataType="numeric" refLow="20" refHigh="40" status="normal">35</Lymphocytes>
+    </CBC>
+    <ThyroidPanel>
+      <TSH unit="mIU/L" standardUnit="mIU/L" dataType="numeric" refLow="0.4" refHigh="4.0" status="abnormal">8.7</TSH>
+      <T3 unit="ng/dL" standardUnit="ng/dL" dataType="numeric" refLow="80" refHigh="200" status="normal">95</T3>
+      <T4 unit="ug/dL" standardUnit="ug/dL" dataType="numeric" refLow="5.0" refHigh="12.0" status="abnormal">4.1</T4>
+      <FreeT3 unit="pg/mL" standardUnit="pg/mL" dataType="numeric" refLow="2.0" refHigh="4.4" status="normal">2.8</FreeT3>
+      <FreeT4 unit="ng/dL" standardUnit="ng/dL" dataType="numeric" refLow="0.8" refHigh="1.8" status="abnormal">0.6</FreeT4>
+    </ThyroidPanel>
+  </BloodTests>
+  <Conditions>
+    <Condition name="Hypothyroidism" mondo="MONDO:0005420" snomed="40930008" icd10="E03.9" umls_cui="C0020676" category="Diseases/Endocrine">
+      <Evidence leaf="MedicalReport/BloodTests/ThyroidPanel/TSH" op="&gt;" threshold="4.0" observed="8.7" unit="mIU/L"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="10.2" unit="g/dL"/>
+    </Condition>
+  </Conditions>
+</MedicalReport>

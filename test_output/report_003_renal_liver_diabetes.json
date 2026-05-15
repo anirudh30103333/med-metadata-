@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_003_renal_liver_diabetes",
-      "generatedAt": "2026-04-22T14:11:41.902846"
+      "generatedAt": "2026-05-14T13:25:28.937269"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00089",
@@ -158,6 +158,103 @@
           "status": "abnormal"
         }
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "DiabetesMellitusType2",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 6.5,
+            "observed": 8.2,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "name": "DiabetesMellitusType2_FPG",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/FastingGlucose",
+            "op": ">=",
+            "threshold": 126,
+            "observed": 186,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 11.5,
+            "unit": "g/dL"
+          }
+        ]
+      },
+      {
+        "name": "ChronicKidneyDisease",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0005300",
+          "snomed": "709044004",
+          "icd10": "N18.9",
+          "umls_cui": "C1561643"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/Creatinine",
+            "op": ">",
+            "threshold": 1.2,
+            "observed": 2.4,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hyperuricemia",
+        "category": "Diseases/Renal",
+        "codes": {
+          "mondo": "MONDO:0004989",
+          "snomed": "35885006",
+          "icd10": "E79.0",
+          "umls_cui": "C0740394"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/RenalPanel/UricAcid",
+            "op": ">",
+            "threshold": 7,
+            "observed": 8.9,
+            "unit": "mg/dL"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -29,7 +29,7 @@
 </style></head><body>
 <div class='report'>
 <h1>Medical Report Metadata (DOM)</h1>
-<p class='meta'>Report ID: report_006_realworld_cardiac | Generated: 2026-05-13T15:36:45.287379</p>
+<p class='meta'>Report ID: report_006_realworld_cardiac | Generated: 2026-05-15T13:53:43.136975</p>
 <h2>Patient Demographics</h2>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
 <tr><td>Patient ID</td><td>APL-2025-09234</td><td></td><td class='normal'></td></tr>
@@ -41,8 +41,14 @@
 <h2>Blood Tests</h2>
 <table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
 <tr><td>CBC - Hemoglobin</td><td colspan='3'>10.9</td></tr>
+<tr><td>CBC - Hematocrit</td><td colspan='3'>33.4</td></tr>
 <tr><td>CBC - WBC</td><td colspan='3'>9.2</td></tr>
 <tr><td>CBC - RBC</td><td colspan='3'>4.1</td></tr>
+<tr><td>CBC - Neutrophils</td><td colspan='3'>68</td></tr>
+<tr><td>CBC - Lymphocytes</td><td colspan='3'>24</td></tr>
+<tr><td>CBC - Monocytes</td><td colspan='3'>5</td></tr>
+<tr><td>CBC - Eosinophils</td><td colspan='3'>2</td></tr>
+<tr><td>CBC - Basophils</td><td colspan='3'>1</td></tr>
 <tr><td>CBC - MCV</td><td colspan='3'>81.5</td></tr>
 <tr><td>CBC - MCH</td><td colspan='3'>26.6</td></tr>
 <tr><td>CBC - MCHC</td><td colspan='3'>32.6</td></tr>
@@ -50,19 +56,28 @@
 <tr><td>Lipid Profile - Total Cholesterol</td><td colspan='3'>218</td></tr>
 <tr><td>Lipid Profile - LDL</td><td colspan='3'>141</td></tr>
 <tr><td>Lipid Profile - HDL</td><td colspan='3'>36</td></tr>
+<tr><td>Lipid Profile - Triglycerides</td><td colspan='3'>204</td></tr>
 <tr><td>Lipid Profile - VLDL</td><td colspan='3'>41</td></tr>
+<tr><td>Renal Panel - Creatinine</td><td colspan='3'>1.8</td></tr>
 <tr><td>Renal Panel - BUN</td><td colspan='3'>28</td></tr>
 <tr><td>Renal Panel - Uric Acid</td><td colspan='3'>7.2</td></tr>
 <tr><td>Diabetes Panel - Fasting Glucose</td><td colspan='3'>127</td></tr>
+<tr><td>Diabetes Panel - Hb A1c</td><td colspan='3'>7.1</td></tr>
 <tr><td>CRP</td><td>14.2</td><td>mg/L</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
 <tr><td>Extensions - Greams_Road_Chennai</td><td colspan='3'>600</td></tr>
+<tr><td>Extensions - Platelets_1_68_000_cumm</td><td colspan='3'>150000</td></tr>
+<tr><td>Extensions - TC_HDL_Ratio</td><td colspan='3'>6.1</td></tr>
+<tr><td>Extensions - Report_Printed_05_Mar_2025_19</td><td colspan='3'>10</td></tr>
 </table>
 <div class='conditions'>
 <h2>Diagnosed Conditions (inferred)</h2>
 <table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Diabetes Mellitus Type2</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>HbA1c >= 6.5 (observed 7.1 %)</td></tr>
 <tr><td class='cond-name'>Diabetes Mellitus Type2_FPG</td><td class='cond-codes'>Mondo:MONDO:0005148<br>SNOMED:44054006<br>ICD-10:E11<br>UMLS:C0011860</td><td class='cond-evidence'>FastingGlucose >= 126 (observed 127.0 mg/dL)</td></tr>
 <tr><td class='cond-name'>Dyslipidemia</td><td class='cond-codes'>Mondo:MONDO:0002525<br>SNOMED:370992007<br>ICD-10:E78.5<br>UMLS:C0242339</td><td class='cond-evidence'>LDL >= 130 (observed 141.0 mg/dL)</td></tr>
+<tr><td class='cond-name'>Hypertriglyceridemia</td><td class='cond-codes'>Mondo:MONDO:0005441<br>SNOMED:302870006<br>ICD-10:E78.1<br>UMLS:C0020557</td><td class='cond-evidence'>Triglycerides >= 200 (observed 204.0 mg/dL)</td></tr>
 <tr><td class='cond-name'>Anemia</td><td class='cond-codes'>Mondo:MONDO:0002280<br>SNOMED:271737000<br>ICD-10:D64.9<br>UMLS:C0002871</td><td class='cond-evidence'>Hemoglobin < 12.0 (observed 10.9 g/dL)</td></tr>
+<tr><td class='cond-name'>Chronic Kidney Disease</td><td class='cond-codes'>Mondo:MONDO:0005300<br>SNOMED:709044004<br>ICD-10:N18.9<br>UMLS:C1561643</td><td class='cond-evidence'>Creatinine > 1.2 (observed 1.8 mg/dL)</td></tr>
 <tr><td class='cond-name'>Hyperuricemia</td><td class='cond-codes'>Mondo:MONDO:0004989<br>SNOMED:35885006<br>ICD-10:E79.0<br>UMLS:C0740394</td><td class='cond-evidence'>UricAcid > 7.0 (observed 7.2 mg/dL)</td></tr>
 <tr><td class='cond-name'>Systemic Inflammation</td><td class='cond-codes'>Mondo:MONDO:0021166<br>SNOMED:472791002<br>ICD-10:R79.89<br>UMLS:C0021368</td><td class='cond-evidence'>CRP > 10 (observed 14.2 mg/L)</td></tr>
 </table></div>

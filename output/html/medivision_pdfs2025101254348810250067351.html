@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: MEDIVISION_PDFS2025101254348810250067351 | Generated: 2026-05-15T13:53:42.947052</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient ID</td><td>10250067351</td><td></td><td class='normal'></td></tr>
+<tr><td>Patient Name</td><td>MR.SURESH</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>55</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>Lipid Profile</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>LDL</td><td>120</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>HDL</td><td>44.12</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Triglycerides</td><td>159.68</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>VLDL</td><td>31.94</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Lipid Ratios</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Non HDL</td><td>152</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Triglyceride HDLRatio</td><td>3.62</td><td></td><td class='normal'>✓ Normal</td></tr>
+<tr><td>HDLLDLRatio</td><td>0.29</td><td></td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>Cholesterol HDLRatio</td><td>4.45</td><td></td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Extensions</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Cholesterol_Total</td><td>196.54</td><td>mg/dL</td><td class='normal'></td></tr>
+<tr><td>LDL_HDL_Ratio</td><td>3.45</td><td></td><td class='normal'></td></tr>
+</table>
+</div></body></html>

@@ -1,0 +1,103 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "MEDIVISION_PDFS2025101254348810250067351",
+      "generatedAt": "2026-05-14T13:25:28.848576"
+    },
+    "PatientDemographics": {
+      "PatientID": 10250067351,
+      "PatientName": "MR.SURESH",
+      "Age": {
+        "value": 55,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28"
+    },
+    "BloodTests": {
+      "LipidProfile": {
+        "LDL": {
+          "value": 120,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HDL": {
+          "value": 44.12,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 159.68,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "abnormal"
+        },
+        "VLDL": {
+          "value": 31.94,
+          "unit": "mg/dL",
+          "ref_range": [
+            5,
+            40
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidRatios": {
+        "NonHDL": {
+          "value": 152,
+          "unit": "mg/dL",
+          "ref_range": [
+            null,
+            130
+          ],
+          "status": "abnormal"
+        },
+        "TriglycerideHDLRatio": {
+          "value": 3.62,
+          "ref_range": [
+            0,
+            3.75
+          ],
+          "status": "normal"
+        },
+        "HDLLDLRatio": {
+          "value": 0.29,
+          "ref_range": [
+            0.4,
+            null
+          ],
+          "status": "abnormal"
+        },
+        "CholesterolHDLRatio": {
+          "value": 4.45,
+          "ref_range": [
+            3,
+            5
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Cholesterol_Total": {
+          "value": 196.54,
+          "unit": "mg/dL"
+        },
+        "LDL_HDL_Ratio": 3.45
+      }
+    }
+  }
+}

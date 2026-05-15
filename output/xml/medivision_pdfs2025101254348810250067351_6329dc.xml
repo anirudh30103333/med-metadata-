@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="medivision_pdfs2025101254348810250067351_6329dc" generatedAt="2026-05-15T13:53:43.000858">
+  <PatientDemographics>
+    <PatientID dataType="text">10250067351</PatientID>
+    <PatientName dataType="text">MR.SURESH</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">55</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <LipidProfile>
+      <LDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="100" status="abnormal">120</LDL>
+      <HDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="40" status="normal">44.12</HDL>
+      <Triglycerides unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="150" status="abnormal">159.68</Triglycerides>
+      <VLDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="5" refHigh="40" status="normal">31.94</VLDL>
+    </LipidProfile>
+    <LipidRatios>
+      <NonHDL unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refHigh="130" status="abnormal">152</NonHDL>
+      <TriglycerideHDLRatio dataType="numeric" refLow="0" refHigh="3.75" status="normal">3.62</TriglycerideHDLRatio>
+      <HDLLDLRatio dataType="numeric" refLow="0.4" status="abnormal">0.29</HDLLDLRatio>
+      <CholesterolHDLRatio dataType="numeric" refLow="3.0" refHigh="5.0" status="normal">4.45</CholesterolHDLRatio>
+    </LipidRatios>
+    <Extensions>
+      <Cholesterol_Total unit="mg/dL" standardUnit="mg/dL">196.54</Cholesterol_Total>
+      <LDL_HDL_Ratio>3.45</LDL_HDL_Ratio>
+    </Extensions>
+  </BloodTests>
+</MedicalReport>

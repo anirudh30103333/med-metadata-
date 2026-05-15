@@ -1,0 +1,280 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "demo_upload_lakshmi_iyer_6fdd2e",
+      "generatedAt": "2026-04-28T11:55:55.104909"
+    },
+    "PatientDemographics": {
+      "PatientID": "MR-2026-04127",
+      "PatientName": "Lakshmi Iyer",
+      "Age": {
+        "value": 47,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "2026-04-27"
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "value": 10.8,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
+          },
+          "status": "abnormal"
+        },
+        "Hematocrit": {
+          "value": 33.5,
+          "unit": "%",
+          "ref_range": [
+            36,
+            54
+          ],
+          "status": "abnormal"
+        },
+        "WBC": {
+          "value": 8.2,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "normal"
+        },
+        "RBC": {
+          "value": 4,
+          "unit": "x10^6/uL",
+          "ref_range": [
+            4,
+            6
+          ],
+          "status": "normal"
+        },
+        "PlateletCount": {
+          "value": 245,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
+        },
+        "MCV": {
+          "value": 84.2,
+          "unit": "fL",
+          "ref_range": [
+            80,
+            100
+          ],
+          "status": "normal"
+        },
+        "MCH": {
+          "value": 27,
+          "unit": "pg",
+          "ref_range": [
+            27,
+            33
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 218,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "abnormal"
+        },
+        "LDL": {
+          "value": 142,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HDL": {
+          "value": 41,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 198,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "abnormal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 6.4,
+          "unit": "uIU/mL",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "abnormal"
+        },
+        "FreeT4": {
+          "value": 0.9,
+          "unit": "ng/dL",
+          "ref_range": [
+            0.8,
+            1.8
+          ],
+          "status": "normal"
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "value": 1,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "normal"
+        }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "value": 132,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HbA1c": {
+          "value": 6.8,
+          "unit": "%",
+          "ref_range": [
+            4,
+            5.6
+          ],
+          "status": "abnormal"
+        }
+      }
+    },
+    "Conditions": [
+      {
+        "name": "DiabetesMellitusType2",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/HbA1c",
+            "op": ">=",
+            "threshold": 6.5,
+            "observed": 6.8,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "name": "DiabetesMellitusType2_FPG",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005148",
+          "snomed": "44054006",
+          "icd10": "E11",
+          "umls_cui": "C0011860"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/DiabetesPanel/FastingGlucose",
+            "op": ">=",
+            "threshold": 126,
+            "observed": 132,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypothyroidism",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005420",
+          "snomed": "40930008",
+          "icd10": "E03.9",
+          "umls_cui": "C0020676"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/ThyroidPanel/TSH",
+            "op": ">",
+            "threshold": 4,
+            "observed": 6.4,
+            "unit": "mIU/L"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">=",
+            "threshold": 130,
+            "observed": 142,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 10.8,
+            "unit": "g/dL"
+          }
+        ]
+      }
+    ]
+  }
+}

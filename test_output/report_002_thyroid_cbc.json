@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_002_thyroid_cbc",
-      "generatedAt": "2026-04-22T14:11:41.892232"
+      "generatedAt": "2026-05-14T13:25:28.904743"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00203",
@@ -136,6 +136,46 @@
           "status": "abnormal"
         }
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "Hypothyroidism",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005420",
+          "snomed": "40930008",
+          "icd10": "E03.9",
+          "umls_cui": "C0020676"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/ThyroidPanel/TSH",
+            "op": ">",
+            "threshold": 4,
+            "observed": 8.7,
+            "unit": "mIU/L"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 10.2,
+            "unit": "g/dL"
+          }
+        ]
+      }
+    ]
   }
 }

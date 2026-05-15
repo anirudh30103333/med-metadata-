@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="media_url" generatedAt="2026-05-15T13:53:42.978400">
+  <PatientDemographics>
+    <PatientID dataType="text">OHPJHHGA1878145</PatientID>
+  </PatientDemographics>
+  <BloodTests>
+    <LipidProfile>
+      <TotalCholesterol unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="200" status="normal">101</TotalCholesterol>
+    </LipidProfile>
+    <Extensions>
+      <Available_in unit="cities" standardUnit="cities">6</Available_in>
+      <Fluoride_Plasma_Glucose_Oxidase unit="mg/dL" standardUnit="mg/dL">80</Fluoride_Plasma_Glucose_Oxidase>
+      <Post_Prandial_Sugar_Sample_taken_after unit="Hrs" standardUnit="Hrs">2</Post_Prandial_Sugar_Sample_taken_after>
+      <High_Performance_Liquid_Chromatography unit="%" standardUnit="%">5.3</High_Performance_Liquid_Chromatography>
+      <Cholesterol_Esterase_Cholesterol unit="mg/dL" standardUnit="mg/dL">163</Cholesterol_Esterase_Cholesterol>
+      <Lipoprotein_HDL_Ratio>4.8</Lipoprotein_HDL_Ratio>
+      <Concentration_MCHC>33.1</Concentration_MCHC>
+      <Hard_copies_can_be_delivered_within unit="hours" standardUnit="hours">24</Hard_copies_can_be_delivered_within>
+    </Extensions>
+  </BloodTests>
+</MedicalReport>

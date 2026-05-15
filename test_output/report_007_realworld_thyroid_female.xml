@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_007_realworld_thyroid_female" generatedAt="2026-04-22T14:11:41.983103">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_007_realworld_thyroid_female" generatedAt="2026-05-14T13:25:29.032403">
   <PatientDemographics>
+    <PatientName dataType="text">Mrs. Kavitha Reddy</PatientName>
     <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">38</Age>
     <Gender dataType="text">Female</Gender>
     <DateOfReport dataType="text">18-Jan-2025</DateOfReport>
@@ -9,9 +10,8 @@
     <CBC>
       <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="abnormal">11.2</Hemoglobin>
       <Hematocrit unit="%" standardUnit="%" dataType="numeric" refLow="36.0" refHigh="54.0" status="abnormal">35.1</Hematocrit>
-      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">7.4</WBC>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="abnormal">4000</WBC>
       <RBC unit="x10^6/uL" standardUnit="x10^6/uL" dataType="numeric" refLow="4.0" refHigh="6.0" status="normal">4</RBC>
-      <PlateletCount unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="150" refHigh="400" status="normal">230.0</PlateletCount>
       <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="normal">58</Neutrophils>
       <Lymphocytes unit="%" standardUnit="%" dataType="numeric" refLow="20" refHigh="40" status="normal">34</Lymphocytes>
       <Monocytes unit="%" standardUnit="%" dataType="numeric" refLow="2" refHigh="8" status="normal">4</Monocytes>
@@ -36,5 +36,20 @@
       <FreeT3 unit="pg/mL" standardUnit="pg/mL" dataType="numeric" refLow="2.0" refHigh="4.4" status="normal">2.1</FreeT3>
       <FreeT4 unit="ng/dL" standardUnit="ng/dL" dataType="numeric" refLow="0.8" refHigh="1.8" status="abnormal">0.62</FreeT4>
     </ThyroidPanel>
+    <Extensions>
+      <Cunningham_Road_Bengaluru>560</Cunningham_Road_Bengaluru>
+      <Platelet_Count_2_30_000_cumm>150000</Platelet_Count_2_30_000_cumm>
+    </Extensions>
   </BloodTests>
+  <Conditions>
+    <Condition name="Hypothyroidism" mondo="MONDO:0005420" snomed="40930008" icd10="E03.9" umls_cui="C0020676" category="Diseases/Endocrine">
+      <Evidence leaf="MedicalReport/BloodTests/ThyroidPanel/TSH" op="&gt;" threshold="4.0" observed="9.82" unit="mIU/L"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="11.2" unit="g/dL"/>
+    </Condition>
+    <Condition name="Leukocytosis" mondo="MONDO:0002608" snomed="52674009" icd10="D72.829" umls_cui="C0023518" category="Diseases/Hematologic">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/WBC" op="&gt;" threshold="11.0" observed="4000.0" unit="x10^3/uL"/>
+    </Condition>
+  </Conditions>
 </MedicalReport>

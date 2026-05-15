@@ -889,6 +889,14 @@ def create_flask_app():
             except Exception:
                 extracted = {}
         extracted_json = _json.dumps(extracted, indent=2, ensure_ascii=False)
+        # Surface the diagnostics dict to the template separately so the
+        # "Extracted JSON" tab can render a warning block when the regex
+        # extractor produced empty / sparse output (e.g. unfamiliar PDF
+        # format). The dict is also embedded in extracted_json — passing it
+        # separately just spares the template from re-parsing the JSON.
+        diagnostics = extracted.get("_extraction_diagnostics") if isinstance(extracted, dict) else None
+        blood_tests = extracted.get("blood_tests") if isinstance(extracted, dict) else None
+        extraction_empty = not blood_tests
 
         # 3. DOM tree as SVG — reparse stored XML, emit SVG
         tree_svg = "<em>DOM not available.</em>"
@@ -910,6 +918,8 @@ def create_flask_app():
             report=rec,
             raw_text=raw_text,
             extracted_json=extracted_json,
+            diagnostics=diagnostics,
+            extraction_empty=extraction_empty,
             tree_svg=Markup(tree_svg),
             conditions=conditions,
             **_ctx("reports"),

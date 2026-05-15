@@ -1,0 +1,181 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "report_002_thyroid_cbc_3d5381",
+      "generatedAt": "2026-05-15T13:53:43.046653"
+    },
+    "PatientDemographics": {
+      "PatientID": "MR-2024-00203",
+      "PatientName": "Sunita Devi",
+      "Age": {
+        "value": 34,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "2024-12-01"
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "value": 10.2,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
+          },
+          "status": "abnormal"
+        },
+        "Hematocrit": {
+          "value": 32.1,
+          "unit": "%",
+          "ref_range": [
+            36,
+            54
+          ],
+          "status": "abnormal"
+        },
+        "WBC": {
+          "value": 6.8,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "normal"
+        },
+        "RBC": {
+          "value": 3.9,
+          "unit": "x10^6/uL",
+          "ref_range": [
+            4,
+            6
+          ],
+          "status": "abnormal"
+        },
+        "PlateletCount": {
+          "value": 280,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "normal"
+        },
+        "Neutrophils": {
+          "value": 55,
+          "unit": "%",
+          "ref_range": [
+            40,
+            70
+          ],
+          "status": "normal"
+        },
+        "Lymphocytes": {
+          "value": 35,
+          "unit": "%",
+          "ref_range": [
+            20,
+            40
+          ],
+          "status": "normal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 8.7,
+          "unit": "mIU/L",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "abnormal"
+        },
+        "T3": {
+          "value": 95,
+          "unit": "ng/dL",
+          "ref_range": [
+            80,
+            200
+          ],
+          "status": "normal"
+        },
+        "T4": {
+          "value": 4.1,
+          "unit": "ug/dL",
+          "ref_range": [
+            5,
+            12
+          ],
+          "status": "abnormal"
+        },
+        "FreeT3": {
+          "value": 2.8,
+          "unit": "pg/mL",
+          "ref_range": [
+            2,
+            4.4
+          ],
+          "status": "normal"
+        },
+        "FreeT4": {
+          "value": 0.6,
+          "unit": "ng/dL",
+          "ref_range": [
+            0.8,
+            1.8
+          ],
+          "status": "abnormal"
+        }
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Hypothyroidism",
+        "category": "Diseases/Endocrine",
+        "codes": {
+          "mondo": "MONDO:0005420",
+          "snomed": "40930008",
+          "icd10": "E03.9",
+          "umls_cui": "C0020676"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/ThyroidPanel/TSH",
+            "op": ">",
+            "threshold": 4,
+            "observed": 8.7,
+            "unit": "mIU/L"
+          }
+        ]
+      },
+      {
+        "name": "Anemia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002280",
+          "snomed": "271737000",
+          "icd10": "D64.9",
+          "umls_cui": "C0002871"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/Hemoglobin",
+            "op": "<",
+            "threshold": 12,
+            "observed": 10.2,
+            "unit": "g/dL"
+          }
+        ]
+      }
+    ]
+  }
+}
