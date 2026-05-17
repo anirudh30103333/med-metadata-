@@ -411,6 +411,10 @@ def extract_pdf_text(file_bytes):
         except Exception as e2:
             print(f"PyPDF2 fallback also failed: {e2}")
             return ""
+    
+    # Strip null bytes that PDF parsers sometimes emit for checkboxes/fonts
+    raw_text = raw_text.replace('\x00', ' ').replace('\u0000', ' ')
+    
     return _strip_footer_noise(raw_text)
 
 
@@ -586,7 +590,9 @@ def _name_looks_like_prose(name):
     lowered = ' ' + name.lower() + ' '
     for connective in (' and ', ' the ', ' of ', ' by ', ' to ', ' with ',
                        ' from ', ' for ', ' considered ', ' increase ',
-                       ' decrease ', ' include ', ' detect '):
+                       ' decrease ', ' include ', ' detect ', ' in ', ' on ', 
+                       ' at ', ' is ', ' are ', ' was ', ' were ', ' within ', 
+                       ' available ', ' after ', ' taken '):
         if connective in lowered:
             return True
     return False
@@ -792,6 +798,9 @@ def extract_with_regex(report_text):
     the dashboard can surface *why* extraction underperformed on a given PDF
     instead of silently producing an empty result.
     """
+    # Sanitize null bytes
+    report_text = report_text.replace('\x00', ' ').replace('\u0000', ' ')
+
     lines = report_text.strip().split('\n')
     diagnostics = {
         "text_chars": len(report_text),
@@ -930,6 +939,15 @@ def extract_with_regex(report_text):
             # Guard: don't capture an all-caps section header or a lab name.
             if cand and not _name_looks_like_prose(cand):
                 result["patient_info"]["name"] = cand
+
+    if "name" not in result["patient_info"]:
+        # Orange Health style: "Aryan Nair Reported on" or "Aryan Nair Report Ref..."
+        orange_health = re.search(
+            r'^\s*([A-Z][A-Za-z \.]+?)\s+(?:Reported\s*on|Report\s*Ref)',
+            report_text, re.IGNORECASE | re.MULTILINE
+        )
+        if orange_health:
+            result["patient_info"]["name"] = orange_health.group(1).strip()
 
     # Combined "Age / Sex : 64 Years / Male" — fills anything still missing.
     # Also accepts "Gender" instead of "Sex" (Spectrum reviewer-PDF style).

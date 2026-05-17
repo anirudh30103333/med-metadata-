@@ -248,9 +248,35 @@ CONDITION_ONTOLOGY = {
                 "detection": "threshold",
                 "diagnostic_rules": [
                     {"path": _BT + ("LipidProfile", "LDL"),
-                     "op": ">=", "value": 130, "unit": "mg/dL"},
+                     "op": ">", "value": 100, "unit": "mg/dL"},
                 ],
-                "notes": "ATP III borderline-high LDL cutoff; stricter cutoffs exist for diabetic / ASCVD patients.",
+                "notes": "Triggered by any elevated LDL (reference < 100).",
+            },
+            "Dyslipidemia_TG": {
+                "mondo":    "MONDO:0002525",
+                "snomed":   "370992007",
+                "icd10":    "E78.5",
+                "umls_cui": "C0242339",
+                "interprets": [_BT + ("LipidProfile", "Triglycerides")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("LipidProfile", "Triglycerides"),
+                     "op": ">", "value": 150, "unit": "mg/dL"},
+                ],
+                "notes": "Triggered by elevated Triglycerides.",
+            },
+            "Dyslipidemia_HDL": {
+                "mondo":    "MONDO:0002525",
+                "snomed":   "370992007",
+                "icd10":    "E78.5",
+                "umls_cui": "C0242339",
+                "interprets": [_BT + ("LipidProfile", "HDL")],
+                "detection": "threshold",
+                "diagnostic_rules": [
+                    {"path": _BT + ("LipidProfile", "HDL"),
+                     "op": "<", "value": 40, "unit": "mg/dL"},
+                ],
+                "notes": "Triggered by low HDL.",
             },
             "Hypertriglyceridemia": {
                 "mondo":    "MONDO:0005441",
@@ -261,7 +287,7 @@ CONDITION_ONTOLOGY = {
                 "detection": "threshold",
                 "diagnostic_rules": [
                     {"path": _BT + ("LipidProfile", "Triglycerides"),
-                     "op": ">=", "value": 200, "unit": "mg/dL"},
+                     "op": ">", "value": 150, "unit": "mg/dL"},
                 ],
             },
             "Cardiomegaly": {
