@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_001_cbc_lipid",
-      "generatedAt": "2026-05-14T13:25:28.894283"
+      "generatedAt": "2026-05-16T14:26:35.394970"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00147",

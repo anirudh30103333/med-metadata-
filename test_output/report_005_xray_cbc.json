@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_005_xray_cbc",
-      "generatedAt": "2026-05-14T13:25:28.992540"
+      "generatedAt": "2026-05-16T14:26:35.510859"
     },
     "PatientDemographics": {
       "PatientID": "MR-2024-00455",

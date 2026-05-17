@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_006_realworld_cardiac",
-      "generatedAt": "2026-05-14T13:25:29.005923"
+      "generatedAt": "2026-05-16T14:26:35.524138"
     },
     "PatientDemographics": {
       "PatientID": "APL-2025-09234",

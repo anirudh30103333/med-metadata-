@@ -1,6 +1,7 @@
 {% extends "_base.html" %}
 {% block title %}{{ report.report_id }} · OpenMDR{% endblock %}
 {% block head %}
+{% if enhance_status == "running" %}<meta http-equiv="refresh" content="15">{% endif %}
 <style>
   .tabs { display: flex; border-bottom: 2px solid var(--accent); margin-bottom: 0;
           background: white; border-radius: 8px 8px 0 0; padding: 0 12px; }
@@ -27,6 +28,51 @@
     <div class="muted">{{ report.report_id }} · {{ report.patient_age or '—' }} / {{ report.patient_gender or '—' }} · {{ report.report_date or '—' }}</div>
   </div>
 </div>
+
+{# ── LLM extraction status. The LLM runs automatically on every upload, in ── #}
+{# ── the background, so the page never hangs while it works.              ── #}
+{% if enhance_status == "running" %}
+<div class="card" style="background:#eef4fb;border-left:4px solid #4a78b5">
+  <strong style="color:#2c4a6e">LLM extraction is running automatically…</strong>
+  <p style="margin:6px 0 0 0;color:#2c4a6e">
+    The values below are the instant heuristic preview. The chunked base-LLM
+    extractor is now re-processing this report in the background (1–5 minutes
+    for a long PDF) and will refine these results. This page refreshes itself
+    every 15 s — no need to do anything.
+  </p>
+</div>
+{% elif enhance_status == "done" %}
+<div class="card" style="background:#eafaf0;border-left:4px solid #2e9e5b">
+  <strong style="color:#1d6b3d">LLM extraction complete.</strong>
+  <span style="color:#1d6b3d">This report was extracted with the hybrid
+  heuristic + LLM pipeline. Each test in the Extracted JSON tab shows its
+  <code>source</code> (heuristic / llm / both).</span>
+  <form method="post" action="/dashboard/reports/{{ report.report_id }}/enhance" style="margin-top:8px">
+    <button type="submit" style="padding:7px 14px;border:none;border-radius:5px;background:#4a78b5;color:white;cursor:pointer;font-size:13px">Re-run LLM extraction</button>
+  </form>
+</div>
+{% elif enhance_status and enhance_status.error %}
+<div class="card" style="background:#fdecea;border-left:4px solid #c0392b">
+  <strong style="color:#a5281b">LLM extraction failed:</strong>
+  <span style="color:#a5281b">{{ enhance_status.error }}</span>
+  <span class="muted">The heuristic results below are still valid.</span>
+  <form method="post" action="/dashboard/reports/{{ report.report_id }}/enhance" style="margin-top:8px">
+    <button type="submit" style="padding:7px 14px;border:none;border-radius:5px;background:#c0392b;color:white;cursor:pointer;font-size:13px">Retry LLM extraction</button>
+  </form>
+</div>
+{% else %}
+<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div>
+    <strong>Run LLM extraction</strong>
+    <span class="muted">— the LLM pass for this report has not run in this
+    session. Run the chunked base-LLM extractor to cross-check the heuristic
+    results and fill gaps. It runs in the background (1–5 min for a long PDF).</span>
+  </div>
+  <form method="post" action="/dashboard/reports/{{ report.report_id }}/enhance">
+    <button type="submit" style="padding:9px 18px;border:none;border-radius:6px;background:var(--accent);color:white;cursor:pointer;font-size:14px;white-space:nowrap">Run LLM extraction</button>
+  </form>
+</div>
+{% endif %}
 
 <div class="tabs">
   <button class="tab active" data-panel="raw">1. Raw</button>
@@ -78,6 +124,23 @@
 {% endfor %}</pre>
       </details>
       {% endif %}
+    </div>
+    {% endif %}
+
+    {% if diagnostics and diagnostics.sources %}
+    <div style="background:#eef4fb;border-left:4px solid #4a78b5;padding:10px 14px;margin-bottom:14px;border-radius:4px;font-size:13px">
+      <strong style="color:#2c4a6e">Hybrid extraction</strong> — heuristic + LLM,
+      reconciled.
+      {% if diagnostics.llm and diagnostics.llm.chunks %}
+      LLM processed {{ diagnostics.llm.chunks }} text chunk(s).
+      {% endif %}
+      Lab values:
+      <strong>{{ diagnostics.sources.both }}</strong> found by both extractors
+      (high confidence),
+      <strong>{{ diagnostics.sources.heuristic_only }}</strong> heuristic-only,
+      <strong>{{ diagnostics.sources.llm_only }}</strong> LLM-only. Each test in
+      the JSON below carries its <code>source</code> and an
+      <code>ontology_mapped</code> flag.
     </div>
     {% endif %}
 

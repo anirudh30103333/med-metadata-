@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "TEST-001",
-      "generatedAt": "2026-05-14T13:25:28.622265"
+      "generatedAt": "2026-05-16T14:26:34.874244"
     },
     "PatientDemographics": {
       "PatientID": "TP-001",

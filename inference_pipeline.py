@@ -33,16 +33,43 @@ def _gpu_available():
 USE_GPU = _gpu_available()
 
 SYSTEM_PROMPT = (
-    "You are a medical laboratory report extraction engine. "
-    "Given raw text from a medical document, extract ALL medical values, "
-    "lab results, clinical measurements, and patient demographic information. "
-    "Return the output strictly as a JSON object. "
-    "The JSON should have these top-level keys where applicable: "
-    "'patient_info' (dict with name, id, age, gender, date), "
-    "'blood_tests' (dict of test_name: {value, unit}), "
-    "'radiology' (dict of modality: {findings, impression}). "
-    "Use standard medical term names. Include numeric values as numbers, not strings. "
-    "Do NOT add commentary or explanations. Return ONLY valid JSON."
+    "You are a clinical lab-report extraction engine. You are given raw text "
+    "from one part of a medical laboratory report. Extract the structured "
+    "data and return ONLY a JSON object — no commentary, no markdown fences.\n\n"
+    "JSON schema (include a key only when the data is present):\n"
+    '{\n'
+    '  "patient_info": {"name": "", "id": "", "age": 0, "gender": "", "date": ""},\n'
+    '  "blood_tests": {"<Test Name>": {"value": <number>, "unit": "<unit>"}},\n'
+    '  "radiology": {"<modality>": {"findings": "", "impression": ""}}\n'
+    '}\n\n'
+    "Rules:\n"
+    "- A lab test is a measured analyte with a numeric result and usually a "
+    "unit, e.g. \"Hemoglobin\": {\"value\": 13.2, \"unit\": \"g/dL\"}.\n"
+    "- IGNORE assay method names (e.g. \"Glucose Oxidase\", \"HPLC\", "
+    "\"Photometry\", \"Calculated\", \"CHOD-POD\"). They are NOT tests.\n"
+    "- IGNORE reference ranges, normal ranges and flag markers (H/L/*). "
+    "Never put a reference range into the JSON.\n"
+    "- IGNORE marketing, logistics and disclaimer text (e.g. \"available in "
+    "N cities\", \"hard copies delivered\", website URLs, QR codes).\n"
+    "- IGNORE page headers, footers and lab addresses.\n"
+    "- Use the standard SHORT name of each test (e.g. \"HDL Cholesterol\", "
+    "not \"High-Density Lipoprotein (HDL) Cholesterol\").\n"
+    "- \"value\" MUST be a number, not a string. \"unit\" is a short string "
+    "(\"\" if the test has no unit, e.g. a ratio).\n"
+    "- The patient name may appear with NO \"Name:\" label — often directly "
+    "before \"Reported On\". Capture it anyway.\n\n"
+    "Example input:\n"
+    "  SURESH KUMAR   Reported On: 12-Oct-2025\n"
+    "  LIPID PROFILE\n"
+    "  Cholesterol, Total\n"
+    "  Method: CHOD-POD\n"
+    "  196 mg/dL   < 200 Desirable\n"
+    "  HDL Cholesterol 48 mg/dL  > 40\n"
+    "  Available in 6 cities\n"
+    "Example output:\n"
+    '  {"patient_info": {"name": "SURESH KUMAR", "date": "12-Oct-2025"}, '
+    '"blood_tests": {"Total Cholesterol": {"value": 196, "unit": "mg/dL"}, '
+    '"HDL Cholesterol": {"value": 48, "unit": "mg/dL"}}}'
 )
 
 
@@ -52,10 +79,14 @@ SYSTEM_PROMPT = (
 
 _model = None
 _tokenizer = None
+_base_model = None
+_base_tokenizer = None
 
 
 def load_model():
-    """Load the base model + LoRA adapter. Only call if USE_GPU is True."""
+    """Load the base model + LoRA adapter. Retained for callers that
+    explicitly want the adapter; the upload extraction path does NOT use it
+    (see load_base_model and the note there)."""
     global _model, _tokenizer
     if _model is not None:
         return _model, _tokenizer
@@ -90,48 +121,196 @@ def load_model():
     return _model, _tokenizer
 
 
-def extract_with_llm(report_text):
+def load_base_model():
+    """Load the base Llama-3.2-3B-Instruct in 8-bit WITHOUT the LoRA adapter.
+
+    The shipped adapter (`llama3-medical-lora`) was fine-tuned on an unrelated
+    task — its training labels carry an always-empty `extracted_terms` field,
+    so it never learned lab extraction and biases the model toward empty
+    output. The base instruction model, prompted with SYSTEM_PROMPT, does the
+    extraction; the adapter is deliberately not loaded here.
     """
-    Use the fine-tuned LLM to extract structured data from report text.
-    Returns a dict with extracted information.
-    """
+    global _base_model, _base_tokenizer
+    if _base_model is not None:
+        return _base_model, _base_tokenizer
+
     import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-    model, tokenizer = load_model()
+    print("Loading base tokenizer...")
+    _base_tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
+    if _base_tokenizer.pad_token is None:
+        _base_tokenizer.pad_token = _base_tokenizer.eos_token
 
+    print("Loading base model in 8-bit (no adapter)...")
+    bnb_config = BitsAndBytesConfig(
+        load_in_8bit=True,
+        llm_int8_enable_fp32_cpu_offload=True,
+    )
+    _base_model = AutoModelForCausalLM.from_pretrained(
+        MODEL_ID,
+        quantization_config=bnb_config,
+        device_map="auto",
+        torch_dtype=torch.float16,
+        trust_remote_code=True,
+        low_cpu_mem_usage=True,
+    )
+    _base_model.eval()
+    print("Base model loaded successfully.")
+    return _base_model, _base_tokenizer
+
+
+def _chunk_text(text, target_chars=3500, overlap=600):
+    """Split text into overlapping windows, breaking only at line boundaries
+    so a lab row is never cut mid-line. A row that lands on a chunk boundary
+    survives in the overlap of the next chunk. Returns a list of chunks.
+
+    The window is deliberately small (~1-2 pages): a 3B model extracts a
+    short section completely, but tends to stop early when asked to extract
+    a long multi-panel report in one pass."""
+    lines = text.split('\n')
+    chunks = []
+    cur, cur_len = [], 0
+    for ln in lines:
+        cur.append(ln)
+        cur_len += len(ln) + 1
+        if cur_len >= target_chars:
+            chunks.append('\n'.join(cur))
+            # carry an overlap tail into the next chunk
+            tail, tail_len = [], 0
+            for prev in reversed(cur):
+                tail.insert(0, prev)
+                tail_len += len(prev) + 1
+                if tail_len >= overlap:
+                    break
+            cur = list(tail)
+            cur_len = sum(len(x) + 1 for x in cur)
+    if cur and any(c.strip() for c in cur):
+        chunks.append('\n'.join(cur))
+    return chunks or [text]
+
+
+def _balance_braces(s):
+    """Append any missing closing braces/brackets. Small instruct models
+    routinely emit end-of-text one structural token early, producing JSON
+    that is complete except for a trailing `}` — a cheap, safe repair since
+    lab test names and units never contain brace characters."""
+    fix = s
+    open_curly = fix.count('{') - fix.count('}')
+    open_sq = fix.count('[') - fix.count(']')
+    if open_sq > 0:
+        fix += ']' * open_sq
+    if open_curly > 0:
+        fix += '}' * open_curly
+    return fix
+
+
+def _parse_json_object(response):
+    """Pull the first JSON object out of an LLM response. Returns {} on
+    failure. Tolerates markdown fences, trailing commas, and a missing final
+    brace — all of which small instruct models commonly emit."""
+    if not response:
+        return {}
+    text = response.strip()
+    # strip ```json ... ``` / ``` ... ``` fences
+    if text.startswith("```"):
+        text = re.sub(r'^```[a-zA-Z]*\s*', '', text)
+        text = re.sub(r'\s*```$', '', text)
+    try:
+        body = text[text.index('{'):]
+    except ValueError:
+        return {}
+    # Trim any trailing prose after the last closing brace, but keep `body`
+    # itself as a fallback (it may be missing its final brace entirely).
+    trimmed = body[:body.rindex('}') + 1] if '}' in body else body
+    no_comma = lambda s: re.sub(r',(\s*[}\]])', r'\1', s)
+    for cand in (trimmed, body):
+        for attempt in (cand, no_comma(cand),
+                        _balance_braces(cand), _balance_braces(no_comma(cand))):
+            try:
+                obj = json.loads(attempt)
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                continue
+    return {}
+
+
+def _llm_generate_one(model, tokenizer, chunk_text):
+    """Run one greedy generation pass on a single chunk.
+    Returns (parsed_dict, raw_response)."""
+    import torch
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": report_text},
+        {"role": "user", "content": chunk_text},
     ]
-
     input_ids = tokenizer.apply_chat_template(
-        messages, return_tensors="pt"
+        messages, add_generation_prompt=True, return_tensors="pt"
     ).to(model.device)
-
     with torch.no_grad():
         output = model.generate(
             input_ids,
-            max_new_tokens=1024,
-            temperature=0.1,       # low temp for deterministic extraction
-            do_sample=False,
+            max_new_tokens=1200,
+            do_sample=False,            # greedy → deterministic extraction
             pad_token_id=tokenizer.eos_token_id,
         )
-
-    # Decode only the generated tokens (skip the prompt)
     generated = output[0][input_ids.shape[1]:]
     response = tokenizer.decode(generated, skip_special_tokens=True)
+    return _parse_json_object(response), response
 
-    # Try to parse JSON from the response
-    try:
-        # Find JSON in the response (model might add extra text)
-        json_match = re.search(r'\{.*\}', response, re.DOTALL)
-        if json_match:
-            return json.loads(json_match.group())
-    except json.JSONDecodeError:
-        pass
 
-    print(f"WARNING: Could not parse LLM output as JSON. Raw output:\n{response[:500]}")
-    return {"raw_output": response, "parse_error": True}
+def extract_with_llm(report_text):
+    """
+    Extract structured data with the base LLM. Long reports are split into
+    overlapping chunks; each chunk is extracted independently and the
+    per-chunk JSON objects are merged. Returns the standard result dict.
+    """
+    model, tokenizer = load_base_model()
+    chunks = _chunk_text(report_text)
+
+    merged = {"patient_info": {}, "blood_tests": {}, "radiology": {}}
+    parsed_ok = 0
+    failed_samples = []
+    for ch in chunks:
+        parsed, raw = _llm_generate_one(model, tokenizer, ch)
+        if not parsed:
+            if len(failed_samples) < 3:
+                failed_samples.append((raw or "").strip()[:300])
+            continue
+        parsed_ok += 1
+        # patient_info — first non-empty value per field wins
+        pi = parsed.get("patient_info") or {}
+        if isinstance(pi, dict):
+            for k, v in pi.items():
+                if v in (None, "", 0, "0"):
+                    continue
+                if k not in merged["patient_info"]:
+                    merged["patient_info"][k] = v
+        # blood_tests — union, dedupe on the trimmed name (first hit wins)
+        bt = parsed.get("blood_tests") or {}
+        if isinstance(bt, dict):
+            for name, info in bt.items():
+                if not isinstance(info, dict) or "value" not in info:
+                    continue
+                key = str(name).strip()
+                if key and key not in merged["blood_tests"]:
+                    merged["blood_tests"][key] = {
+                        "value": info.get("value"),
+                        "unit": info.get("unit", "") or "",
+                    }
+        # radiology — union of modalities
+        rad = parsed.get("radiology") or {}
+        if isinstance(rad, dict):
+            for mod, info in rad.items():
+                if mod not in merged["radiology"]:
+                    merged["radiology"][mod] = info
+
+    merged["_llm_diagnostics"] = {
+        "chunks": len(chunks),
+        "chunks_parsed": parsed_ok,
+        "failed_samples": failed_samples,
+    }
+    return merged
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -491,6 +670,117 @@ def _try_lab_patterns(line, diagnostics=None):
     return None
 
 
+# ── Multi-line assembly + noise classification ───────────────────────
+# Real lab PDFs print a test name, its assay method, and its value on
+# separate physical lines, and pad the report with marketing / logistics
+# text. The pre-pass below drops noise lines and re-joins a test-name line
+# with the value line that follows it, so the per-line pattern matcher in
+# `_try_lab_patterns` sees one logical row.
+
+# Assay-method vocabulary — a line built around these is a method annotation,
+# not a test row. Whole-line classification only (never a name-substring test).
+_METHOD_KEYWORDS = (
+    "oxidase", "chromatography", "hplc", " clia", "elisa", "photometr",
+    "hexokinase", "immunoassay", "immunoturbidimetric", "spectrophotometr",
+    "colorimetr", "turbidimetr", "nephelometr", "electrochemiluminescence",
+    "chemiluminescence", "potentiometr", "enzymatic", "end point", "endpoint",
+    "kinetic method", "chod-pod", "gpo-pod", "chod- pod", "gpo- pod",
+    "esterase", "peroxidase", "modified jaffe", "jaffe", "biuret",
+    "ion selective", "flow cytometry", "westergren", "impedance",
+    "bichromatic", "latex agglutination",
+)
+
+# Marketing / logistics / disclaimer vocabulary — always dropped.
+_MARKETING_KEYWORDS = (
+    "available in", "delivered within", "home collection", "working days",
+    "hard copies", "soft copy", "downloaded", "helpline", "toll free",
+    "toll-free", "follow us", "for appointment", "book now", "visit us",
+    "branches", "customer care", "whatsapp", "scan the qr", "qr code",
+    "kindly correlate", "please correlate", "not for medico", "medico-legal",
+    "partial reproduction", "conditions of reporting", "terms and conditions",
+    "www.", "http", "@gmail", "@yahoo", ".com", ".org",
+)
+
+_VALUE_TOKEN_RE  = re.compile(r'(?:^|\s)[<>]?=?\s*\d[\d,]*\.?\d*')
+_STARTS_VALUE_RE = re.compile(r'^\s*[<>]?=?\s*\d')
+
+
+def _line_has_value(line):
+    """True if the line contains a standalone numeric token (a potential
+    lab value). A digit glued to letters — the '12' in 'Vitamin B12' — does
+    not count, because it is not whitespace-delimited on the left."""
+    return bool(_VALUE_TOKEN_RE.search(line))
+
+
+def _line_starts_with_value(line):
+    """True if the line begins with a numeric token — the signature of a
+    value row that continues a test name printed on the line above."""
+    return bool(_STARTS_VALUE_RE.match(line))
+
+
+_METHOD_PREFIX_RE = re.compile(
+    r'^\s*(?:method|methodology|test\s*method|specimen|specimen\s*type|'
+    r'sample\s*type|instrument|technology|procedure)\s*[:\-]',
+    re.IGNORECASE,
+)
+
+
+def _is_noise_line(line):
+    """Whole-line classifier. True if the line is marketing/logistics text, a
+    "Method:/Specimen:/Sample Type:" annotation line, or a standalone assay-
+    method name (a method line that carries no value of its own). Method lines
+    that DO carry a value are left alone — dropping them would lose a result."""
+    s = line.strip().lower()
+    if not s:
+        return True
+    if _METHOD_PREFIX_RE.match(line):
+        return True
+    for kw in _MARKETING_KEYWORDS:
+        if kw in s:
+            return True
+    if any(kw in s for kw in _METHOD_KEYWORDS) and not _line_has_value(line):
+        return True
+    return False
+
+
+def _assemble_logical_rows(lines, diagnostics=None):
+    """Pre-pass over physical lines: drop noise lines, then join a
+    test-name-only line to the value-bearing line immediately after it.
+    Returns a new list of logical rows for the pattern matcher.
+
+    A name line qualifies for joining only if it has letters, is reasonably
+    short, is not sentence prose, and carries no value of its own; the next
+    surviving line must start with a numeric token."""
+    kept = []
+    for ln in lines:
+        if _is_noise_line(ln):
+            if diagnostics is not None:
+                diagnostics["rejected"]["noise_line"] = \
+                    diagnostics["rejected"].get("noise_line", 0) + 1
+            continue
+        kept.append(ln)
+
+    out = []
+    i = 0
+    while i < len(kept):
+        line = kept[i]
+        if _line_has_value(line):
+            out.append(line)
+            i += 1
+            continue
+        nm = line.strip()
+        if (nm and re.search(r'[A-Za-z]', nm) and len(nm) <= 60
+                and not _name_looks_like_prose(nm.rstrip(':').strip())
+                and i + 1 < len(kept)
+                and _line_starts_with_value(kept[i + 1])):
+            out.append(nm.rstrip(':').strip() + " " + kept[i + 1].strip())
+            i += 2
+            continue
+        out.append(line)
+        i += 1
+    return out
+
+
 def extract_with_regex(report_text):
     """
     Extract structured data from medical report text using regex patterns.
@@ -518,6 +808,7 @@ def extract_with_regex(report_text):
             "all_caps_header":   0,
             "bad_unit":          0,
             "looks_like_id":     0,
+            "noise_line":        0,
             "no_pattern_match":  0,
         },
         "patterns_used":    [],
@@ -622,6 +913,23 @@ def extract_with_regex(report_text):
         )
         if title_form:
             result["patient_info"]["name"] = title_form.group(1).strip()
+    if "name" not in result["patient_info"]:
+        # Unlabelled-name form: many lab PDFs print the patient name with NO
+        # "Name:" label, anchored only by a trailing field — most commonly
+        # "<NAME>  Reported On : <date>". Capture the capitalised name (with
+        # optional Mr/Mrs/Ms/Dr. salutation) that immediately precedes a
+        # "Reported On" / "Reported" / "Collected On" anchor.
+        anchored = re.search(
+            r'(?:^|\n)\s*((?:(?:Mr|Mrs|Ms|Dr|Miss)\.?\s+)?'
+            r'[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z.]*){0,4})'
+            r'\s+(?:Reported|Collected|Registered|Received)\s*(?:On|Date)?\b',
+            report_text, re.MULTILINE,
+        )
+        if anchored:
+            cand = anchored.group(1).strip()
+            # Guard: don't capture an all-caps section header or a lab name.
+            if cand and not _name_looks_like_prose(cand):
+                result["patient_info"]["name"] = cand
 
     # Combined "Age / Sex : 64 Years / Male" — fills anything still missing.
     # Also accepts "Gender" instead of "Sex" (Spectrum reviewer-PDF style).
@@ -643,12 +951,14 @@ def extract_with_regex(report_text):
         result["patient_info"].setdefault("gender", medivision_age.group(2).strip())
 
     # ── Lab Test Results ──────────────────────────────────────────
-    # Multi-pattern pipeline: try each of Patterns 1-6 in priority order;
-    # if none match, Pattern 7 (ultra-permissive fallback) is tried with
-    # structural validators that reject dates, IDs, addresses, and headers.
-    # Every drop is counted into `diagnostics["rejected"]` so the dashboard
-    # can explain why a fresh PDF produced sparse output.
-    for raw_line in lines:
+    # First a pre-pass: drop marketing / standalone-method noise lines and
+    # join a test-name line to the value line printed below it, so wrapped
+    # rows survive. Then the multi-pattern pipeline runs per logical row:
+    # Patterns 1-6 in priority order, then Pattern 7/8 (fallback) with
+    # structural validators. Every drop is counted into
+    # `diagnostics["rejected"]` so the dashboard can explain sparse output.
+    logical_rows = _assemble_logical_rows(lines, diagnostics)
+    for raw_line in logical_rows:
         # A "candidate line" looks like it COULD be a data row — has both
         # letters and digits. This is the denominator for the diagnostics:
         # if candidate_lines > 0 but matched_lines == 0, the formats are
@@ -702,6 +1012,147 @@ def extract_with_regex(report_text):
 
 
 # ──────────────────────────────────────────────────────────────────────
+#  RECONCILIATION — merge heuristic + LLM extractions
+# ──────────────────────────────────────────────────────────────────────
+
+def _norm_test_key(name):
+    """Normalised key for deduplicating a test name across the two
+    extractors (lowercase, alphanumerics only)."""
+    return re.sub(r'[^a-z0-9]', '', str(name).lower())
+
+
+def _coerce_value(v):
+    """Coerce a value to a number when it parses as one; otherwise leave it
+    as-is (qualitative results such as 'Negative' are legitimately strings)."""
+    if isinstance(v, (int, float)):
+        return v
+    if isinstance(v, str):
+        s = v.strip().replace(',', '')
+        try:
+            f = float(s)
+            return int(f) if f == int(f) else f
+        except ValueError:
+            return v.strip()
+    return v
+
+
+def _clean_unit(u):
+    """Return the unit if it looks like a real measurement unit, else "".
+    Rejects reference-range fragments the LLM sometimes drops into the unit
+    field ("0 - 3.75", ">0.40", "< 200"). A real unit starts with a letter or
+    %/µ/μ and contains no comparison operators or range hyphens."""
+    if not u or not isinstance(u, str):
+        return ""
+    s = u.strip()
+    if not s:
+        return ""
+    if s[0] not in "%µμ" and not s[0].isalpha():
+        return ""
+    if re.search(r'[<>=]', s) or re.search(r'\d\s*[-–]\s*\d', s):
+        return ""
+    return s
+
+
+def _reconcile_extractions(heuristic, llm):
+    """Merge the heuristic and LLM extraction results.
+
+    - blood_tests: the UNION of both. Each test carries a `source` tag
+      (`heuristic` / `llm` / `both`) and an `ontology_mapped` flag — a value
+      found by both extractors, or one that resolves to an ontology leaf, is
+      higher-confidence. Nothing is dropped: an LLM-only or heuristic-only
+      value is still kept.
+    - patient_info: first non-empty value per field; the name prefers the
+      LLM (it reads context, e.g. an unlabelled name), the id prefers the
+      heuristic (exact tokens).
+    - radiology: union of modalities.
+    """
+    from medical_ontology import resolve_alias
+
+    result = {"patient_info": {}, "blood_tests": {}, "radiology": {}}
+
+    h_pi = heuristic.get("patient_info") or {}
+    l_pi = llm.get("patient_info") or {}
+    for field in ("name", "id", "age", "gender", "date"):
+        h_v, l_v = h_pi.get(field), l_pi.get(field)
+        if field == "name":
+            chosen = l_v or h_v
+        elif field == "id":
+            chosen = h_v or l_v
+        else:
+            chosen = h_v if h_v not in (None, "", 0) else l_v
+        if chosen not in (None, "", 0):
+            result["patient_info"][field] = chosen
+
+    # blood_tests — union, deduplicated on the resolved ontology path so that
+    # word-order variants ("Cholesterol, Total" vs "Total Cholesterol") that
+    # the two extractors produce collapse to one entry. Unmapped names fall
+    # back to a normalised-string key.
+    def _dedup_key(nm):
+        path = resolve_alias(nm)
+        return path if path else _norm_test_key(nm)
+
+    # Keep BOTH extractors' dicts per test so the final entry can take the
+    # best field from each: the heuristic's value (verbatim from the report
+    # text) and whichever unit actually looks like a unit.
+    by_norm = {}  # dedup_key -> {"name", "h": heuristic_info|None, "l": llm_info|None}
+    for name, info in (heuristic.get("blood_tests") or {}).items():
+        if not isinstance(info, dict):
+            continue
+        by_norm[_dedup_key(name)] = {"name": name, "h": dict(info), "l": None}
+    for name, info in (llm.get("blood_tests") or {}).items():
+        if not isinstance(info, dict):
+            continue
+        nk = _dedup_key(name)
+        if nk in by_norm:
+            by_norm[nk]["l"] = dict(info)
+            by_norm[nk]["name"] = name                  # LLM name is cleaner
+        else:
+            by_norm[nk] = {"name": name, "h": None, "l": dict(info)}
+
+    sources = []
+    for entry in by_norm.values():
+        h, l = entry["h"], entry["l"]
+        source = "both" if (h and l) else ("heuristic" if h else "llm")
+        sources.append(source)
+        # value: prefer the heuristic's (deterministic, verbatim from text);
+        # fall back to the LLM's when the heuristic did not find this test.
+        if h and h.get("value") is not None:
+            value = h.get("value")
+        else:
+            value = (l or {}).get("value")
+        # unit: first one that survives the real-unit check (heuristic first).
+        unit = ""
+        for src in (h, l):
+            if src:
+                cu = _clean_unit(src.get("unit", ""))
+                if cu:
+                    unit = cu
+                    break
+        result["blood_tests"][entry["name"]] = {
+            "value": _coerce_value(value),
+            "unit":  unit,
+            "source": source,
+            "ontology_mapped": resolve_alias(entry["name"]) is not None,
+        }
+
+    # radiology — union of modalities
+    result["radiology"] = dict(heuristic.get("radiology") or {})
+    for mod, info in (llm.get("radiology") or {}).items():
+        result["radiology"].setdefault(mod, info)
+
+    # diagnostics — start from the heuristic's, add the LLM + reconciliation view
+    diag = dict(heuristic.get("_extraction_diagnostics") or {})
+    diag["llm"] = llm.get("_llm_diagnostics") or {}
+    diag["sources"] = {
+        "heuristic_only": sources.count("heuristic"),
+        "llm_only":       sources.count("llm"),
+        "both":           sources.count("both"),
+    }
+    result["_extraction_diagnostics"] = diag
+    return result
+
+
+# ──────────────────────────────────────────────────────────────────────
 #  PUBLIC API
 # ──────────────────────────────────────────────────────────────────────
 
@@ -711,25 +1162,47 @@ def extract_metadata(report_text, use_llm=None):
 
     Args:
         report_text: raw text of the medical report
-        use_llm: True = use fine-tuned LLM, False = regex, None = auto-detect
+        use_llm: False    → heuristic/regex only (fast, deterministic, no GPU)
+                 True     → LLM only
+                 "hybrid" → run both extractors and reconcile
+                 None     → heuristic only (the safe default for batch/CLI;
+                            the dashboard upload route opts into "hybrid"
+                            explicitly)
 
     Returns:
-        dict with keys: patient_info, blood_tests, radiology
+        dict with keys: patient_info, blood_tests, radiology,
+        _extraction_diagnostics
     """
     if use_llm is None:
-        use_llm = USE_GPU
+        use_llm = False
 
-    if use_llm:
-        if not _gpu_available():
-            print("  [warn] --use-llm requested but no GPU detected; falling back to regex.")
-            return extract_with_regex(report_text)
-        if not os.path.isdir(ADAPTER_DIR):
-            print(f"  [warn] LoRA adapter not found at {ADAPTER_DIR}; falling back to regex.")
-            return extract_with_regex(report_text)
-        print("  Using LLM for extraction...")
+    # Heuristic-only path — no GPU needed.
+    if use_llm in (False, None):
+        print("  Using heuristic extraction...")
+        return extract_with_regex(report_text)
+
+    # LLM / hybrid requested — both need a working GPU.
+    if not _gpu_available():
+        print("  [warn] LLM extraction requested but no GPU detected; "
+              "using heuristic extraction only.")
+        return extract_with_regex(report_text)
+
+    if use_llm == "hybrid":
+        print("  Hybrid extraction: heuristic + LLM (chunked)...")
+        heuristic = extract_with_regex(report_text)
+        try:
+            llm = extract_with_llm(report_text)
+        except Exception as e:
+            print(f"  [warn] LLM extraction failed ({e}); using heuristic only.")
+            return heuristic
+        return _reconcile_extractions(heuristic, llm)
+
+    # use_llm is True → LLM only.
+    print("  Using LLM extraction (chunked)...")
+    try:
         return extract_with_llm(report_text)
-    else:
-        print("  Using regex-based extraction (mock mode)...")
+    except Exception as e:
+        print(f"  [warn] LLM extraction failed ({e}); falling back to heuristic.")
         return extract_with_regex(report_text)
 
 

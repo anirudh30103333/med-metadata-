@@ -275,5 +275,137 @@ class DiagnosticsContract(unittest.TestCase):
         self.assertEqual(len(result["blood_tests"]), 2)
 
 
+class MultiLineAndNoise(unittest.TestCase):
+    """Track A v3 — the heuristic must join wrapped rows, skip method lines,
+    drop marketing text, and capture an unlabelled name. None of these
+    fixtures is derived from the user's real PDF."""
+
+    def test_60_wrapped_name_then_value(self):
+        # Test name on one line, value on the next → must be joined.
+        text = "Cholesterol, Total\n196 mg/dL 0 - 200"
+        bt = extract_with_regex(text)["blood_tests"]
+        self.assertTrue(any("cholesterol" in k.lower() for k in bt),
+                        f"wrapped row not joined; got {list(bt)}")
+
+    def test_61_method_line_between_name_and_value(self):
+        # An assay-method line sits between the name and the value.
+        text = ("Glucose, Fasting\n"
+                "Method : Glucose Oxidase Peroxidase\n"
+                "92 mg/dL 70 - 100")
+        bt = extract_with_regex(text)["blood_tests"]
+        self.assertTrue(any("glucose" in k.lower() for k in bt),
+                        f"method line broke the join; got {list(bt)}")
+        # The method words must NOT have become a test.
+        self.assertFalse(any("oxidase" in k.lower() or "peroxidase" in k.lower()
+                             for k in bt),
+                         f"method name leaked as a test: {list(bt)}")
+
+    def test_62_marketing_lines_dropped(self):
+        text = ("Hemoglobin 13.1 g/dL 13-17\n"
+                "Available in 6 cities across the region\n"
+                "Hard copies can be delivered within 24 hours\n"
+                "Visit us at www.examplelab.com")
+        bt = extract_with_regex(text)["blood_tests"]
+        self.assertEqual(len(bt), 1, f"marketing text leaked: {list(bt)}")
+        self.assertIn("Hemoglobin", bt)
+
+    def test_63_standalone_method_name_dropped(self):
+        # A method name on its own line (no value) must not become a test.
+        text = ("High Performance Liquid Chromatography\n"
+                "Triglycerides 150 mg/dL 0-150")
+        bt = extract_with_regex(text)["blood_tests"]
+        self.assertEqual(len(bt), 1, f"standalone method leaked: {list(bt)}")
+        self.assertIn("Triglycerides", bt)
+
+    def test_64_unlabelled_name_before_reported_on(self):
+        text = ("SURESH KUMAR    Reported On : 12-Oct-2025\n"
+                "Hemoglobin 13.0 g/dL 13-17")
+        pi = extract_with_regex(text)["patient_info"]
+        self.assertIn("name", pi)
+        self.assertIn("SURESH", pi["name"].upper())
+
+    def test_65_method_line_with_value_is_not_dropped(self):
+        # A line that has a method word AND a real value must survive — we
+        # only drop method lines that carry no value of their own.
+        text = "LDL Cholesterol (Calculated) 118 mg/dL 0-100"
+        bt = extract_with_regex(text)["blood_tests"]
+        self.assertTrue(any("ldl" in k.lower() for k in bt),
+                        f"value-bearing method line wrongly dropped: {list(bt)}")
+
+
+class ReconciliationHelpers(unittest.TestCase):
+    """Unit tests for the hybrid-mode helpers — these run without the LLM."""
+
+    def test_70_chunk_text_splits_long_input(self):
+        from inference_pipeline import _chunk_text
+        text = "\n".join(f"Test{i} {i}.0 mg/dL 0-100" for i in range(800))
+        chunks = _chunk_text(text, target_chars=4000, overlap=400)
+        self.assertGreater(len(chunks), 1, "long text was not chunked")
+        # every chunk is non-empty
+        for c in chunks:
+            self.assertTrue(c.strip())
+
+    def test_71_chunk_text_short_input_single_chunk(self):
+        from inference_pipeline import _chunk_text
+        chunks = _chunk_text("Hemoglobin 13 g/dL", target_chars=4000)
+        self.assertEqual(len(chunks), 1)
+
+    def test_72_coerce_value(self):
+        from inference_pipeline import _coerce_value
+        self.assertEqual(_coerce_value("12.5"), 12.5)
+        self.assertEqual(_coerce_value("150"), 150)
+        self.assertEqual(_coerce_value("1,200"), 1200)
+        self.assertEqual(_coerce_value(7.3), 7.3)
+        # A qualitative result stays a string.
+        self.assertEqual(_coerce_value("Negative"), "Negative")
+
+    def test_73_reconcile_unions_blood_tests(self):
+        from inference_pipeline import _reconcile_extractions
+        heuristic = {
+            "patient_info": {"id": "ABC123"},
+            "blood_tests": {"Hemoglobin": {"value": 13.0, "unit": "g/dL"},
+                            "Glucose": {"value": 95, "unit": "mg/dL"}},
+            "radiology": {},
+            "_extraction_diagnostics": {"matched_lines": 2},
+        }
+        llm = {
+            "patient_info": {"name": "Asha Verma"},
+            "blood_tests": {"Hemoglobin": {"value": 13.0, "unit": "g/dL"},
+                            "Triglycerides": {"value": 140, "unit": "mg/dL"}},
+            "radiology": {},
+            "_llm_diagnostics": {"chunks": 1},
+        }
+        merged = _reconcile_extractions(heuristic, llm)
+        bt = merged["blood_tests"]
+        # union — all three tests present
+        self.assertEqual(set(bt), {"Hemoglobin", "Glucose", "Triglycerides"})
+        # source tags
+        self.assertEqual(bt["Hemoglobin"]["source"], "both")
+        self.assertEqual(bt["Glucose"]["source"], "heuristic")
+        self.assertEqual(bt["Triglycerides"]["source"], "llm")
+        # demographics: name from LLM, id from heuristic
+        self.assertEqual(merged["patient_info"]["name"], "Asha Verma")
+        self.assertEqual(merged["patient_info"]["id"], "ABC123")
+        # reconciliation diagnostics
+        srcs = merged["_extraction_diagnostics"]["sources"]
+        self.assertEqual(srcs["both"], 1)
+        self.assertEqual(srcs["heuristic_only"], 1)
+        self.assertEqual(srcs["llm_only"], 1)
+
+    def test_74_reconcile_marks_ontology_mapped(self):
+        from inference_pipeline import _reconcile_extractions
+        heuristic = {"patient_info": {}, "blood_tests": {}, "radiology": {},
+                     "_extraction_diagnostics": {}}
+        llm = {"patient_info": {}, "radiology": {},
+               "blood_tests": {
+                   "Hemoglobin": {"value": 13.0, "unit": "g/dL"},
+                   "Zorblax Index": {"value": 9, "unit": "u"}},
+               "_llm_diagnostics": {}}
+        merged = _reconcile_extractions(heuristic, llm)
+        # Hemoglobin resolves in the ontology; the made-up test does not.
+        self.assertTrue(merged["blood_tests"]["Hemoglobin"]["ontology_mapped"])
+        self.assertFalse(merged["blood_tests"]["Zorblax Index"]["ontology_mapped"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

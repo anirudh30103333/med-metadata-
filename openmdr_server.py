@@ -22,6 +22,7 @@ import os
 import json
 import sqlite3
 import re
+import threading
 from datetime import datetime
 
 
@@ -266,6 +267,91 @@ def delete_record(report_id):
         return False
     finally:
         conn.close()
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  LLM ENHANCEMENT — runs the slow hybrid extractor in a background thread
+# ──────────────────────────────────────────────────────────────────────
+# Uploads use the fast heuristic extractor so the page never hangs. The LLM
+# pass is opt-in: the user clicks "Enhance with LLM" on a report, which spawns
+# a background thread here. The record is re-built and replaced when the LLM
+# finishes; the user just refreshes the page. `_enhance_status` lets the
+# report page show a live "running / done / error" banner.
+
+_enhance_status = {}            # report_id -> "running" | "done" | {"error": msg}
+_enhance_lock = threading.Lock()   # guards the _enhance_status dict
+_llm_lock = threading.Lock()       # serialises GPU/model access across threads
+_ENHANCE_SAMPLE_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "sample_reports")
+_ENHANCE_OUT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "output")
+
+
+def _run_enhance(report_id):
+    """Background worker: re-extract a stored report with the hybrid
+    (heuristic + chunked-LLM) extractor, rebuild the DOM and conditions, and
+    replace the record. Runs off the request thread so the UI never blocks."""
+    try:
+        from inference_pipeline import extract_metadata
+        from dom_generator import generate_dom_from_extraction, save_dom_html
+        from condition_linker import evaluate_conditions, attach_conditions
+        import xml.etree.ElementTree as ET
+
+        raw_path = os.path.join(_ENHANCE_SAMPLE_DIR, f"{report_id}.txt")
+        if not os.path.isfile(raw_path):
+            with _enhance_lock:
+                _enhance_status[report_id] = {"error": "raw text not found"}
+            return
+        with open(raw_path, encoding="utf-8") as fp:
+            report_text = fp.read()
+
+        # The slow part — hybrid extraction (chunked LLM + heuristic).
+        # Serialised: concurrent model.generate() calls on the one shared
+        # model are not thread-safe and would risk a GPU OOM on the 8 GB card,
+        # so two quick uploads queue their LLM passes here.
+        with _llm_lock:
+            extracted = extract_metadata(report_text, use_llm="hybrid")
+
+        dom_root, term_map = generate_dom_from_extraction(extracted, report_id)
+        matches = evaluate_conditions(dom_root)
+        if matches:
+            attach_conditions(dom_root, matches)
+        xml_content = ET.tostring(dom_root, encoding='unicode',
+                                  xml_declaration=True)
+        json_content = json.dumps(extracted, indent=2, ensure_ascii=False)
+        report_type = "radiology" if extracted.get("radiology") else "blood"
+
+        # Replace the record (delete + recreate keeps metadata_values in sync).
+        delete_record(report_id)
+        create_record(
+            report_id=report_id, xml_content=xml_content,
+            json_content=json_content, extracted_data=extracted,
+            mapped_data=term_map, report_type=report_type,
+        )
+
+        for sub in ("xml", "json", "html"):
+            os.makedirs(os.path.join(_ENHANCE_OUT_DIR, sub), exist_ok=True)
+        with open(os.path.join(_ENHANCE_OUT_DIR, "xml", f"{report_id}.xml"),
+                  "w", encoding="utf-8") as fp:
+            fp.write(xml_content)
+        with open(os.path.join(_ENHANCE_OUT_DIR, "json", f"{report_id}.json"),
+                  "w", encoding="utf-8") as fp:
+            fp.write(json_content)
+        save_dom_html(dom_root,
+                      os.path.join(_ENHANCE_OUT_DIR, "html", f"{report_id}.html"))
+        try:
+            from openmdr_bridge import push_one
+            push_one(report_id)
+        except Exception:
+            pass
+
+        with _enhance_lock:
+            _enhance_status[report_id] = "done"
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        with _enhance_lock:
+            _enhance_status[report_id] = {"error": str(e)}
 
 
 def list_all_records():
@@ -753,6 +839,10 @@ def create_flask_app():
                     **_ctx("upload"))
 
             # ── Step 2: NLP extraction ──
+            # Upload uses the FAST heuristic extractor so the page returns in
+            # ~1-2 s and never hangs — even on a 20-page PDF. The slower,
+            # chunked-LLM hybrid pass is opt-in: the report page has an
+            # "Enhance with LLM" button that runs it in the background.
             from inference_pipeline import extract_metadata
             extracted = extract_metadata(report_text, use_llm=False)
 
@@ -822,20 +912,18 @@ def create_flask_app():
             from dom_generator import save_dom_html
             save_dom_html(dom_root, os.path.join(out_base, "html", f"{report_id}.html"))
 
-            # Count results for the result card
-            vals = read_record_values(report_id) or []
-            conds = _extract_conditions_from_xml(xml_content)
-            all_abn = get_abnormal_values()
-            abn_count = sum(1 for a in all_abn if a["report_id"] == report_id)
+            # ── Step 5: auto-start the LLM pass in the background ──
+            # The heuristic record above is the instant preview. The chunked
+            # LLM (hybrid) extraction now starts automatically — no button
+            # click — and replaces the record when it finishes. The user is
+            # redirected straight to the live report page, which shows the
+            # preview plus a self-refreshing "LLM running" banner.
+            with _enhance_lock:
+                _enhance_status[report_id] = "running"
+            threading.Thread(target=_run_enhance, args=(report_id,),
+                             daemon=True).start()
 
-            return render_template("upload.html", result={
-                "report_id": report_id,
-                "patient_name": patient_name or "Unknown",
-                "report_type": report_type,
-                "value_count": len(vals),
-                "abnormal_count": abn_count,
-                "condition_count": len(conds),
-            }, **_ctx("upload"))
+            return redirect(f'/dashboard/reports/{report_id}')
 
         except Exception as e:
             import traceback
@@ -880,10 +968,18 @@ def create_flask_app():
             with open(raw_path, encoding="utf-8") as f:
                 raw_text = f.read()
 
-        # 2. Extracted metadata — re-run the extractor so the judge sees the
-        # actual intermediate (the DB stores final XML+JSON, not intermediates).
+        # 2. Extracted metadata — show what was stored at ingest time. The DB's
+        # json_content column holds the extraction intermediate (the dict that
+        # extract_metadata produced). We render that rather than re-running the
+        # extractor, so viewing a report is instant and never reloads the LLM.
+        # Only if no stored JSON exists do we fall back to a quick heuristic run.
         extracted = {}
-        if raw_text:
+        if rec.get("json_content"):
+            try:
+                extracted = _json.loads(rec["json_content"])
+            except (ValueError, TypeError):
+                extracted = {}
+        if not extracted and raw_text:
             try:
                 extracted = extract_metadata(raw_text, use_llm=False)
             except Exception:
@@ -913,6 +1009,10 @@ def create_flask_app():
             except _ET.ParseError:
                 pass
 
+        # LLM-enhancement status for the banner / button on the page.
+        with _enhance_lock:
+            enhance_status = _enhance_status.get(report_id)
+
         return render_template(
             "report_detail.html",
             report=rec,
@@ -920,10 +1020,26 @@ def create_flask_app():
             extracted_json=extracted_json,
             diagnostics=diagnostics,
             extraction_empty=extraction_empty,
+            enhance_status=enhance_status,
             tree_svg=Markup(tree_svg),
             conditions=conditions,
             **_ctx("reports"),
         )
+
+    @app.route('/dashboard/reports/<report_id>/enhance', methods=['POST'])
+    def dash_report_enhance(report_id):
+        """Kick off the LLM (hybrid) re-extraction in a background thread.
+        Returns immediately — the report page polls the status banner."""
+        if not read_record(report_id):
+            abort(404)
+        with _enhance_lock:
+            running = _enhance_status.get(report_id) == "running"
+            if not running:
+                _enhance_status[report_id] = "running"
+        if not running:
+            threading.Thread(target=_run_enhance, args=(report_id,),
+                             daemon=True).start()
+        return redirect(f'/dashboard/reports/{report_id}')
 
     @app.route('/dashboard/reports/<report_id>/raw')
     def dash_report_raw(report_id):
