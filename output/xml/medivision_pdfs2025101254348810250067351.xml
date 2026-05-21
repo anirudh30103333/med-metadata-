@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="MEDIVISION_PDFS2025101254348810250067351" generatedAt="2026-05-15T13:53:42.947052">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="MEDIVISION_PDFS2025101254348810250067351" generatedAt="2026-05-21T18:52:01.157344">
   <PatientDemographics>
     <PatientID dataType="text">10250067351</PatientID>
     <PatientName dataType="text">MR.SURESH</PatientName>
@@ -25,4 +25,15 @@
       <LDL_HDL_Ratio>3.45</LDL_HDL_Ratio>
     </Extensions>
   </BloodTests>
+  <Conditions>
+    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;" threshold="100" observed="120.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Dyslipidemia_TG" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="159.68" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Hypertriglyceridemia" mondo="MONDO:0005441" snomed="302870006" icd10="E78.1" umls_cui="C0020557" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="159.68" unit="mg/dL"/>
+    </Condition>
+  </Conditions>
 </MedicalReport>

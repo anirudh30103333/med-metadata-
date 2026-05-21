@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_006_realworld_cardiac" generatedAt="2026-05-15T13:53:43.136975">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_006_realworld_cardiac" generatedAt="2026-05-21T18:52:01.643549">
   <PatientDemographics>
     <PatientID dataType="text">APL-2025-09234</PatientID>
     <PatientName dataType="text">Venkataraman Subramaniam</PatientName>
@@ -48,28 +48,34 @@
     </Extensions>
   </BloodTests>
   <Conditions>
-    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/HbA1c" op="&gt;=" threshold="6.5" observed="7.1" unit="%"/>
     </Condition>
-    <Condition name="DiabetesMellitusType2_FPG" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+    <Condition name="DiabetesMellitusType2_FPG" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/FastingGlucose" op="&gt;=" threshold="126" observed="127.0" unit="mg/dL"/>
     </Condition>
-    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular">
-      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;=" threshold="130" observed="141.0" unit="mg/dL"/>
+    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;" threshold="100" observed="141.0" unit="mg/dL"/>
     </Condition>
-    <Condition name="Hypertriglyceridemia" mondo="MONDO:0005441" snomed="302870006" icd10="E78.1" umls_cui="C0020557" category="Diseases/Cardiovascular">
-      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;=" threshold="200" observed="204.0" unit="mg/dL"/>
+    <Condition name="Dyslipidemia_TG" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="204.0" unit="mg/dL"/>
     </Condition>
-    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+    <Condition name="Dyslipidemia_HDL" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/HDL" op="&lt;" threshold="40" observed="36.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Hypertriglyceridemia" mondo="MONDO:0005441" snomed="302870006" icd10="E78.1" umls_cui="C0020557" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="204.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="10.9" unit="g/dL"/>
     </Condition>
-    <Condition name="ChronicKidneyDisease" mondo="MONDO:0005300" snomed="709044004" icd10="N18.9" umls_cui="C1561643" category="Diseases/Renal">
+    <Condition name="ChronicKidneyDisease" mondo="MONDO:0005300" snomed="709044004" icd10="N18.9" umls_cui="C1561643" category="Diseases/Renal" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/RenalPanel/Creatinine" op="&gt;" threshold="1.2" observed="1.8" unit="mg/dL"/>
     </Condition>
-    <Condition name="Hyperuricemia" mondo="MONDO:0004989" snomed="35885006" icd10="E79.0" umls_cui="C0740394" category="Diseases/Renal">
+    <Condition name="Hyperuricemia" mondo="MONDO:0004989" snomed="35885006" icd10="E79.0" umls_cui="C0740394" category="Diseases/Renal" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/RenalPanel/UricAcid" op="&gt;" threshold="7.0" observed="7.2" unit="mg/dL"/>
     </Condition>
-    <Condition name="SystemicInflammation" mondo="MONDO:0021166" snomed="472791002" icd10="R79.89" umls_cui="C0021368" category="Diseases/Inflammatory">
+    <Condition name="SystemicInflammation" mondo="MONDO:0021166" snomed="472791002" icd10="R79.89" umls_cui="C0021368" category="Diseases/Inflammatory" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/CRP" op="&gt;" threshold="10" observed="14.2" unit="mg/L"/>
     </Condition>
   </Conditions>

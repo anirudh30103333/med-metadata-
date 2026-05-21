@@ -1,0 +1,34 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "adobe_scan_may_18,_2026_b63e84",
+      "generatedAt": "2026-05-21T18:52:01.203133"
+    },
+    "RadiologyTests": {
+      "CT": {
+        "Findings": "Chest base:\nPeri-bronchovascular consolidations and ground-glass opacities noted in visualized right\nmiddle and lower lobes.\n- Few fibrotic bands noted in left lower lobe.\n- Cardiomegaly with biventricular and biatrial enlargement noted. Extensive mitral valvular\ncalcifications noted.\nLiver: Normal in size and shows normal density and enhancement patten. There is no focal\nlesion. Portal vein is normal. No IHBRD.\nPost-cholecystectomy status.\nPancreas: Diffusely atrophic. No focal lesion. Peripancreatic fat planes are normal.\nSpleen: Normal in size and enhancement. No focal lesion.\nAdrenals: Both adrenals are normal.\nKidneys: Both kidneys are normal in size and show normal enhancement. There is no calculus on\neither side. There is no dilatation of collecting system or ureters.\nUrinary bladder: Is empty with Foley's bulb in situ.\nUterus is normal. No adnexal mass seen.\nGI Tract & Mesentery:\nPost incisional hernioplasty status\n- Loculated peripherally enhancing luid collection noted in the subcutaneous plane\noverlying the hernioplasty site measuring 6.8 x 4.8 x6. 8 cm (volume ).\nAdhesion of multiple small bowel loops to anterior abdominal wall along the hernioplasty\nsite noted.\n- Moderate diffuse dilatation of mid/distal jejunal and proximal ileal loops noted, measuring\napproximately 3.5 cm in maximum Iuminal diameter.\nTransitional point noted in the proximal ileum with no abnormal wall thickening /\nenhancement.\n- The transitional point is adherent to the anterior abdominal wall.\n- The ileal loops beyond the transitional point are not dilated and fluid content is seen in\ndistal ileal and colonic loops.\nPeritonealC avity: Minimal ascites seen in pelvis.\nP.T.0...."
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Cardiomegaly",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005252",
+          "snomed": "8186001",
+          "icd10": "I51.7",
+          "umls_cui": "C0018800"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/RadiologyTests/CT/Findings",
+            "keyword": "cardiomegaly",
+            "phrase": "…rotic bands noted in left lower lobe.\n- Cardiomegaly with biventricular and biatrial enlarge…"
+          }
+        ]
+      }
+    ]
+  }
+}

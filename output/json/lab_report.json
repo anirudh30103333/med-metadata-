@@ -1,309 +1,186 @@
 {
-  "patient_info": {
-    "name": "MR KRISHNA DASAN",
-    "age": 53,
-    "gender": "Male",
-    "date": "07 Oct 2025 11:06"
-  },
-  "blood_tests": {
-    "Referred By : HEALTH CHECK MKB Reporting Date": {
-      "value": 7,
-      "unit": "Oct",
-      "source": "heuristic",
-      "ontology_mapped": false
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "lab_report",
+      "generatedAt": "2026-05-21T18:52:01.246462"
     },
-    "Receiving Date": {
-      "value": 7,
-      "unit": "Oct",
-      "source": "heuristic",
-      "ontology_mapped": false
+    "PatientDemographics": {
+      "PatientName": "MR KRISHNA DASAN",
+      "Age": {
+        "value": 53,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "07 Oct 2025 11:06"
     },
-    "Plasma GLUCOSE - PP (Hexokinase)": {
-      "value": 79,
-      "unit": "mg/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "CONSULTANT BIOCHEMIST, KMC": {
-      "value": 67057,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "At birth, ferritin levels average": {
-      "value": 100,
-      "unit": "ng/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "SERUM URIC ACID (Uricase PAP)": {
-      "value": 5.5,
-      "unit": "mg/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Serum VITAMIN D-(25-Hydroxy)": {
-      "value": 31.71,
-      "unit": "ng/ml",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Deficiency : Less than": {
-      "value": 20,
-      "unit": "ng/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Serum VITAMIN B-12 (ECLIA)": {
-      "value": 363,
-      "unit": "pg/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "BILIRUBIN - DIRECT (mod.J Groff)": {
-      "value": 0.2,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "BILIRUBIN - INDIRECT (mod.J Groff)": {
-      "value": 0.8,
-      "unit": "mg/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "SGOT/ AST (P5P,IFCC)": {
-      "value": 24,
-      "unit": "U/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "SGPT/ ALT (P5P,IFCC)": {
-      "value": 28,
-      "unit": "U/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "TOTAL PROTEIN (mod.Biuret)": {
-      "value": 7.2,
-      "unit": "g/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "SERUM ALBUMIN (BCG-dye)": {
-      "value": 4.5,
-      "unit": "g/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "SERUM GLOBULIN (Calculated)": {
-      "value": 2.7,
-      "unit": "g/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "G) Ratio": {
-      "value": 1.67,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "GGT (GCNA-IFCC)": {
-      "value": 15,
-      "unit": "U/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "T3 - Triiodothyronine (ECLIA)": {
-      "value": 1.05,
-      "unit": "ng/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "T4 - Thyroxine (ECLIA)": {
-      "value": 8.4,
-      "unit": "µg/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Thyroid Stimulating Hormone (ECLIA)": {
-      "value": 1.717,
-      "unit": "µIU/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "PROSTATE SPECIFIC ANTIGEN(PSA-Total)": {
-      "value": 0.76,
-      "unit": "ng/",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Serum Creatinine(Kinetic mod.Jaffe)": {
-      "value": 0.94,
-      "unit": "mg/dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "EPI": {
-      "value": 2009,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "Serum Calcium (NM-BAPTA)": {
-      "value": 8.8,
-      "unit": "mg/dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "Blood Urea Nitrogen (Urease/GLDH)": {
-      "value": 12.0,
-      "unit": "mg/dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "TOTAL CHOLESTEROL (CHOD/POD)": {
-      "value": 194,
-      "unit": "mg/dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "TRIGLYCERIDES (GPO/POD)": {
-      "value": 60,
-      "unit": "mg/dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "HDL - CHOLESTEROL (Direct)": {
-      "value": 49,
-      "unit": "mg/dl",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "VLDL - Cholesterol (Calculated)": {
-      "value": 12,
-      "unit": "dL",
-      "source": "both",
-      "ontology_mapped": false
-    },
-    "HDL.CHOL Ratio": {
-      "value": 2.7,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "GLUCOSE-Fasting (Hexokinase)": {
-      "value": 103,
-      "unit": "",
-      "source": "heuristic",
-      "ontology_mapped": false
-    },
-    "eGFR (Calculated)": {
-      "value": 92.2,
-      "unit": "ml/min/1.73sq.m",
-      "source": "llm",
-      "ontology_mapped": false
-    },
-    "LDL- CHOLESTEROL": {
-      "value": 132,
-      "unit": "mg/dL",
-      "source": "llm",
-      "ontology_mapped": false
-    },
-    "Serum Glucose-Fasting (Hexokinase)": {
-      "value": 103,
-      "unit": "mg/dL",
-      "source": "llm",
-      "ontology_mapped": false
-    }
-  },
-  "radiology": {},
-  "_extraction_diagnostics": {
-    "text_chars": 8590,
-    "line_count": 231,
-    "candidate_lines": 150,
-    "matched_lines": 51,
-    "rejected": {
-      "header_keyword": 37,
-      "short_name": 0,
-      "value_unparseable": 0,
-      "value_too_large": 0,
-      "looks_like_date": 0,
-      "looks_like_prose": 15,
-      "all_caps_header": 1,
-      "bad_unit": 0,
-      "looks_like_id": 0,
-      "noise_line": 10,
-      "no_pattern_match": 170
-    },
-    "patterns_used": [
-      1,
-      1,
-      6,
-      2,
-      1,
-      1,
-      6,
-      1,
-      1,
-      6,
-      6,
-      6,
-      6,
-      1,
-      1,
-      7,
-      6,
-      6,
-      6,
-      6,
-      6,
-      6,
-      7,
-      6,
-      1,
-      1,
-      6,
-      6,
-      6,
-      6,
-      1,
-      1,
-      1,
-      1,
-      6,
-      7,
-      6,
-      6,
-      1,
-      1,
-      6,
-      6,
-      6,
-      6,
-      7,
-      7,
-      2,
-      1,
-      1,
-      7,
-      2
-    ],
-    "sample_rejections": [
-      "Name : MR KRISHNA DASAN Age : 53 Yr(s) Sex :Male",
-      "Registration No : MH017385210 Lab No : 2500700708-4",
-      "Patient Episode : H42000000419 Collection Date : 07 Oct 2025 11:06",
-      "dl [70-140]",
-      "Page1 of 11"
-    ],
-    "llm": {
-      "chunks": 2,
-      "chunks_parsed": 1
-    },
-    "sources": {
-      "heuristic_only": 25,
-      "llm_only": 3,
-      "both": 7
+    "BloodTests": {
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 194,
+          "unit": "mg/",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 60,
+          "unit": "mg/",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "normal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 1.717,
+          "unit": "µIU/",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "normal"
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "value": 0.94,
+          "unit": "mg/",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "normal"
+        },
+        "BUN": {
+          "value": 12,
+          "unit": "mg/",
+          "ref_range": [
+            7,
+            20
+          ],
+          "status": "normal"
+        },
+        "UricAcid": {
+          "value": 5.5,
+          "unit": "mg/",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "normal"
+        }
+      },
+      "LiverPanel": {
+        "GGT": {
+          "value": 15,
+          "unit": "U/",
+          "ref_range": [
+            8,
+            61
+          ],
+          "status": "normal"
+        },
+        "Globulin": {
+          "value": 2.7,
+          "unit": "g/",
+          "ref_range": [
+            2,
+            3.5
+          ],
+          "status": "normal"
+        }
+      },
+      "SerumProteins": {
+        "TotalProtein": {
+          "value": 7.2,
+          "unit": "g/",
+          "ref_range": [
+            6.4,
+            8.1
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Referred_By_HEALTH_CHECK_MKB_Reporting_Date": {
+          "value": 7,
+          "unit": "Oct"
+        },
+        "Receiving_Date": {
+          "value": 7,
+          "unit": "Oct"
+        },
+        "Plasma_GLUCOSE_PP": {
+          "value": 79,
+          "unit": "mg/"
+        },
+        "CONSULTANT_BIOCHEMIST_KMC": 67057,
+        "Serum_VITAMIN_D": {
+          "value": 31.71,
+          "unit": "ng/ml"
+        },
+        "Deficiency_Less_than": {
+          "value": 20,
+          "unit": "ng/"
+        },
+        "Serum_VITAMIN_B_12": {
+          "value": 363,
+          "unit": "pg/"
+        },
+        "BILIRUBIN_DIRECT": 0.2,
+        "BILIRUBIN_INDIRECT": {
+          "value": 0.8,
+          "unit": "mg/"
+        },
+        "SGOT_AST": {
+          "value": 24,
+          "unit": "U/"
+        },
+        "SGPT_ALT": {
+          "value": 28,
+          "unit": "U/"
+        },
+        "SERUM_ALBUMIN": {
+          "value": 4.5,
+          "unit": "g/"
+        },
+        "G_Ratio": 1.67,
+        "T3_Triiodothyronine": {
+          "value": 1.05,
+          "unit": "ng/"
+        },
+        "T4_Thyroxine": {
+          "value": 8.4,
+          "unit": "µg/"
+        },
+        "PROSTATE_SPECIFIC_ANTIGEN": {
+          "value": 0.76,
+          "unit": "ng/"
+        },
+        "EPI": 2009,
+        "SERUM_CALCIUM": {
+          "value": 8.8,
+          "unit": "mg/"
+        },
+        "HDL_CHOLESTEROL": {
+          "value": 49,
+          "unit": "mg/"
+        },
+        "VLDL_Cholesterol": {
+          "value": 12,
+          "unit": "mg/"
+        },
+        "HDL_Chol_ratio": 4,
+        "HDL_CHOL_Ratio": 2.7,
+        "GLUCOSE_Fasting": 103
+      }
     }
   }
 }

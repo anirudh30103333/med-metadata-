@@ -63,13 +63,16 @@ def anonymize_dom(dom_root, id_salt=""):
     """Mutate a DOM tree in place, masking PII leaves. Returns the root."""
     for el in dom_root.iter():
         tag = el.tag
+        if isinstance(tag, str) and tag.startswith('{'):
+            tag = tag.split('}', 1)[1]
+
         if tag in _PII_LEAF_TAGS:
             if tag == "PatientID" and (el.text or "").strip():
                 el.text = _stable_anon_id(el.text.strip(), salt=id_salt)
             else:
                 el.text = REDACTED
             continue
-        if _PII_PATTERNS.search(tag):
+        if isinstance(tag, str) and _PII_PATTERNS.search(tag):
             el.text = REDACTED
     return dom_root
 
@@ -92,6 +95,38 @@ def anonymize_record(rec, id_salt=""):
             out[k] = REDACTED
     return out
 
+
+def anonymize_extraction_dict(extracted, id_salt=""):
+    """Mask PII fields in the raw extraction dictionary."""
+    if not isinstance(extracted, dict):
+        return extracted
+    out = dict(extracted)
+    if "patient_info" in out and isinstance(out["patient_info"], dict):
+        pi = dict(out["patient_info"])
+        if pi.get("name"):
+            pi["name"] = REDACTED
+        if pi.get("id"):
+            pi["id"] = _stable_anon_id(pi["id"], salt=id_salt)
+        out["patient_info"] = pi
+    return out
+
+def anonymize_raw_text(text, extracted, id_salt=""):
+    """Replace known PII from the raw text based on extraction."""
+    if not text or not extracted:
+        return text
+    
+    out_text = text
+    pi = extracted.get("patient_info", {})
+    name = pi.get("name")
+    if name and name.strip() and name.strip() != "Unknown":
+        # simple replacement
+        out_text = out_text.replace(name.strip(), REDACTED)
+        
+    pid = pi.get("id")
+    if pid and pid.strip() and pid.strip() != "Unknown":
+        out_text = out_text.replace(pid.strip(), _stable_anon_id(pid.strip(), salt=id_salt))
+        
+    return out_text
 
 def anonymize_results(rows, id_salt=""):
     """Map anonymize_record across a list of DB rows."""

@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_003_renal_liver_diabetes" generatedAt="2026-05-15T13:53:43.068369">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_003_renal_liver_diabetes" generatedAt="2026-05-21T18:52:01.538945">
   <PatientDemographics>
     <PatientID dataType="text">MR-2024-00089</PatientID>
     <PatientName dataType="text">Ahmed Khan</PatientName>
@@ -32,19 +32,19 @@
     </DiabetesPanel>
   </BloodTests>
   <Conditions>
-    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+    <Condition name="DiabetesMellitusType2" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/HbA1c" op="&gt;=" threshold="6.5" observed="8.2" unit="%"/>
     </Condition>
-    <Condition name="DiabetesMellitusType2_FPG" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine">
+    <Condition name="DiabetesMellitusType2_FPG" mondo="MONDO:0005148" snomed="44054006" icd10="E11" umls_cui="C0011860" category="Diseases/Endocrine" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/DiabetesPanel/FastingGlucose" op="&gt;=" threshold="126" observed="186.0" unit="mg/dL"/>
     </Condition>
-    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="11.5" unit="g/dL"/>
     </Condition>
-    <Condition name="ChronicKidneyDisease" mondo="MONDO:0005300" snomed="709044004" icd10="N18.9" umls_cui="C1561643" category="Diseases/Renal">
+    <Condition name="ChronicKidneyDisease" mondo="MONDO:0005300" snomed="709044004" icd10="N18.9" umls_cui="C1561643" category="Diseases/Renal" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/RenalPanel/Creatinine" op="&gt;" threshold="1.2" observed="2.4" unit="mg/dL"/>
     </Condition>
-    <Condition name="Hyperuricemia" mondo="MONDO:0004989" snomed="35885006" icd10="E79.0" umls_cui="C0740394" category="Diseases/Renal">
+    <Condition name="Hyperuricemia" mondo="MONDO:0004989" snomed="35885006" icd10="E79.0" umls_cui="C0740394" category="Diseases/Renal" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/RenalPanel/UricAcid" op="&gt;" threshold="7.0" observed="8.9" unit="mg/dL"/>
     </Condition>
   </Conditions>

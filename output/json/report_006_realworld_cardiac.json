@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_006_realworld_cardiac",
-      "generatedAt": "2026-05-15T13:53:43.136975"
+      "generatedAt": "2026-05-21T18:52:01.643549"
     },
     "PatientDemographics": {
       "PatientID": "APL-2025-09234",
@@ -306,9 +306,47 @@
         "evidence": [
           {
             "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
-            "op": ">=",
-            "threshold": 130,
+            "op": ">",
+            "threshold": 100,
             "observed": 141,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_TG",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 204,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_HDL",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/HDL",
+            "op": "<",
+            "threshold": 40,
+            "observed": 36,
             "unit": "mg/dL"
           }
         ]
@@ -325,8 +363,8 @@
         "evidence": [
           {
             "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
-            "op": ">=",
-            "threshold": 200,
+            "op": ">",
+            "threshold": 150,
             "observed": 204,
             "unit": "mg/dL"
           }

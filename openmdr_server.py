@@ -292,6 +292,15 @@ def _run_enhance(report_id):
     (heuristic + chunked-LLM) extractor, rebuild the DOM and conditions, and
     replace the record. Runs off the request thread so the UI never blocks."""
     try:
+        # Also generate output files to match CLI behavior
+        out_base = os.path.join(os.path.dirname(__file__), "output")
+        # Force-reload the rule modules so a long-running server picks up
+        # edits to medical_conditions.py / condition_linker.py without a
+        # full restart. Cheap (microseconds) compared to the LLM pass.
+        import importlib
+        import medical_conditions, condition_linker
+        importlib.reload(medical_conditions)
+        importlib.reload(condition_linker)
         from inference_pipeline import extract_metadata
         from dom_generator import generate_dom_from_extraction, save_dom_html
         from condition_linker import evaluate_conditions, attach_conditions
@@ -338,7 +347,8 @@ def _run_enhance(report_id):
                   "w", encoding="utf-8") as fp:
             fp.write(json_content)
         save_dom_html(dom_root,
-                      os.path.join(_ENHANCE_OUT_DIR, "html", f"{report_id}.html"))
+                      os.path.join(out_base, "html", f"{report_id}.html"),
+                      anonymize=True)
         try:
             from openmdr_bridge import push_one
             push_one(report_id)
@@ -686,7 +696,9 @@ def create_flask_app():
                 "conditions": conds, "abnormals": abn}
 
     def _ctx(active):
-        return {"active": active, "stats": _stats()}
+        from flask import request
+        anonymize_mode = request.args.get('anonymize', 'on') != 'off'
+        return {"active": active, "stats": _stats(), "anonymize_mode": anonymize_mode}
 
     def _extract_conditions_from_xml(xml_str):
         """Parse <Conditions> from stored XML into the dict shape our
@@ -715,13 +727,15 @@ def create_flask_app():
                     "umls_cui": c.get("umls_cui"),
                 },
                 "evidence": [
-                    {
+                    {k: v for k, v in {
                         "leaf":      ev.get("leaf", ""),
-                        "op":        ev.get("op", ""),
-                        "threshold": ev.get("threshold", ""),
-                        "observed":  ev.get("observed", ""),
-                        "unit":      ev.get("unit", ""),
-                    }
+                        "op":        ev.get("op"),
+                        "threshold": ev.get("threshold"),
+                        "observed":  ev.get("observed"),
+                        "unit":      ev.get("unit"),
+                        "keyword":   ev.get("keyword"),
+                        "phrase":    ev.get("phrase"),
+                    }.items() if v}
                     for ev in c.findall(f"{ns}Evidence")
                 ],
             })
@@ -847,6 +861,13 @@ def create_flask_app():
             extracted = extract_metadata(report_text, use_llm=False)
 
             # ── Step 3: DOM generation + conditions ──
+            # Force-reload the rule modules so a long-running server picks
+            # up edits to medical_conditions.py / condition_linker.py
+            # without needing a full restart.
+            import importlib
+            import medical_conditions, condition_linker
+            importlib.reload(medical_conditions)
+            importlib.reload(condition_linker)
             from dom_generator import generate_dom_from_extraction
             from condition_linker import evaluate_conditions, attach_conditions
             import xml.etree.ElementTree as ET
@@ -910,7 +931,7 @@ def create_flask_app():
 
             # Generate standalone HTML
             from dom_generator import save_dom_html
-            save_dom_html(dom_root, os.path.join(out_base, "html", f"{report_id}.html"))
+            save_dom_html(dom_root, os.path.join(out_base, "html", f"{report_id}.html"), anonymize=True)
 
             # ── Step 5: auto-start the LLM pass in the background ──
             # The heuristic record above is the instant preview. The chunked
@@ -951,8 +972,14 @@ def create_flask_app():
             row["abnormal_count"] = abn_by_report.get(r["report_id"], 0)
             row["condition_count"] = len(conds)
             enriched.append(row)
+            
+        ctx = _ctx("reports")
+        if ctx.get("anonymize_mode"):
+            from anonymizer import anonymize_results
+            enriched = anonymize_results(enriched)
+            
         return render_template("reports_gallery.html",
-                               reports=enriched, **_ctx("reports"))
+                               reports=enriched, **ctx)
 
     # ── Dashboard: per-report drill-down ──────────────────────────
     @app.route('/dashboard/reports/<report_id>')
@@ -960,6 +987,11 @@ def create_flask_app():
         rec = read_record(report_id)
         if not rec:
             abort(404)
+            
+        ctx = _ctx("reports")
+        if ctx.get("anonymize_mode"):
+            from anonymizer import anonymize_record
+            rec = anonymize_record(dict(rec))
 
         # 1. Raw text
         raw_path = os.path.join(SAMPLE_DIR, f"{report_id}.txt")
@@ -984,6 +1016,12 @@ def create_flask_app():
                 extracted = extract_metadata(raw_text, use_llm=False)
             except Exception:
                 extracted = {}
+                
+        if ctx.get("anonymize_mode"):
+            from anonymizer import anonymize_extraction_dict, anonymize_raw_text
+            raw_text = anonymize_raw_text(raw_text, extracted, id_salt="default_salt")
+            extracted = anonymize_extraction_dict(extracted, id_salt="default_salt")
+            
         extracted_json = _json.dumps(extracted, indent=2, ensure_ascii=False)
         # Surface the diagnostics dict to the template separately so the
         # "Extracted JSON" tab can render a warning block when the regex
@@ -1000,6 +1038,10 @@ def create_flask_app():
         if rec.get("xml_content"):
             try:
                 dom_root = _ET.fromstring(rec["xml_content"])
+                if ctx.get("anonymize_mode"):
+                    from anonymizer import anonymize_dom
+                    anonymize_dom(dom_root, id_salt="default_salt")
+                
                 # Strip namespace for the visualizer so tag names display clean
                 for el in dom_root.iter():
                     if isinstance(el.tag, str) and el.tag.startswith("{"):
@@ -1023,7 +1065,7 @@ def create_flask_app():
             enhance_status=enhance_status,
             tree_svg=Markup(tree_svg),
             conditions=conditions,
-            **_ctx("reports"),
+            **ctx,
         )
 
     @app.route('/dashboard/reports/<report_id>/enhance', methods=['POST'])
@@ -1087,6 +1129,7 @@ def create_flask_app():
 
         submitted = bool(term or gender)
         results = []
+        ctx = _ctx("search")
         if submitted:
             search_args = {}
             if term: search_args["term"] = term
@@ -1096,12 +1139,16 @@ def create_flask_app():
                 except ValueError: pass
             if gender: search_args["gender"] = gender
             results = search(**search_args)
+            
+            if ctx.get("anonymize_mode"):
+                from anonymizer import anonymize_results
+                results = anonymize_results(results)
 
         return render_template(
             "search.html",
             q={"term": term, "operator": op or "<", "value": val, "gender": gender},
             presets=presets, submitted=submitted, results=results,
-            **_ctx("search"),
+            **ctx,
         )
 
     # ── Dashboard: anonymization split view ───────────────────────

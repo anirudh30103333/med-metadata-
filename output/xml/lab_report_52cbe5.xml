@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="lab_report_52cbe5" generatedAt="2026-05-21T18:52:01.264904">
+  <PatientDemographics>
+    <PatientName dataType="text">MR KRISHNA DASAN</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">53</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">07 Oct 2025 11:06</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <LipidProfile>
+      <TotalCholesterol unit="mg/" standardUnit="mg/" dataType="numeric" refLow="0" refHigh="200" status="normal">194</TotalCholesterol>
+      <Triglycerides unit="mg/" standardUnit="mg/" dataType="numeric" refLow="0" refHigh="150" status="normal">60</Triglycerides>
+    </LipidProfile>
+    <ThyroidPanel>
+      <TSH unit="µIU/" standardUnit="µIU/" dataType="numeric" refLow="0.4" refHigh="4.0" status="normal">1.717</TSH>
+    </ThyroidPanel>
+    <RenalPanel>
+      <Creatinine unit="mg/" standardUnit="mg/" dataType="numeric" refLow="0.6" refHigh="1.2" status="normal">0.94</Creatinine>
+      <BUN unit="mg/" standardUnit="mg/" dataType="numeric" refLow="7" refHigh="20" status="normal">12</BUN>
+      <UricAcid unit="mg/" standardUnit="mg/" dataType="numeric" refLow="3.0" refHigh="7.0" status="normal">5.5</UricAcid>
+    </RenalPanel>
+    <LiverPanel>
+      <GGT unit="U/" standardUnit="U/" dataType="numeric" refLow="8" refHigh="61" status="normal">15</GGT>
+      <Globulin unit="g/" standardUnit="g/" dataType="numeric" refLow="2.0" refHigh="3.5" status="normal">2.7</Globulin>
+    </LiverPanel>
+    <SerumProteins>
+      <TotalProtein unit="g/" standardUnit="g/" dataType="numeric" refLow="6.4" refHigh="8.1" status="normal">7.2</TotalProtein>
+    </SerumProteins>
+    <Extensions>
+      <Referred_By_HEALTH_CHECK_MKB_Reporting_Date unit="Oct" standardUnit="Oct">7</Referred_By_HEALTH_CHECK_MKB_Reporting_Date>
+      <Receiving_Date unit="Oct" standardUnit="Oct">7</Receiving_Date>
+      <Plasma_GLUCOSE_PP unit="mg/" standardUnit="mg/">79</Plasma_GLUCOSE_PP>
+      <CONSULTANT_BIOCHEMIST_KMC>67057</CONSULTANT_BIOCHEMIST_KMC>
+      <Serum_VITAMIN_D unit="ng/ml" standardUnit="ng/ml">31.71</Serum_VITAMIN_D>
+      <Deficiency_Less_than unit="ng/" standardUnit="ng/">20</Deficiency_Less_than>
+      <Serum_VITAMIN_B_12 unit="pg/" standardUnit="pg/">363</Serum_VITAMIN_B_12>
+      <BILIRUBIN_DIRECT>0.2</BILIRUBIN_DIRECT>
+      <BILIRUBIN_INDIRECT unit="mg/" standardUnit="mg/">0.8</BILIRUBIN_INDIRECT>
+      <SGOT_AST unit="U/" standardUnit="U/">24</SGOT_AST>
+      <SGPT_ALT unit="U/" standardUnit="U/">28</SGPT_ALT>
+      <SERUM_ALBUMIN unit="g/" standardUnit="g/">4.5</SERUM_ALBUMIN>
+      <G_Ratio>1.67</G_Ratio>
+      <T3_Triiodothyronine unit="ng/" standardUnit="ng/">1.05</T3_Triiodothyronine>
+      <T4_Thyroxine unit="µg/" standardUnit="µg/">8.4</T4_Thyroxine>
+      <PROSTATE_SPECIFIC_ANTIGEN unit="ng/" standardUnit="ng/">0.76</PROSTATE_SPECIFIC_ANTIGEN>
+      <EPI>2009</EPI>
+      <SERUM_CALCIUM unit="mg/" standardUnit="mg/">8.8</SERUM_CALCIUM>
+      <HDL_CHOLESTEROL unit="mg/" standardUnit="mg/">49</HDL_CHOLESTEROL>
+      <VLDL_Cholesterol unit="mg/" standardUnit="mg/">12</VLDL_Cholesterol>
+      <HDL_Chol_ratio>4</HDL_Chol_ratio>
+      <HDL_CHOL_Ratio>2.7</HDL_CHOL_Ratio>
+      <GLUCOSE_Fasting>103</GLUCOSE_Fasting>
+    </Extensions>
+  </BloodTests>
+</MedicalReport>

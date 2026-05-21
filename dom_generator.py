@@ -24,6 +24,7 @@ import json
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 from datetime import datetime
+import copy
 
 # Import our ontology
 from medical_ontology import (
@@ -423,13 +424,15 @@ def dom_to_dict(element, _is_root=True):
                     "umls_cui": c.get("umls_cui"),
                 },
                 "evidence": [
-                    {
+                    {k: v for k, v in {
                         "leaf":      ev.get("leaf"),
                         "op":        ev.get("op"),
                         "threshold": _as_num_or_none(ev.get("threshold")),
                         "observed":  _as_num_or_none(ev.get("observed")),
                         "unit":      ev.get("unit"),
-                    }
+                        "keyword":   ev.get("keyword"),
+                        "phrase":    ev.get("phrase"),
+                    }.items() if v is not None}
                     for ev in c.findall("Evidence")
                 ],
             }
@@ -563,8 +566,14 @@ def process_and_save(extracted_data, output_dir, report_name, report_id=None):
 #  GENERATE READABLE HTML from DOM (for visual verification)
 # ──────────────────────────────────────────────────────────────────────
 
-def dom_to_html(root):
+def dom_to_html(root, anonymize=False):
     """Generate a human-readable HTML representation of the DOM for testing."""
+    if anonymize:
+        from anonymizer import anonymize_dom
+        # clone the root to avoid mutating the original
+        root = copy.deepcopy(root)
+        anonymize_dom(root, id_salt="default_salt")
+        
     html = []
     html.append("<!DOCTYPE html>")
     html.append("<html><head>")
@@ -720,9 +729,9 @@ def dom_to_html(root):
     return "\n".join(html)
 
 
-def save_dom_html(root, filepath):
+def save_dom_html(root, filepath, anonymize=False):
     """Save DOM as a readable HTML file for visual verification."""
-    html_str = dom_to_html(root)
+    html_str = dom_to_html(root, anonymize=anonymize)
     with open(filepath, 'w', encoding='utf-8') as f:
         f.write(html_str)
     print(f"  Saved HTML: {filepath}")

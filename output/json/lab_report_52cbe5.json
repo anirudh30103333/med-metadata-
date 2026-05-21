@@ -1,0 +1,186 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "lab_report_52cbe5",
+      "generatedAt": "2026-05-21T18:52:01.264904"
+    },
+    "PatientDemographics": {
+      "PatientName": "MR KRISHNA DASAN",
+      "Age": {
+        "value": 53,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "07 Oct 2025 11:06"
+    },
+    "BloodTests": {
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 194,
+          "unit": "mg/",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 60,
+          "unit": "mg/",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "normal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 1.717,
+          "unit": "µIU/",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "normal"
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "value": 0.94,
+          "unit": "mg/",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "normal"
+        },
+        "BUN": {
+          "value": 12,
+          "unit": "mg/",
+          "ref_range": [
+            7,
+            20
+          ],
+          "status": "normal"
+        },
+        "UricAcid": {
+          "value": 5.5,
+          "unit": "mg/",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "normal"
+        }
+      },
+      "LiverPanel": {
+        "GGT": {
+          "value": 15,
+          "unit": "U/",
+          "ref_range": [
+            8,
+            61
+          ],
+          "status": "normal"
+        },
+        "Globulin": {
+          "value": 2.7,
+          "unit": "g/",
+          "ref_range": [
+            2,
+            3.5
+          ],
+          "status": "normal"
+        }
+      },
+      "SerumProteins": {
+        "TotalProtein": {
+          "value": 7.2,
+          "unit": "g/",
+          "ref_range": [
+            6.4,
+            8.1
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Referred_By_HEALTH_CHECK_MKB_Reporting_Date": {
+          "value": 7,
+          "unit": "Oct"
+        },
+        "Receiving_Date": {
+          "value": 7,
+          "unit": "Oct"
+        },
+        "Plasma_GLUCOSE_PP": {
+          "value": 79,
+          "unit": "mg/"
+        },
+        "CONSULTANT_BIOCHEMIST_KMC": 67057,
+        "Serum_VITAMIN_D": {
+          "value": 31.71,
+          "unit": "ng/ml"
+        },
+        "Deficiency_Less_than": {
+          "value": 20,
+          "unit": "ng/"
+        },
+        "Serum_VITAMIN_B_12": {
+          "value": 363,
+          "unit": "pg/"
+        },
+        "BILIRUBIN_DIRECT": 0.2,
+        "BILIRUBIN_INDIRECT": {
+          "value": 0.8,
+          "unit": "mg/"
+        },
+        "SGOT_AST": {
+          "value": 24,
+          "unit": "U/"
+        },
+        "SGPT_ALT": {
+          "value": 28,
+          "unit": "U/"
+        },
+        "SERUM_ALBUMIN": {
+          "value": 4.5,
+          "unit": "g/"
+        },
+        "G_Ratio": 1.67,
+        "T3_Triiodothyronine": {
+          "value": 1.05,
+          "unit": "ng/"
+        },
+        "T4_Thyroxine": {
+          "value": 8.4,
+          "unit": "µg/"
+        },
+        "PROSTATE_SPECIFIC_ANTIGEN": {
+          "value": 0.76,
+          "unit": "ng/"
+        },
+        "EPI": 2009,
+        "SERUM_CALCIUM": {
+          "value": 8.8,
+          "unit": "mg/"
+        },
+        "HDL_CHOLESTEROL": {
+          "value": 49,
+          "unit": "mg/"
+        },
+        "VLDL_Cholesterol": {
+          "value": 12,
+          "unit": "mg/"
+        },
+        "HDL_Chol_ratio": 4,
+        "HDL_CHOL_Ratio": 2.7,
+        "GLUCOSE_Fasting": 103
+      }
+    }
+  }
+}

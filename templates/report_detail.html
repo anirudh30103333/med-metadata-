@@ -24,7 +24,12 @@
 <div class="card" style="padding-bottom:0">
   <div>
     <a href="/dashboard/reports" class="muted" style="text-decoration:none">&larr; All reports</a>
-    <h1 style="margin:4px 0">{{ report.patient_name or 'Unknown' }}</h1>
+    <h1 style="margin:4px 0">
+      {{ report.patient_name or 'Unknown' }}
+      {% if anonymize_mode %}
+      <span class="pill good" style="vertical-align: middle; margin-left: 8px;">Anonymized</span>
+      {% endif %}
+    </h1>
     <div class="muted">{{ report.report_id }} · {{ report.patient_age or '—' }} / {{ report.patient_gender or '—' }} · {{ report.report_date or '—' }}</div>
   </div>
 </div>
@@ -171,8 +176,13 @@
         <td><code>{{ c.codes.umls_cui or '—' }}</code></td>
         <td>
           {% for ev in c.evidence %}
-            <div><code>{{ ev.leaf.split('/')[-1] }}</code> {{ ev.op }} {{ ev.threshold }}
-            <span class="muted">(observed {{ ev.observed }}{% if ev.unit %} {{ ev.unit }}{% endif %})</span></div>
+            {% if ev.op %}
+              <div><code>{{ ev.leaf.split('/')[-1] }}</code> {{ ev.op }} {{ ev.threshold }}
+              <span class="muted">(observed {{ ev.observed }}{% if ev.unit %} {{ ev.unit }}{% endif %})</span></div>
+            {% elif ev.keyword %}
+              <div><code>{{ ev.leaf.split('/')[-1] }}</code> matched "<strong>{{ ev.keyword }}</strong>"
+              <span class="muted">— "<em>{{ ev.phrase }}</em>"</span></div>
+            {% endif %}
           {% endfor %}
         </td>
       </tr>

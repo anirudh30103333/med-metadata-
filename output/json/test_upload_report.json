@@ -1,0 +1,62 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "test_upload_report",
+      "generatedAt": "2026-05-21T18:52:01.697038"
+    },
+    "PatientDemographics": {
+      "PatientID": 987654321,
+      "PatientName": "John Doe",
+      "Age": {
+        "value": 45,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "2026-05-21"
+    },
+    "BloodTests": {
+      "CBC": {
+        "Hemoglobin": {
+          "value": 14.5,
+          "unit": "g/dL",
+          "ref_range_gendered": {
+            "male": [
+              13,
+              17
+            ],
+            "female": [
+              12,
+              15.5
+            ]
+          },
+          "status": "normal"
+        }
+      },
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 180,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "value": 110,
+          "unit": "mg/dL",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "abnormal"
+        }
+      }
+    }
+  }
+}

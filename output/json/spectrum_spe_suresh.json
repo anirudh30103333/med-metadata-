@@ -1,106 +1,119 @@
 {
-  "patient_info": {
-    "name": "MR. SURESH M C",
-    "id": "1712250201",
-    "age": 56,
-    "gender": "Male",
-    "date": "17-Apr-2026 06:29 PM"
-  },
-  "blood_tests": {
-    "Protein, Total": {
-      "value": 7.31,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "spectrum_spe_suresh",
+      "generatedAt": "2026-05-21T18:52:01.685882"
     },
-    "Albumin": {
-      "value": 4.06,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
+    "PatientDemographics": {
+      "PatientID": 1712250201,
+      "PatientName": "MR. SURESH M C",
+      "Age": {
+        "value": 56,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "17-Apr-2026 06:29 PM"
     },
-    "Alpha 1 globulin": {
-      "value": 0.23,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
+    "BloodTests": {
+      "LiverPanel": {
+        "Albumin": {
+          "value": 4.06,
+          "unit": "g/dL",
+          "ref_range": [
+            3.5,
+            5.5
+          ],
+          "status": "normal"
+        }
+      },
+      "SerumProteins": {
+        "TotalProtein": {
+          "value": 7.31,
+          "unit": "g/dL",
+          "ref_range": [
+            6.4,
+            8.1
+          ],
+          "status": "normal"
+        },
+        "Alpha1Globulin": {
+          "value": 0.23,
+          "unit": "g/dL",
+          "ref_range": [
+            0.2,
+            0.4
+          ],
+          "status": "normal"
+        },
+        "Alpha2Globulin": {
+          "value": 0.71,
+          "unit": "g/dL",
+          "ref_range": [
+            0.46,
+            1.38
+          ],
+          "status": "normal"
+        },
+        "Beta1Globulin": {
+          "value": 0.47,
+          "unit": "g/dL",
+          "ref_range": [
+            0.14,
+            0.4
+          ],
+          "status": "abnormal"
+        },
+        "Beta2Globulin": {
+          "value": 0.38,
+          "unit": "g/dL",
+          "ref_range": [
+            0.16,
+            0.49
+          ],
+          "status": "normal"
+        },
+        "GammaGlobulin": {
+          "value": 1.45,
+          "unit": "g/dL",
+          "ref_range": [
+            0.74,
+            1.74
+          ],
+          "status": "normal"
+        },
+        "AGRatio": {
+          "value": 1.25,
+          "ref_range": [
+            0.9,
+            2
+          ],
+          "status": "normal"
+        }
+      }
     },
-    "Alpha 2 globulin": {
-      "value": 0.71,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
-    },
-    "Beta 1 globulin": {
-      "value": 0.47,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
-    },
-    "Beta 2 globulin": {
-      "value": 0.38,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
-    },
-    "Gamma globulin": {
-      "value": 1.45,
-      "unit": "g/dL",
-      "source": "both",
-      "ontology_mapped": true
-    },
-    "A : G Ratio": {
-      "value": 1.25,
-      "unit": "",
-      "source": "both",
-      "ontology_mapped": true
-    }
-  },
-  "radiology": {},
-  "_extraction_diagnostics": {
-    "text_chars": 2249,
-    "line_count": 28,
-    "candidate_lines": 19,
-    "matched_lines": 8,
-    "rejected": {
-      "header_keyword": 12,
-      "short_name": 0,
-      "value_unparseable": 0,
-      "value_too_large": 0,
-      "looks_like_date": 0,
-      "looks_like_prose": 2,
-      "all_caps_header": 0,
-      "bad_unit": 0,
-      "looks_like_id": 0,
-      "noise_line": 0,
-      "no_pattern_match": 20
-    },
-    "patterns_used": [
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      7
-    ],
-    "sample_rejections": [
-      "Name : MR. SURESH M C Bill Date : 17-Apr-2026 06:29 PM",
-      "Age / Gender : 56 years / Male UHID : 1712250201 Sample Col. Date: 17-Apr-2026 06:29 PM",
-      "and Smoldering Myeloma) and other serum protein abnormalities (Nephrotic syndrome, Alpha 1 antitrypsin disorder, and inflammatory processes",
-      "cells. Monoclonal gammopthies are present in 8% of geriatric patients and require further evaluation for monitoring & prognosis. SPE can be used for",
-      "monitoring response to therapy, a decrease or increase of M spike by 0.5 g/dl is considered significant change."
-    ],
-    "llm": {
-      "chunks": 1,
-      "chunks_parsed": 1,
-      "failed_samples": []
-    },
-    "sources": {
-      "heuristic_only": 0,
-      "llm_only": 0,
-      "both": 8
-    }
+    "Conditions": [
+      {
+        "name": "Hyperglobulinaemia",
+        "category": "Diseases/Immunological",
+        "codes": {
+          "mondo": "MONDO:0024559",
+          "snomed": "23005006",
+          "icd10": "D89.2",
+          "umls_cui": "C0085228"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/SerumProteins/Beta1Globulin",
+            "op": ">",
+            "threshold": 0.4,
+            "observed": 0.47,
+            "unit": "g/dL"
+          }
+        ]
+      }
+    ]
   }
 }

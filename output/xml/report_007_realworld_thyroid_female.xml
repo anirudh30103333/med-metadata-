@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_007_realworld_thyroid_female" generatedAt="2026-05-15T13:53:43.163102">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="report_007_realworld_thyroid_female" generatedAt="2026-05-21T18:52:01.672796">
   <PatientDemographics>
     <PatientName dataType="text">Mrs. Kavitha Reddy</PatientName>
     <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">38</Age>
@@ -42,13 +42,22 @@
     </Extensions>
   </BloodTests>
   <Conditions>
-    <Condition name="Hypothyroidism" mondo="MONDO:0005420" snomed="40930008" icd10="E03.9" umls_cui="C0020676" category="Diseases/Endocrine">
+    <Condition name="Hypothyroidism" mondo="MONDO:0005420" snomed="40930008" icd10="E03.9" umls_cui="C0020676" category="Diseases/Endocrine" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/ThyroidPanel/TSH" op="&gt;" threshold="4.0" observed="9.82" unit="mIU/L"/>
     </Condition>
-    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic">
+    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;" threshold="100" observed="118.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Dyslipidemia_TG" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="170.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Hypertriglyceridemia" mondo="MONDO:0005441" snomed="302870006" icd10="E78.1" umls_cui="C0020557" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/Triglycerides" op="&gt;" threshold="150" observed="170.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Anemia" mondo="MONDO:0002280" snomed="271737000" icd10="D64.9" umls_cui="C0002871" category="Diseases/Hematologic" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/CBC/Hemoglobin" op="&lt;" threshold="12.0" observed="11.2" unit="g/dL"/>
     </Condition>
-    <Condition name="Leukocytosis" mondo="MONDO:0002608" snomed="52674009" icd10="D72.829" umls_cui="C0023518" category="Diseases/Hematologic">
+    <Condition name="Leukocytosis" mondo="MONDO:0002608" snomed="52674009" icd10="D72.829" umls_cui="C0023518" category="Diseases/Hematologic" detection="threshold">
       <Evidence leaf="MedicalReport/BloodTests/CBC/WBC" op="&gt;" threshold="11.0" observed="4000.0" unit="x10^3/uL"/>
     </Condition>
   </Conditions>

@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="16887" generatedAt="2026-05-21T18:52:00.985788">
+  <PatientDemographics>
+    <PatientName dataType="text">Mrs.JAYALAKSHMI</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">78</Age>
+    <Gender dataType="text">Female</Gender>
+    <DateOfReport dataType="text">27-Nov-2025 01:54 PM</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <RenalPanel>
+      <UricAcid unit="mg/dl" standardUnit="mg/dl" dataType="numeric" refLow="3.0" refHigh="7.0" status="normal">3.4</UricAcid>
+    </RenalPanel>
+    <DiabetesPanel>
+      <FastingGlucose unit="mg/dl" standardUnit="mg/dl" dataType="numeric" refLow="70" refHigh="100" status="normal">81</FastingGlucose>
+    </DiabetesPanel>
+    <Extensions>
+      <Report_No_EASY112516887_Bill_Date_27_Nov_2025_01 unit="PM" standardUnit="PM">54</Report_No_EASY112516887_Bill_Date_27_Nov_2025_01>
+      <Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9 unit="pm" standardUnit="pm">20</Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9>
+      <Post_Prandial_Blood_Sugar unit="mg/dl" standardUnit="mg/dl">134</Post_Prandial_Blood_Sugar>
+      <Glycosylated_Haemoglobin unit="%" standardUnit="%">4.96</Glycosylated_Haemoglobin>
+      <Immunofluorescence_method unit="%" standardUnit="%">8.1</Immunofluorescence_method>
+      <Mean_Blood_Glucose unit="mg/dl" standardUnit="mg/dl">95</Mean_Blood_Glucose>
+      <Blood_Urea unit="mg/dl" standardUnit="mg/dl">21.8</Blood_Urea>
+      <Creatinine_Serum unit="mg/dl" standardUnit="mg/dl">0.67</Creatinine_Serum>
+    </Extensions>
+  </BloodTests>
+</MedicalReport>

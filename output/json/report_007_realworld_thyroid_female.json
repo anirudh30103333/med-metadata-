@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "report_007_realworld_thyroid_female",
-      "generatedAt": "2026-05-15T13:53:43.163102"
+      "generatedAt": "2026-05-21T18:52:01.672796"
     },
     "PatientDemographics": {
       "PatientName": "Mrs. Kavitha Reddy",
@@ -258,6 +258,63 @@
             "threshold": 4,
             "observed": 9.82,
             "unit": "mIU/L"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">",
+            "threshold": 100,
+            "observed": 118,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_TG",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 170,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypertriglyceridemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005441",
+          "snomed": "302870006",
+          "icd10": "E78.1",
+          "umls_cui": "C0020557"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 170,
+            "unit": "mg/dL"
           }
         ]
       },
