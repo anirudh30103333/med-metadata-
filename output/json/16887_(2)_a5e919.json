@@ -1,0 +1,156 @@
+{
+  "patient_info": {
+    "name": "MRS.JAYALAKSHMI",
+    "age": 78,
+    "gender": "Female",
+    "date": "27-Nov-2025 01:54 PM"
+  },
+  "blood_tests": {
+    "Report No : EASY112516887 Bill Date : 27-Nov-2025 01": {
+      "value": 54,
+      "unit": "PM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Refered By : Dr. KAMALINI VENKAT Rep Date : 27-Nov-2025 9": {
+      "value": 18,
+      "unit": "pm",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Total WBC Count": {
+      "value": 8300,
+      "unit": "Cells/cumm",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Neutrophils": {
+      "value": 62,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Lymphocytes": {
+      "value": 33,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Eosinophils": {
+      "value": 4,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Monocytes": {
+      "value": 1,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "RBC Count": {
+      "value": 3.89,
+      "unit": "mil/uL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Platelet Count": {
+      "value": 1.84,
+      "unit": "Lakhs/cmm",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Mean Corpuscular Volume (MCV)": {
+      "value": 86.4,
+      "unit": "fl",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Mean Corpuscular Haemoglobin": {
+      "value": 30.4,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Haemoglobin": {
+      "value": 10.2,
+      "unit": "gms%",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "P.C.V. (Hematocrit)": {
+      "value": 33.6,
+      "unit": "%",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Mean Corpuscular Haemoglobin (MCH)": {
+      "value": 26.2,
+      "unit": "pg",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Mean Corpuscular Haemoglobin Concentration (MCHC)": {
+      "value": 30.4,
+      "unit": "%",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Erythrocyte Sedimentation Rate": {
+      "value": 65,
+      "unit": "mm/hr",
+      "source": "llm",
+      "ontology_mapped": true
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 833,
+    "line_count": 25,
+    "candidate_lines": 16,
+    "matched_lines": 11,
+    "rejected": {
+      "header_keyword": 0,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 0,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 14
+    },
+    "patterns_used": [
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sample_rejections": [
+      "Name : Mrs.JAYALAKSHMI Age / Sex : 78Years / Female",
+      "Haemoglobin 10.2* gms% 11.5-16.5",
+      "P.C.V. (Hematocrit) 33.6* % 37-47",
+      "Mean Corpuscular Haemoglobin 26.2* pg 27-32",
+      "Erythrocyte Sedimentation Rate 65* mm/hr 0-20"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 7,
+      "llm_only": 5,
+      "both": 4
+    }
+  }
+}

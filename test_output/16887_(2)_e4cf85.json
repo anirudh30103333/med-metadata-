@@ -1,0 +1,131 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "16887_(2)_e4cf85",
+      "generatedAt": "2026-06-05T22:54:16.624420"
+    },
+    "PatientDemographics": {
+      "PatientName": "Mrs.JAYALAKSHMI",
+      "Age": {
+        "value": 78,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "27-Nov-2025 01:54 PM"
+    },
+    "BloodTests": {
+      "CBC": {
+        "WBC": {
+          "value": 8.3,
+          "unit": "x10^3/uL",
+          "ref_range": [
+            4.5,
+            11
+          ],
+          "status": "normal"
+        },
+        "RBC": {
+          "value": 3.89,
+          "unit": "mil/uL",
+          "ref_range": [
+            4,
+            6
+          ],
+          "status": "abnormal"
+        },
+        "PlateletCount": {
+          "value": 1.84,
+          "unit": "Lakhs/cmm",
+          "ref_range": [
+            150,
+            400
+          ],
+          "status": "abnormal"
+        },
+        "Neutrophils": {
+          "value": 62,
+          "unit": "%",
+          "ref_range": [
+            40,
+            70
+          ],
+          "status": "normal"
+        },
+        "Lymphocytes": {
+          "value": 33,
+          "unit": "%",
+          "ref_range": [
+            20,
+            40
+          ],
+          "status": "normal"
+        },
+        "Monocytes": {
+          "value": 1,
+          "unit": "%",
+          "ref_range": [
+            2,
+            8
+          ],
+          "status": "abnormal"
+        },
+        "Eosinophils": {
+          "value": 4,
+          "unit": "%",
+          "ref_range": [
+            1,
+            4
+          ],
+          "status": "normal"
+        },
+        "MCV": {
+          "value": 86.4,
+          "unit": "fl",
+          "ref_range": [
+            80,
+            100
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Report_No_EASY112516887_Bill_Date_27_Nov_2025_01": {
+          "value": 54,
+          "unit": "PM"
+        },
+        "Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9": {
+          "value": 18,
+          "unit": "pm"
+        },
+        "Mean_Corpuscular_Haemoglobin": {
+          "value": 30.4,
+          "unit": "%"
+        }
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Thrombocytopenia",
+        "category": "Diseases/Hematologic",
+        "codes": {
+          "mondo": "MONDO:0002049",
+          "snomed": "302215000",
+          "icd10": "D69.6",
+          "umls_cui": "C0040034"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/CBC/PlateletCount",
+            "op": "<",
+            "threshold": 150,
+            "observed": 1.84,
+            "unit": "x10^3/uL"
+          }
+        ]
+      }
+    ]
+  }
+}

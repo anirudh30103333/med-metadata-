@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="16887_(2)_e4cf85" generatedAt="2026-06-05T22:54:16.624420">
+  <PatientDemographics>
+    <PatientName dataType="text">Mrs.JAYALAKSHMI</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">78</Age>
+    <Gender dataType="text">Female</Gender>
+    <DateOfReport dataType="text">27-Nov-2025 01:54 PM</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <WBC unit="x10^3/uL" standardUnit="x10^3/uL" dataType="numeric" refLow="4.5" refHigh="11.0" status="normal">8.3</WBC>
+      <RBC unit="mil/uL" standardUnit="mil/uL" dataType="numeric" refLow="4.0" refHigh="6.0" status="abnormal">3.89</RBC>
+      <PlateletCount unit="Lakhs/cmm" standardUnit="Lakhs/cmm" dataType="numeric" refLow="150" refHigh="400" status="abnormal">1.84</PlateletCount>
+      <Neutrophils unit="%" standardUnit="%" dataType="numeric" refLow="40" refHigh="70" status="normal">62</Neutrophils>
+      <Lymphocytes unit="%" standardUnit="%" dataType="numeric" refLow="20" refHigh="40" status="normal">33</Lymphocytes>
+      <Monocytes unit="%" standardUnit="%" dataType="numeric" refLow="2" refHigh="8" status="abnormal">1</Monocytes>
+      <Eosinophils unit="%" standardUnit="%" dataType="numeric" refLow="1" refHigh="4" status="normal">4</Eosinophils>
+      <MCV unit="fl" standardUnit="fl" dataType="numeric" refLow="80" refHigh="100" status="normal">86.4</MCV>
+    </CBC>
+    <Extensions>
+      <Report_No_EASY112516887_Bill_Date_27_Nov_2025_01 unit="PM" standardUnit="PM">54</Report_No_EASY112516887_Bill_Date_27_Nov_2025_01>
+      <Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9 unit="pm" standardUnit="pm">18</Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9>
+      <Mean_Corpuscular_Haemoglobin unit="%" standardUnit="%">30.4</Mean_Corpuscular_Haemoglobin>
+    </Extensions>
+  </BloodTests>
+  <Conditions>
+    <Condition name="Thrombocytopenia" mondo="MONDO:0002049" snomed="302215000" icd10="D69.6" umls_cui="C0040034" category="Diseases/Hematologic" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/CBC/PlateletCount" op="&lt;" threshold="150" observed="1.84" unit="x10^3/uL"/>
+    </Condition>
+  </Conditions>
+</MedicalReport>

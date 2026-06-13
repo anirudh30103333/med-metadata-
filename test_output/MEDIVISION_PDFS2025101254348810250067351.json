@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "MEDIVISION_PDFS2025101254348810250067351",
-      "generatedAt": "2026-05-16T14:26:35.250179"
+      "generatedAt": "2026-06-05T22:54:16.731949"
     },
     "PatientDemographics": {
       "PatientID": 10250067351,
@@ -98,6 +98,65 @@
         },
         "LDL_HDL_Ratio": 3.45
       }
-    }
+    },
+    "Conditions": [
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">",
+            "threshold": 100,
+            "observed": 120,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_TG",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 159.68,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypertriglyceridemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005441",
+          "snomed": "302870006",
+          "icd10": "E78.1",
+          "umls_cui": "C0020557"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 159.68,
+            "unit": "mg/dL"
+          }
+        ]
+      }
+    ]
   }
 }

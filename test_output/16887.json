@@ -1,0 +1,78 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "16887",
+      "generatedAt": "2026-06-05T22:54:16.525564"
+    },
+    "PatientDemographics": {
+      "PatientName": "Mrs.JAYALAKSHMI",
+      "Age": {
+        "value": 78,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "27-Nov-2025 01:54 PM"
+    },
+    "BloodTests": {
+      "RenalPanel": {
+        "UricAcid": {
+          "value": 3.4,
+          "unit": "mg/dl",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "normal"
+        }
+      },
+      "DiabetesPanel": {
+        "FastingGlucose": {
+          "value": 81,
+          "unit": "mg/dl",
+          "ref_range": [
+            70,
+            100
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Report_No_EASY112516887_Bill_Date_27_Nov_2025_01": {
+          "value": 54,
+          "unit": "PM"
+        },
+        "Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9": {
+          "value": 20,
+          "unit": "pm"
+        },
+        "Post_Prandial_Blood_Sugar": {
+          "value": 134,
+          "unit": "mg/dl"
+        },
+        "Glycosylated_Haemoglobin": {
+          "value": 4.96,
+          "unit": "%"
+        },
+        "Immunofluorescence_method": {
+          "value": 8.1,
+          "unit": "%"
+        },
+        "Mean_Blood_Glucose": {
+          "value": 95,
+          "unit": "mg/dl"
+        },
+        "Blood_Urea": {
+          "value": 21.8,
+          "unit": "mg/dl"
+        },
+        "Creatinine_Serum": {
+          "value": 0.67,
+          "unit": "mg/dl"
+        }
+      }
+    }
+  }
+}

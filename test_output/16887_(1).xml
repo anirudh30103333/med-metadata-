@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="16887_(1)" generatedAt="2026-06-05T22:54:16.541897">
+  <PatientDemographics>
+    <PatientName dataType="text">Mrs.JAYALAKSHMI</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">78</Age>
+    <Gender dataType="text">Female</Gender>
+    <DateOfReport dataType="text">27-Nov-2025 01:54 PM</DateOfReport>
+  </PatientDemographics>
+  <UrineTests>
+    <Urinalysis>
+      <UrineLeukocytes dataType="text">4</UrineLeukocytes>
+    </Urinalysis>
+  </UrineTests>
+  <BloodTests>
+    <Extensions>
+      <Report_No_EASY112516887_Bill_Date_27_Nov_2025_01 unit="PM" standardUnit="PM">54</Report_No_EASY112516887_Bill_Date_27_Nov_2025_01>
+      <Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9 unit="pm" standardUnit="pm">19</Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9>
+      <SP_Gravity>1.02</SP_Gravity>
+      <Epithelial_cells>8</Epithelial_cells>
+    </Extensions>
+  </BloodTests>
+</MedicalReport>

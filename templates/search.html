@@ -54,7 +54,12 @@
     <tr><th>Patient</th><th>Age/Gender</th><th>Term</th><th>Value</th><th>Unit</th><th>Report</th></tr>
     {% for r in results %}
     <tr>
-      <td><strong>{{ r.patient_name or 'Unknown' }}</strong></td>
+      <td>
+        <strong>{{ r.patient_name or 'Unknown' }}</strong>
+        {% if anonymize_mode %}
+        <span class="pill good" style="font-weight: normal; margin-left: 4px;">Anon</span>
+        {% endif %}
+      </td>
       <td>{{ r.patient_age or '—' }} / {{ r.patient_gender or '—' }}</td>
       <td>{{ r.term_name }}</td>
       <td><strong>{{ r.numeric_value if r.numeric_value is not none else (r.text_value or '—') }}</strong></td>

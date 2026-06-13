@@ -1,0 +1,117 @@
+{
+  "patient_info": {
+    "name": "MRS.JAYALAKSHMI",
+    "age": 78,
+    "gender": "Female",
+    "date": "27-Nov-2025 01:54 PM"
+  },
+  "blood_tests": {
+    "Report No : EASY112516887 Bill Date : 27-Nov-2025 01": {
+      "value": 54,
+      "unit": "PM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Refered By : Dr. KAMALINI VENKAT Rep Date : 27-Nov-2025 9": {
+      "value": 20,
+      "unit": "pm",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Fasting Blood Sugar": {
+      "value": 81,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Post Prandial Blood Sugar": {
+      "value": 134,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Glycosylated Haemoglobin": {
+      "value": 4.96,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Immunofluorescence method": {
+      "value": 8.1,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Mean Blood Glucose": {
+      "value": 95,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Blood Urea": {
+      "value": 21.8,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Creatinine - Serum": {
+      "value": 0.67,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Uric Acid": {
+      "value": 3.4,
+      "unit": "mg/dl",
+      "source": "both",
+      "ontology_mapped": true
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 675,
+    "line_count": 17,
+    "candidate_lines": 13,
+    "matched_lines": 10,
+    "rejected": {
+      "header_keyword": 0,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 0,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 7
+    },
+    "patterns_used": [
+      1,
+      1,
+      4,
+      4,
+      7,
+      7,
+      6,
+      4,
+      4,
+      4
+    ],
+    "sample_rejections": [
+      "Name : Mrs.JAYALAKSHMI Age / Sex : 78Years / Female",
+      "6.1 - 7.0 % GOOD CONTROL",
+      "(HbA1c) 7.1 - 8 .0 % FAIR CONTROL"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 3,
+      "llm_only": 0,
+      "both": 7
+    }
+  }
+}

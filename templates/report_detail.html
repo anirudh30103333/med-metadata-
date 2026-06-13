@@ -14,7 +14,18 @@
   .panel { display: none; }
   .panel.active { display: block; }
   .tree-container { overflow: auto; max-height: 700px; background: #fafbfd;
-                    border-radius: 6px; padding: 10px; }
+                    border-radius: 6px; padding: 10px; position: relative; }
+  .tree-container.fullscreen { position: fixed; inset: 0; z-index: 9999;
+                               max-height: none; max-width: none; border-radius: 0;
+                               padding: 40px; background: white; }
+  .tree-fs-btn { padding: 6px 12px; border: 1px solid var(--accent);
+                 background: white; color: var(--accent-dark); border-radius: 5px;
+                 cursor: pointer; font-size: 13px; font-family: inherit;
+                 font-weight: 600; }
+  .tree-fs-btn:hover { background: var(--accent); color: white; }
+  .tree-container.fullscreen .tree-fs-btn { position: fixed; top: 16px; right: 20px;
+                                            z-index: 10000; padding: 8px 16px;
+                                            background: var(--accent); color: white; }
   iframe.final { width: 100%; min-height: 800px; border: 1px solid #e0e0e0;
                  border-radius: 6px; background: white; }
 </style>
@@ -153,9 +164,13 @@
   </div>
 
   <div class="panel" id="panel-tree">
-    <h3 style="margin-top:0">DOM tree (strict subtree of the ontology)</h3>
+    <h3 style="margin-top:0;display:flex;justify-content:space-between;align-items:center">
+      <span>DOM tree (strict subtree of the ontology)</span>
+      <button type="button" class="tree-fs-btn" onclick="toggleTreeFullscreen(this)">⛶ Fullscreen</button>
+    </h3>
     <p class="muted">Every non-leaf node is an ontology-defined ancestor. Red-bordered nodes are the Conditions post-pass. Red fills are abnormal values, green are in-range. <strong>Invariant:</strong> extensions only at leaves.</p>
-    <div class="tree-container">
+    <div class="tree-container" id="tree-container">
+      <button type="button" class="tree-fs-btn" style="display:none" onclick="toggleTreeFullscreen(this)">✕ Exit fullscreen</button>
       {{ tree_svg|safe }}
     </div>
   </div>
@@ -209,6 +224,31 @@ document.querySelectorAll('.tab').forEach(function(btn) {
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
   });
+});
+
+function toggleTreeFullscreen() {
+  var container = document.getElementById('tree-container');
+  var headerBtn = document.querySelector('#panel-tree h3 .tree-fs-btn');
+  var exitBtn   = container.querySelector('.tree-fs-btn');
+  var isFull    = container.classList.toggle('fullscreen');
+  if (isFull) {
+    headerBtn.style.display = 'none';
+    exitBtn.style.display   = 'inline-block';
+    document.body.style.overflow = 'hidden';
+  } else {
+    headerBtn.style.display = 'inline-block';
+    exitBtn.style.display   = 'none';
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var container = document.getElementById('tree-container');
+    if (container && container.classList.contains('fullscreen')) {
+      toggleTreeFullscreen();
+    }
+  }
 });
 </script>
 

@@ -13,7 +13,12 @@
     <div class="card" style="transition:transform 0.1s;cursor:pointer" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
       <div style="display:flex;justify-content:space-between;align-items:start">
         <div>
-          <h3 style="margin:0 0 4px 0">{{ r.patient_name or 'Unknown' }}</h3>
+          <h3 style="margin:0 0 4px 0">
+            {{ r.patient_name or 'Unknown' }}
+            {% if anonymize_mode %}
+            <span class="pill good" style="font-weight: normal; margin-left: 4px;">Anon</span>
+            {% endif %}
+          </h3>
           <div class="muted">{{ r.report_id }}</div>
         </div>
         <span class="pill {{ 'warn' if r.report_type == 'radiology' else 'good' }}">{{ r.report_type }}</span>

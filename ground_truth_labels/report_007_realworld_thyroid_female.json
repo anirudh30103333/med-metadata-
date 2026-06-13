@@ -1,0 +1,111 @@
+{
+  "patient_info": {
+    "age": 38,
+    "date": "18-Jan-2025",
+    "name": "Mrs. Kavitha Reddy",
+    "gender": "Female"
+  },
+  "blood_tests": {
+    "Cunningham Road, Bengaluru -": {
+      "value": 560,
+      "unit": ""
+    },
+    "Serum TSH": {
+      "value": 9.82,
+      "unit": "\u00b5IU/mL"
+    },
+    "Serum T3 (Total)": {
+      "value": 68,
+      "unit": "ng/dL"
+    },
+    "Serum T4 (Total)": {
+      "value": 4.8,
+      "unit": "\u00b5g/dL"
+    },
+    "Free T3 (FT3)": {
+      "value": 2.1,
+      "unit": "pg/mL"
+    },
+    "Free T4 (FT4)": {
+      "value": 0.62,
+      "unit": "ng/dL"
+    },
+    "Haemoglobin (Hb)": {
+      "value": 11.2,
+      "unit": "g/dL"
+    },
+    "PCV / Haematocrit": {
+      "value": 35.1,
+      "unit": ""
+    },
+    "WBC (TLC)                   7,400       /cumm": {
+      "value": 4000,
+      "unit": ""
+    },
+    "RBC Count": {
+      "value": 4,
+      "unit": "mill/cumm"
+    },
+    "Platelet Count              2,30,000    /cumm": {
+      "value": 150000,
+      "unit": ""
+    },
+    "Neutrophils": {
+      "value": 58,
+      "unit": "%"
+    },
+    "Lymphocytes": {
+      "value": 34,
+      "unit": "%"
+    },
+    "Monocytes": {
+      "value": 4,
+      "unit": "%"
+    },
+    "Eosinophils": {
+      "value": 3,
+      "unit": "%"
+    },
+    "Basophils": {
+      "value": 1,
+      "unit": "%"
+    },
+    "MCV": {
+      "value": 87.8,
+      "unit": "fL"
+    },
+    "MCH": {
+      "value": 28,
+      "unit": "pg"
+    },
+    "MCHC": {
+      "value": 31.9,
+      "unit": "g/dL"
+    },
+    "ESR (1 Hr)": {
+      "value": 28,
+      "unit": "mm"
+    },
+    "Total Cholesterol": {
+      "value": 196,
+      "unit": "mg/dL"
+    },
+    "LDL Cholesterol": {
+      "value": 118,
+      "unit": "mg/dL"
+    },
+    "HDL Cholesterol": {
+      "value": 44,
+      "unit": "mg/dL"
+    },
+    "Serum Triglycerides": {
+      "value": 170,
+      "unit": "mg/dL"
+    },
+    "VLDL": {
+      "value": 34,
+      "unit": "mg/dL"
+    }
+  },
+  "radiology": {}
+}

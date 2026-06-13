@@ -1,0 +1,71 @@
+{% extends "registry/_base_registry.html" %}
+{% block title %}Search Results · OpenMDR Registry{% endblock %}
+{% block body %}
+
+<div class="card" style="margin-bottom: 20px;">
+  <p style="margin-top:0; color: var(--muted); font-size: 14px;">Search by term, or use conditions like <strong>Hemoglobin &lt; 13</strong> or <strong>Cholesterol &gt; 150</strong></p>
+  <form action="/search" method="get">
+    <div style="display:flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" name="q" value="{{ q_raw or q.term or '' }}" placeholder="Search (e.g. 'Glucose > 100')" style="flex:1; padding:12px; font-size:16px; border:1px solid #ccc; border-radius:4px; outline:none;">
+      <button type="submit" style="padding:12px 24px; background:var(--accent); color:white; border:none; border-radius:4px; cursor:pointer; font-weight:bold; font-size:16px;">Search</button>
+    </div>
+    
+    <details>
+      <summary style="cursor: pointer; color: var(--accent); font-size: 14px; font-weight: bold; margin-bottom: 10px;">Advanced Filters</summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px; margin-top: 10px; padding: 15px; background: #f9fafb; border-radius: 4px; border: 1px solid #eee;">
+        <div>
+          <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">Gender</label>
+          <select name="gender" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;outline:none;">
+            <option value="">Any</option>
+            <option value="Male" {{ 'selected' if q.gender == 'Male' else '' }}>Male</option>
+            <option value="Female" {{ 'selected' if q.gender == 'Female' else '' }}>Female</option>
+          </select>
+        </div>
+      </div>
+    </details>
+  </form>
+</div>
+
+{% if submitted %}
+<div class="card">
+  <h3 style="margin-top:0; display: flex; align-items: center; justify-content: space-between;">
+    <span>Search Results</span>
+    <span class="pill good">{{ results|length }} match{{ 'es' if results|length != 1 else '' }}</span>
+  </h3>
+  
+  {% if results %}
+  <table>
+    <tr>
+      <th>Patient</th>
+      <th>Age / Gender</th>
+      <th>Parameter Matched</th>
+      <th>Value</th>
+      <th>Unit</th>
+      <th>Action</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+      <td><strong>{{ r.patient_name or 'Unknown' }}</strong></td>
+      <td>{{ r.patient_age or '—' }} / {{ r.patient_gender or '—' }}</td>
+      <td>{{ r.term_name }}</td>
+      <td>
+        <strong style="color: var(--accent-dark);">
+          {{ r.numeric_value if r.numeric_value is not none else (r.text_value or '—') }}
+        </strong>
+      </td>
+      <td>{{ r.unit or '' }}</td>
+      <td>
+        <a href="/report/{{ r.report_id }}" class="pill" style="background: var(--accent); color: white; text-decoration: none;">View Report &rarr;</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div style="text-align: center; padding: 40px;">
+    <p class="muted" style="font-size: 16px;">No records matched your search criteria.</p>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

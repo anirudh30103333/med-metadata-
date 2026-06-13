@@ -1,0 +1,435 @@
+# OpenMDR Medical Metadata Pipeline — Complete Project Walkthrough
+
+A single-source learning document covering what was built, why, how each piece works, and how the pieces fit together. Send this to NotebookLM as a Markdown source.
+
+---
+
+## 1. The problem being solved
+
+Diagnostic laboratories and hospitals produce unstructured text reports. The same measurement appears under many surface names — "Hb", "HGB", "Haemoglobin" all mean the same haematology value but a naive database treats them as three different fields. Reference ranges shift with age and gender. Reports interleave method annotations ("CHOD-POD", "Cholesterol Esterase"), marketing footnotes ("Hard copies delivered within 24 hours"), wrapped test names, and multi-page headers — none of which a clinician's downstream query should ever see.
+
+The goal of the project is an end-to-end **OpenMDR Medical Metadata Pipeline** that:
+1. Accepts unstructured clinician uploads in **plain text, PDF or DOCX**.
+2. **Extracts** patient demographics, lab values, and radiology impressions.
+3. **Standardises** every extracted term against an internal medical ontology that mirrors SNOMED CT and LOINC.
+4. **Serialises** each report into an XML *and* a JSON Document Object Model that is guaranteed to be a strict subtree of the ontology.
+5. **Infers coded clinical conditions** from the standardised observations and emits them with Mondo, SNOMED CT, ICD-10 and UMLS Concept Unique Identifiers plus the laboratory evidence that triggered each one.
+6. **Persists** records in a self-contained Flask + SQLite registry and also mirrors them into the canonical OpenMDR Node.js + MongoDB + Elasticsearch reference stack.
+7. **Masks personally identifiable information at retrieval time** so the stored record stays clinically faithful but every public-facing surface can be served without exposing identity.
+
+The whole thing runs on commodity hardware — a single laptop — and is offline-capable. That deployment posture is the differentiator: enterprise registries assume cloud, this one targets remote diagnostic centres.
+
+---
+
+## 2. The seven-stage architecture
+
+```
+Document Ingestion ─► Inference & Extraction ─► Medical Ontology ─► DOM Generator
+                                                                         │
+                                                                         ▼
+                                                                   Conditions Linker
+                                                                         │
+                                                                         ▼
+                          Anonymisation (retrieval-time) ◄────── OpenMDR Server
+```
+
+Each stage owns one transformation and communicates with the next via a stable in-memory contract. The ontology is the single source of truth for canonical names and units, so no other module is allowed to invent field names. The DOM Generator sits *downstream* of the ontology rather than alongside the extractor, which is what makes every stored record ontology-compliant by construction.
+
+---
+
+## 3. The five objectives (OB1–OB5)
+
+| OB | Statement | Method | Key files |
+|---|---|---|---|
+| **OB1** Extraction Module | Develop an inference pipeline that extracts demographics, lab values and radiology findings from unstructured medical reports. | Regex-based pattern matching combined with prompt-engineered LLM inference. | `inference_pipeline.py`, `finetune_llama_8bit_lora.py` |
+| **OB2** Ontology & DOM Generation | Design a structured medical ontology for standardising data and generate schema-compliant XML/JSON. | Curated ontology with alias mapping and demographic-aware ranges; deterministic DOM. | `medical_ontology.py`, `dom_generator.py` |
+| **OB3** Storage & API | RESTful OpenMDR-compliant storage and retrieval. | Flask REST API with SQLite. | `openmdr_server.py` |
+| **OB4** Clinical Inference | Detect abnormal values and infer clinically relevant conditions. | Threshold rules over ontology-mapped data. | `medical_conditions.py`, `condition_linker.py` |
+| **OB5** System Testing & Evaluation | Evaluate accuracy, robustness and performance. | Functional, edge-case, accuracy and performance tests. | `test_*.py`, `sample_reports/` |
+
+Anonymisation (`anonymizer.py`) and the native OpenMDR bridge (`openmdr_bridge.py`) are architectural features that support OB3, not separate numbered objectives.
+
+---
+
+## 4. Module-by-module walkthrough
+
+### `inference_pipeline.py` — the brains of OB1
+
+This file is the first and most failure-prone stage because it alone touches raw, unstructured text. It is built as a **hybrid** of two extractors:
+
+**The deterministic heuristic extractor** is a multi-pattern regex pipeline that runs in roughly a second. The cascade tries seven patterns in priority order, accepting the first that matches:
+
+1. Colon-delimited with unit — `Cholesterol Total : 196.5 mg/dL`
+2. Colon-delimited ratio — `A : G Ratio : 1.25`
+3. Whitespace-aligned columns — `Hemoglobin    12.8    g/dL`
+4. Single-space with reference-range tail — `Beta 1 globulin 0.47 g/dL 0.14-0.40`
+5. Tab-separated — `Hemoglobin\t12.8\tg/dL`
+6. Single-space without a range — `Albumin 4.06 g/dL`
+7. Ratio rows (name contains "Ratio" or "/") — `BUN/Creatinine Ratio 18.5`
+8. An ultra-permissive **Pattern 8 fallback** that catches anything else and validates the match *structurally*: the value must parse, must not look like a date or phone number, the name must have ≥3 letters, the unit must start with a letter or `%`/`µ`/`μ`, and the first word of the name must not be a metadata keyword like `Page` or `Date`.
+
+Before the cascade runs, two pre-passes clean the text:
+
+- **`_assemble_logical_rows`** joins a test-name line printed alone to the value line that follows it, skipping intervening method-description lines (e.g. `Method: CHOD-POD`).
+- **`_is_noise_line`** classifies a line as marketing/logistics ("available in N cities", "hard copies delivered", URLs, "scan the QR") or as a standalone assay method with no value of its own ("Glucose Oxidase Peroxidase") and drops it.
+
+Demographics are extracted via a wider set of patterns. A name can be labelled (`Patient Name: X`), title-prefixed (`Mr. X`), or unlabelled and *anchored on a trailing field* — the form `<NAME> Reported On <date>` is detected even though there is no "Name:" label.
+
+Every run returns an `_extraction_diagnostics` dictionary alongside the data: candidate-line count, matched-line count, rejection reasons by category, and a sample of unmatched lines. This is what the dashboard surfaces when extraction underperforms on an unfamiliar PDF — failures are visible rather than silent.
+
+**The fine-tuned LLM extractor** uses the base **Llama-3.2-3B-Instruct** loaded in 8-bit. The shipped LoRA adapter at `./llama3-medical-lora/` was an early experiment fine-tuned on the wrong dataset (its training labels carry an always-empty `extracted_terms` field), so the upload path now uses the *base* model via `load_base_model()` and never loads the adapter. The model is prompted with a careful system prompt that includes the exact JSON schema, explicit rules to ignore method names, ref ranges, marketing text and headers, and one few-shot example that shows the system handling a method line and an unlabelled `Reported On` name correctly.
+
+Long reports are split into overlapping chunks by `_chunk_text()` (target ≈ 3500 characters, overlap ≈ 600). Each chunk is generated independently with greedy decoding (`do_sample=False`) and the per-chunk JSON objects are merged. `_parse_json_object` does defensive parsing: it strips markdown fences, removes trailing commas, and most importantly **repairs missing closing braces** — small instruct models commonly emit end-of-text one structural token early, producing `{...}}` when `{...}}}` was needed.
+
+The two extractors are merged by **`_reconcile_extractions`**. For every test it keeps both extractors' info dicts, then for the final entry it prefers the heuristic's value (verbatim from the text) and chooses whichever unit passes a real-unit check — the LLM occasionally drops a reference range into the unit field, which is rejected. Each emitted test carries a `source` tag (`heuristic` / `llm` / `both`) and an `ontology_mapped` flag so the dashboard can show provenance.
+
+`extract_metadata(text, use_llm=...)` is the public API. `use_llm=False` runs the heuristic only (the default for the test suite and the synchronous upload step), `use_llm="hybrid"` runs both and reconciles (the default for the background LLM enhancement), and `use_llm=True` runs the LLM alone.
+
+### `medical_ontology.py` — the semantic backbone of OB2
+
+A nested Python dictionary that deliberately mirrors the structure of SNOMED CT and LOINC without hosting them directly. There are **89 leaf concepts** spread across four top-level branches:
+
+| Branch | Panels | Leaf count |
+|---|---|---|
+| PatientDemographics | (5 demographic fields) | 5 |
+| BloodTests | CBC, Lipid, Thyroid, Renal, Liver, Diabetes, SerumProteins, LipidRatios, VitaminsHormones, CRP | 60 |
+| UrineTests | Urinalysis | 12 |
+| RadiologyTests | XRay, CT, MRI, ECG, DEXA, Ultrasound | 12 |
+
+Every leaf carries a canonical name, a list of accepted aliases (over a hundred entries in `ALIAS_MAP`), an expected unit, a data type and a reference range. Reference ranges can be flat tuples (`(low, high)` with `None` meaning unbounded on that side) or **demographic-conditional dictionaries** keyed on `male`/`female` — Testosterone is the obvious example. Each numeric leaf also carries a LOINC code, and each radiology modality carries a SNOMED procedure code.
+
+`resolve_alias("hb")`, `resolve_alias("HGB")`, `resolve_alias("haemoglobin")` all return `("MedicalReport", "BloodTests", "CBC", "Hemoglobin")` — the canonical ontology path. The DOM generator uses this to collapse surface variants onto one ontology node.
+
+`prune_ontology(found_terms)` returns a nested-dict copy of `ONTOLOGY_TREE` that contains exactly the ancestors and leaves of the supplied paths and nothing else. This is the data that the DOM generator materialises into XML.
+
+### `dom_generator.py` — the schema-by-construction serialiser
+
+A purely algorithmic component with no heuristic or inferential logic of its own. It accepts the flat dictionary produced by the extractor, maps each entry to an ontology path via `map_to_ontology`, and builds an XML tree under the root element `<MedicalReport>` (namespace `http://openmdr.org/medical/metadata`).
+
+The build is done in four explicit phases (the "4th-meeting algorithm"):
+
+- **Phase A — Locate + collect.** Partition mapped data into *resolved* paths (terms that the ontology recognises) and *extensions* (terms routed to a per-branch `<Extensions>` sentinel by `map_to_ontology` because they had no ontology match).
+- **Phase B — Prune.** Call `prune_ontology(resolved_paths)` to get the smallest ontology subtree that covers every resolved term.
+- **Phase C — Materialize.** Recursively walk the pruned subtree and create matching XML elements; at each leaf, attach the value, unit, reference range, and `status` attribute (`NORMAL` / `ABNORMAL` / `LOW` / `HIGH` / `CRITICAL`).
+- **Phase D — Extensions at the bottom.** Any unmapped term is attached as a child of the relevant branch's `<Extensions>` element. The mentor's rule is *additional only at the bottom*: an extension never appears above leaf level. This guarantees the DOM is a **strict subtree of the diagnostic ontology** plus optional leaf-level extensions.
+
+The same in-memory tree is serialised to JSON via `dom_to_dict` so the two representations are guaranteed to carry identical information. The dual emission is what lets the registry serve interoperable XML to hospital systems and JSON to modern web clients without re-extracting.
+
+### `medical_conditions.py` — the proposal-stage conditions ontology
+
+A second, parallel ontology that owns *clinical inference semantics* — the rules under which an observation pattern is named a condition. There are roughly twenty-six entries spanning eight clinical categories (endocrine, immunological, cardiovascular, haematologic, renal, hepatic, inflammatory, respiratory).
+
+Each entry carries:
+
+- a Monarch Disease Ontology identifier (`mondo: "MONDO:0005148"` for Diabetes Mellitus Type 2),
+- a SNOMED CT concept code,
+- an ICD-10 code,
+- a UMLS Concept Unique Identifier,
+- an `interprets` list naming the diagnostic-ontology paths the condition reads from,
+- one or more `diagnostic_rules` expressed as `{path, op, value, unit}` tuples (operators are `>`, `>=`, `<`, `<=`, `==`),
+- a `detection` mode — `threshold` for numeric inference, `text_classifier` for radiology-text conditions (Pneumonia, TB, etc.) that the linker currently skips because they need an NLP pass that's out of v0.1 scope.
+
+The separation between the diagnostic ontology and the conditions ontology is deliberate. Observation semantics rarely change. Inference semantics change with every triage-criteria update. By isolating them, the team can swap or expand conditions without touching the extractor, the DOM generator or the registry.
+
+### `condition_linker.py` — OB4 in 150 lines
+
+This file is the bridge between *what was extracted* and *what those values mean*. It runs as a strict additive post-pass after the DOM has been built. The original diagnostic subtree is never modified — only a sibling `<Conditions>` branch is attached.
+
+**`_collect_numeric_leaves(dom_root)`** does a depth-first walk and returns `{ontology_path_tuple: float_value}` for every numeric leaf. A non-numeric leaf (a radiology narrative, a name) is skipped silently.
+
+**`evaluate_conditions(dom_root)`** iterates over every `threshold` condition in `CONDITION_ONTOLOGY` and evaluates its rules against the collected values. Rules are ANDed within a condition. If any rule's leaf is missing or any comparison fails, the condition does not fire. If all rules pass, a match is recorded together with the (rule, observed_value) evidence pairs.
+
+**`attach_conditions(dom_root, matches)`** materialises those matches as XML under the root. Each `<Condition>` carries the four code attributes and one `<Evidence>` child per rule that fired — each Evidence records the exact leaf path, comparison operator, threshold, observed value and unit. The output is fully retraceable: a clinician viewing a fired Hyperglobulinaemia condition can see immediately that Beta1 globulin at 0.47 g/dL exceeded the 0.40 g/dL upper bound.
+
+`if __name__ == "__main__":` at the bottom is a smoke test that synthesises an abnormal-HbA1c patient and prints the firing conditions plus the full XML — a 30-second sanity check.
+
+### `openmdr_server.py` — OB3, the Flask registry + dashboard
+
+Two roles in one file: a REST API and a server-rendered dashboard.
+
+**The REST API** follows OpenMDR naming conventions. The thirteen public endpoints are:
+
+- `POST /api/create/metadata` — ingest XML or JSON,
+- `GET /api/metadata` — list,
+- `GET /api/metadata/<id>` — read one (with `/xml`, `/json` and `/values` variants),
+- `DELETE /api/metadata/<id>` — remove,
+- `GET /api/search` (structured), `/api/search/path` (ontology-prefix), `/api/search/text` (full-text),
+- `GET /api/abnormals`, `/api/terms`, `/api/summary`.
+
+The database is **SQLite** with two tables:
+
+- `metadata_records` stores the full XML and JSON serialisations alongside denormalised demographic columns for fast filtering.
+- `metadata_values` stores one row per ontology leaf (path, term, numeric value, text value, unit) so the search and abnormal-detection endpoints don't have to re-parse XML on every request.
+
+Inserts are transactional, indexes are explicit, and the schema initialises on server startup with `init_db()`.
+
+**The dashboard** is Jinja2-rendered and offline-capable. The top navigation has five tabs — Overview, Reports, Ontology, Search, Anonymise — and every page extends `templates/_base.html`. The per-report drilldown at `/dashboard/reports/<report_id>` exposes the record at every stage:
+
+1. **Raw** — the plain-text input from `sample_reports/<id>.txt`.
+2. **Extracted JSON** — the intermediate `extracted` dictionary, with a yellow warning block when `_extraction_diagnostics` shows the extractor produced empty output despite candidate lines.
+3. **DOM Tree** — a Scalable Vector Graphics tree visualisation produced by `dom_visualizer.render_svg`.
+4. **Conditions** — a tabular view of the inferred conditions with their codes and evidence rows.
+5. **Final** — the polished per-report HTML.
+
+**The upload route** is where the LLM auto-runs in the background. The handler ingests the file (text, PDF via `pdfplumber`, DOCX via `python-docx`), runs the *fast heuristic* extractor synchronously so the response comes back in ~6 seconds, stores an instant record and redirects to the live report page. Before redirecting it sets `_enhance_status[report_id] = "running"` and spawns a daemon thread that runs the full hybrid extraction (`extract_metadata(text, use_llm="hybrid")`), rebuilds the DOM and conditions, and replaces the record. A `_llm_lock` serialises GPU access so two quick uploads don't race for the model. The report-detail template shows a self-refreshing banner: blue *"LLM extraction is running automatically…"* while the thread runs, green *"LLM extraction complete"* when it's done, red on failure. The page auto-refreshes every 15 seconds via `<meta http-equiv="refresh">`.
+
+### `anonymizer.py` — retrieval-time PII masking
+
+A small module (about a hundred lines) that exposes three entry points:
+
+- `anonymize_dom(dom_root, id_salt)` — rewrites a deep copy of the in-memory DOM, replacing `<PatientName>` with `[REDACTED]` and `<PatientID>` with `ANON-<hash8>` where `hash8` is the first eight hex characters of a SHA-256 digest of the original identifier plus an optional salt. The salt makes anonymisation deterministic — the same patient anonymises to the same token across reports — without ever exposing the identifier.
+- `anonymize_record(rec, id_salt)` — applies the same mask to flat row dictionaries returned by `read_record`.
+- `anonymize_results(rows, id_salt)` — applies it across a list.
+
+Free-text PII (mobile numbers, telephone numbers, email addresses, postal addresses, pin codes) is matched and stripped by a single regular-expression pass before the masked DOM is returned.
+
+The defining property is **archival fidelity**: anonymisation is never destructive, never persisted, never coupled to the extractor or the ontology. The stored record stays raw; the public surfaces (REST, dashboard, AngularJS UI) honour an `Anonymize: true` query parameter to mask at retrieval. The dashboard's `/dashboard/anonymize/<report_id>` route shows the same record twice side-by-side, raw on the left and masked on the right, as a visible end-to-end proof that the layer never disturbs clinical content.
+
+### `openmdr_bridge.py` — the native-stack mirror
+
+A standard-library-only Python module (just `urllib.request` and `json`) that maps each SQLite record into the OpenMDR blood-report JSON format and POSTs it to the canonical Node.js Storage Service at `http://localhost:3032/api/store/data`. On success the Storage Service writes the record to MongoDB collection `MDR.bloodreports` and a flat-file mirror under `OpenMDRServer/.../Storage Service/file/`. After every successful push the bridge invokes the Search Service's reindex script so the AngularJS registry's full-text search box returns the newly inserted records.
+
+The bridge is invoked automatically by the `--demo` flag of `main.py`, and manually with `python openmdr_bridge.py` (pushes everything) or `python openmdr_bridge.py <report_id>` (pushes one). It adds no new Python dependencies and degrades gracefully if the Node services are not running — uploads still succeed in the Python registry.
+
+### `dom_visualizer.py` — the offline tidy-tree renderer
+
+A pure-Python Reingold–Tilford tidy-tree implementation that emits self-contained SVG with no external rendering dependency, no Graphviz binary, and no CDN. Leaf y-positions are assigned sequentially in a first pass; internal-node y-coordinates are set to the midpoint of their children's y-coordinates in a second pass; depth maps linearly to x-coordinate. Node colouring follows a fixed palette — light blue for ordinary leaves, light red for abnormal, light green for normal, yellow for `<Extensions>`, red-bordered red for `<Condition>` and `<Evidence>` nodes — so the additive post-pass remains visually distinct from the diagnostic subtree.
+
+This renderer is what powers the DOM Tree tab on the dashboard. Because it ships everything inline, the dashboard renders identically with or without internet connectivity, which the project supervisor identified as a non-negotiable requirement for in-person demonstrations.
+
+### `main.py` — the command-line orchestrator
+
+Reads every `.txt` in `sample_reports/`, runs the full pipeline on each (extract → ontology → DOM → conditions → store), and prints a summary table. Flags: `--llm` to use the LLM extractor, `--anonymize` to run the demo searches against an anonymised view, `--demo` to trigger the bridge after persistence, `--validate` to run extra validation queries.
+
+### `finetune_llama_8bit_lora.py` — the LoRA fine-tuning script
+
+Wraps the base `meta-llama/Llama-3.2-3B-Instruct` model with 8-bit quantised LoRA adapters using `bitsandbytes` and `peft`. The configuration sits at the top of the file: rank 16, alpha 32, target modules `q_proj`/`k_proj`/`v_proj`/`o_proj`, dropout 0.05, max sequence length 512, three epochs, batch size 1 with gradient accumulation 16, learning rate 2e-4, cosine schedule with 5 % warm-up. Output goes to `./llama3-medical-lora/` as adapter-only weights (~50 MB).
+
+**Important honest finding.** The script's training-data preparation produced an output schema (`medical_specialty` / `description` / `extracted_terms`) that does not match the inference schema (`patient_info` / `blood_tests` / `radiology`), and the `extracted_terms` field is hardcoded to an empty list in every training sample. The model never learned lab extraction. The upload path therefore uses the **base** model rather than the shipped adapter — `load_base_model()` deliberately skips `PeftModel.from_pretrained`. A retraining pass with corrected data is documented as the right Phase 2 step.
+
+### The test suite
+
+| File | What it covers |
+|---|---|
+| `test_pipeline.py` | End-to-end pipeline on the sample corpus. |
+| `test_edge_cases.py` | Malformed inputs and boundary conditions. |
+| `test_reconstruction.py` | Ontology round-trip: extract → DOM → re-extract → compare. |
+| `test_real_world_pdfs.py` | The two reviewer PDFs (Spectrum SPE and Medivision Lipid) as fixtures, 10 assertions. |
+| `test_generic_pdf_formats.py` | 30+ synthetic row formats covering tab-separated, colon-delimited, asterisk-flags, dot-leaders, scientific-notation units, names containing blacklisted keywords, name-with-embedded-digits, plus rejection cases (page numbers, phone numbers, addresses) and demographics variants (Address sibling, multi-line, title-prefix, unlabelled Reported On). |
+| `test_human_journey.py` | End-to-end clinician workflow. |
+| `test_comprehensive.py` | Cross-record behaviour against the seven-report corpus. |
+
+The full suite reports **97 tests passing**. Sample data lives in `sample_reports/`: seven hand-written reports (CBC, lipid, thyroid, kidney, liver, radiology, real-world cardiac, real-world thyroid female) plus the two reviewer PDFs as fixtures.
+
+---
+
+## 5. Why two ontologies, not one
+
+The first design impulse is to put condition logic into the diagnostic ontology directly — every leaf knowing what disease its abnormal value implies. This is the wrong factoring because:
+
+- **Observation semantics rarely change.** "Haemoglobin is measured in g/dL" is a stable fact. The diagnostic ontology should be a long-lived asset.
+- **Inference semantics change continuously.** Threshold rules get refined every time a clinician reviews triage outcomes, and new conditions are added as the registry's scope widens. If those rules lived inside the diagnostic ontology, every refinement would force an editorial change to the canonical-name table.
+- **Different teams own different things.** The data team owns the diagnostic ontology; the clinical team owns triage rules.
+
+Separating them gives a **dual-ontology architecture** with a single typed seam — the `interprets` relationship — where condition entries name the diagnostic-ontology paths they read from. The condition linker is the executable form of that seam.
+
+---
+
+## 6. The hybrid extractor and why it exists
+
+A purely deterministic extractor is brittle on irregular layouts: it cannot tell that "BUN/Creatinine Ratio 18.5" is a single test and that "Glucose Oxidase" on a separate line is a method annotation rather than a test name. A purely generative extractor is exposed to **hallucination** — a small instruction-tuned language model fluently invents plausible-looking values when prompted on unfamiliar text, and in a clinical setting a hallucinated number is not a cosmetic defect.
+
+The hybrid design pairs the two and reconciles their outputs:
+- Where they agree (`source: both`), the value is high-confidence.
+- Where only the heuristic found a test (`source: heuristic`), the deterministic value is trusted.
+- Where only the LLM found one (`source: llm`), the value is kept but flagged for the reader.
+- The final unit is whichever of the two passes a real-unit check (digit-starting strings or reference-range fragments are rejected — the LLM occasionally drops "0 - 3.75" into a unit field).
+
+The reconciliation runs in `_reconcile_extractions` in `inference_pipeline.py`. It is what containing the hallucination risk *structurally* rather than relying on the model to behave.
+
+---
+
+## 7. The strict-subtree invariant and the Extensions branch
+
+The "4th meeting" rule is that the **DOM must be a strict subtree of the diagnostic ontology, extended only at the bottom**. Concretely:
+
+- The root is `<MedicalReport>`.
+- Every non-leaf element corresponds to an ontology branch or panel.
+- Every leaf corresponds to a canonical ontology leaf and exposes its unit, reference range and status as attributes.
+- Unknown terms are not silently dropped and are not allowed to appear as siblings of an ontology branch. They are routed to a `<Extensions>` child of the relevant branch — for example, a urinalysis finding the ontology does not yet know would appear under `BloodTests/Extensions` if it came in through the blood-tests path.
+
+This invariant is what makes ontology-driven queries stable across reports of varying provenance: every stored record advertises its own schema through its element names, and a query against `Hemoglobin` always finds the same leaf regardless of what the source report originally called it.
+
+---
+
+## 8. The two parallel registries
+
+The OpenMDR registry exists in **two parallel forms**, each addressing a different deployment reality:
+
+- The **Python registry** (`openmdr_server.py`, Flask + SQLite) prioritises portability. It runs zero-configuration on commodity hardware, supports offline demonstrations, and is the registry that the upload route writes to first.
+- The **canonical Node.js registry** under `OpenMDRServer/` is the original reference implementation: five microservices (Access Control on 3030, Create on 3031, Storage on 3032, Search on 3033, Metadata Registry UI on 8080) backed by MongoDB collections `MDR` and `ACL` and an optional Elasticsearch cluster proxied by the Search Service. The `start_services.bat` launcher brings the four required services up in separate console windows. The Search Service needs a Java Runtime Environment for Elasticsearch.
+
+Every record that lands in the Python registry is mirrored into the canonical stack by `openmdr_bridge.py` so the AngularJS user interface at `http://localhost:8080` displays the pipeline's output. The bridge is the only seam between the two — the Python side never reads back from the Node side.
+
+This dual posture is deliberate: the Python registry gives the rural-clinic deployment story, the Node registry gives the standards-aligned demo surface judges and evaluators expect to see.
+
+---
+
+## 9. The dashboard's job
+
+The dashboard's explicit purpose is to make the whole pipeline visible without leaving the browser. Every page extends `templates/_base.html` and the top navigation has five entries:
+
+- **Overview** — the architecture as an inline SVG plus aggregate corpus statistics.
+- **Reports** — a card per stored report with a thumbnail of demographics.
+- **Per-report drilldown** — the five-tab Raw / Extracted JSON / DOM Tree / Conditions / Final view described earlier.
+- **Ontology** — the diagnostic and conditions ontologies rendered as collapsible trees with the `interprets` linkage shown on hover.
+- **Search** — pre-wired with the supervisor's demonstration queries.
+- **Anonymise** — the side-by-side raw/masked split-view.
+
+Because everything is server-rendered Jinja2 and the SVG renderer is pure Python, the dashboard works identically offline.
+
+---
+
+## 10. The iteration story (this is what NotebookLM will find most interesting)
+
+The pipeline was not built in one go — it went through three substantive iterations driven by reviewer feedback. Understanding the iterations is the easiest way to understand the design choices.
+
+### v1 — the seven hand-written reports
+
+The first version targeted the seven hand-written reports in `sample_reports/`. The regex extractor was tuned to their column-aligned format. Tests passed. The DOM was clean. The pipeline looked finished.
+
+### v2 — the reviewer broke it
+
+The strict reviewer at the interim presentation uploaded two real laboratory PDFs (a Spectrum Diagnostics Serum Protein Electrophoresis report and a Medivision Lipid Profile). Both extracted only the patient name. Every lab value was silently dropped. Root cause: PyPDF2 had collapsed runs of spaces into single spaces, the regex required two or more, and the test-name character class did not include the comma needed for "Protein, Total".
+
+The fix added `pdfplumber` (which preserves column geometry by inspecting layout boxes), expanded the regex to a five-pattern cascade, widened the demographics matchers to accept "Name :" without "Patient", "Age / Gender" alongside "Age / Sex", and the Medivision-specific `Age : 55 Y(s) \Male` form. Two new ontology branches — SerumProteins and LipidRatios — and a new Hyperglobulinaemia condition were added so the freshly extracted values would map. A test module pinned both reviewer PDFs as regression fixtures.
+
+The Spectrum PDF then yielded 8/8 lab values, fired Hyperglobulinaemia (Beta1 at 0.47 exceeded the 0.40 upper bound) and cited Beta1Globulin as evidence. The Medivision PDF yielded 10/10 values. Both reviewer fixtures passed.
+
+### v2-overfit-discovered — the user deleted the test PDF
+
+A fresh, previously unseen PDF was uploaded. The Raw tab worked. The Extracted JSON tab was empty. The v2 patterns were overfit to the two reviewer formats. The user deliberately deleted the new PDF so the fix could not be tuned to it — the system had to work on *any* text-extractable English PDF without further training data.
+
+The diagnosis was that Patterns 4 and 5 required a digit-starting reference-range token at end of line, that there was no last-resort fallback pattern, that the prefix-blacklist false-rejected legitimate test names ("Liver Function Test", "C-Reactive Protein Status", "Fasting Glucose"), that the demographics terminator was a closed-list lookahead that broke on any unfamiliar sibling field, and that silent drops with no diagnostics meant the user had no way to tell *why* an extraction failed.
+
+The v2-final fix replaced all of that structurally: the prefix-blacklist became a whole-word header-keyword check; Patterns 4 and 5 lost their ref-range requirement; new tab-separated and structural-fallback patterns were added; demographics gained a generic terminator plus title-prefix and bare-`Patient:` alternates; and the `_extraction_diagnostics` dictionary was added. Verification was against twenty synthetic row formats drawn from public clinical-PDF conventions, deliberately *not* derived from the user's deleted PDF.
+
+### v3 — the 20-page PDF and the architectural insight
+
+The next test was a 20-page blood-and-urine report. The heuristic alone extracted real tests but also captured assay methods (`High_Performance_Liquid_Chromatography`), marketing footnotes (`Available_in: 6 cities`, `Hard_copies_can_be_delivered_within...`) and method-enzyme fragments (`Cholesterol_Esterase_Cholesterol`) as if they were lab tests. The patient name — printed unlabelled as `<NAME> Reported On <date>` on every page — was never found because the regex expected a "Name:" label.
+
+This was the moment the LLM became the primary engine. Two findings from a code audit shaped the approach:
+
+1. The heuristic's failure was *not* "regex is the wrong tool" — it was missing **multi-line row assembly** (a name printed alone on one line with the value on the next, separated by a method line), missing **whole-line noise classification** for marketing and standalone-method lines, and missing **bare-name demographics** anchored on the trailing field. All three were added.
+2. The shipped LoRA adapter was trained on the wrong task: `extracted_terms` was hardcoded to `[]` in every training sample, the output schema was different from the inference schema, and `max_seq_length` was 512 tokens. Loading the adapter actively biased the model toward empty extraction. The fix was to load the **base** Llama-3.2-3B-Instruct without the adapter and prompt it directly with the correct schema, ignore-rules and one few-shot example.
+
+The user then asked the architectural question: "isn't my original plan about using the LLM?" The answer was yes — and the hang the user had seen was a plumbing fault (the LLM running synchronously inside the upload request), not a reason to demote the LLM. The right fix kept the LLM as the primary engine *and* made the upload asynchronous.
+
+The current state:
+- The upload route stays fast (the heuristic completes in roughly a second) and stores an instant preview, then immediately spawns a background thread that runs the full hybrid (`extract_metadata(text, use_llm="hybrid")`) and replaces the record. The user is redirected straight to the live report page.
+- The dashboard banner shows running / done / error with auto-refresh.
+- A module-level `_llm_lock` serialises GPU access so two quick uploads don't collide on `model.generate`.
+- `_parse_json_object` repairs missing closing braces, strips fences and trailing commas.
+- Reconciliation prefers the deterministic value and a non-range unit.
+
+This is the architecture that is now in `openmdr_server.py` and `inference_pipeline.py`. The heuristic is no longer competing with the LLM — it is the instant on-screen preview so the user never stares at a blank screen, and a cross-check that catches the small model's mistakes.
+
+---
+
+## 11. The five chapters of the report (the story the supervisor reads)
+
+Chapters in `BTech_Report_OpenMDR_v5.docx`:
+
+| Chapter | What it argues |
+|---|---|
+| **1 Introduction** | Healthcare data is unstructured; standardisation is necessary; the project is a lightweight ontology-driven pipeline that runs on commodity hardware. |
+| **2 Literature Review and Problem Formulation** | Clinical extraction has moved from rules to BERT-family encoders to generative LLMs; standardisation requires LOINC / SNOMED CT for observations and Mondo / ICD-10 / UMLS for conditions; RESTful registries decouple storage from extraction. Sixteen studies appear in the critical-review table (Table 2.1) with the 9-column structure the supervisor required: S No, Authors, Year, Research Focus, Methods and Methodologies, Research Findings, Conclusions drawn by authors, Limitations of Study, Critical Appraisal by the student. Five research gaps are identified, five research questions are answered in outline, and the chapter ends with the contributions list. |
+| **3 Problem Statement** | The aim, the five objectives (OB1–OB5) in Table 3.1, the in-scope vs out-of-scope table (Table 3.2), limitations, and the file-by-objective methodology mapping. |
+| **4 System Design, Implementation and Development** | The seven-stage architecture, the hybrid extractor (with the 8-pattern cascade as Table 4.2 and the LoRA hyperparameters as Table 4.1), the medical ontology with its 89-leaf coverage (Table 4.3) and the conditions ontology with all its codes (Table 4.5), the DOM generator, the Flask registry with its REST endpoints (Table 4.6), the dashboard, the bridge, the anonymisation layer, and the implementation stack. Includes seven illustration prompts that the user feeds to Gemini Nano Banana Pro for the in-text figures. |
+| **5 Results and Discussions** | Per-category extraction success, the real-world PDF test, conditions inference, DOM round-trip reliability, server performance numbers, the anonymisation demonstration, the test-suite results, and Table 5.4 mapping each objective to measured evidence. |
+| **6 Conclusion and Future Directions** | Conclusions, research-question answers, key contributions, residual limitations, and five concrete future-work directions. |
+
+The report has **27 numbered references** in IEEE style with `[1]` being the uploaded OpenMDR paper (Gupta et al., 2019). Every reference is cited in-text in at least one chapter, distributed across the body so every chapter carries citations.
+
+---
+
+## 12. Known limitations and the honest list
+
+- **OCR is out of scope.** The system accepts PDFs but cannot ingest scanned images or photographs. Tesseract or pytesseract would be the right pre-pass.
+- **English only.** Demographic keywords and unit names are English. Indian regional vernaculars are not supported.
+- **The LoRA adapter shipped in the repo is not used.** The fine-tuning script trained on the wrong objective. The upload path uses the base Llama-3.2-3B-Instruct directly. A corrected retrain is documented as Phase 2.
+- **Elasticsearch is optional.** Without it, the AngularJS UI's full-text search box does not return hits, but storage and retrieval still work.
+- **Streaming biomarker data is not supported.** The pipeline is batch-oriented around file uploads.
+- **Radiology text-classifier conditions** (Pneumonia, COVID-19, TB, Cardiomegaly) are deliberately skipped by the linker — they need an NLP pass over radiology findings that is out of v0.1 scope.
+- **Concurrent uploads** queue on `_llm_lock` so two long uploads run serially rather than racing for the GPU.
+
+---
+
+## 13. How the pieces fit when a user uploads a PDF
+
+A walkthrough of one upload, end-to-end, in order:
+
+1. The clinician POSTs the PDF to `/dashboard/upload`.
+2. `extract_pdf_text()` runs `pdfplumber` (with PyPDF2 fallback) and strips header/footer noise via `_strip_footer_noise()`.
+3. `extract_with_regex()` runs the multi-line assembly pre-pass, drops noise lines, applies the eight-pattern cascade to every logical row, and builds an `_extraction_diagnostics` dictionary.
+4. `map_to_ontology()` walks the extracted dictionary and resolves every test name against `ALIAS_MAP` — verbatim, then after a parenthetical-stripping retry. Resolved terms get the ontology path; unresolved terms are routed to a per-branch `<Extensions>` sentinel with their value preserved.
+5. `build_dom()` partitions resolved-vs-extensions, prunes the ontology, materialises the pruned subtree into XML, and attaches the per-branch `<Extensions>` children at the bottom.
+6. `evaluate_conditions()` walks the numeric leaves and fires every threshold rule it can; `attach_conditions()` adds the `<Conditions>` sibling.
+7. `create_record()` stores the XML and JSON in `metadata_records` and the per-leaf rows in `metadata_values`.
+8. The upload route registers `_enhance_status[report_id] = "running"`, spawns `_run_enhance(report_id)` in a daemon thread, and redirects to `/dashboard/reports/<report_id>`.
+9. In the background, `_run_enhance` reads the raw text back, calls `extract_metadata(text, use_llm="hybrid")` under `_llm_lock`. This runs the heuristic *and* the chunked LLM, then `_reconcile_extractions` merges them. The DOM is rebuilt, the conditions are re-evaluated, the record is replaced via `delete_record` + `create_record`.
+10. The browser auto-refreshes every 15 seconds. When the thread sets the status to `"done"`, the next refresh shows the green completion banner and the per-test `source` tags in the Extracted JSON tab.
+11. Optionally, `openmdr_bridge.push_one(report_id)` mirrors the final record into the Node.js stack and triggers the Search Service's reindex script.
+
+That is the whole upload path. Every other dashboard route is read-only against the data this path produces.
+
+---
+
+## 14. The vocabulary you need to read the code
+
+- **Ontology leaf** — a node in the diagnostic ontology with no children, carrying type, unit, ref_range and (for numeric leaves) a LOINC code.
+- **Ontology path** — the tuple of element names from the root to a leaf, e.g. `("MedicalReport", "BloodTests", "CBC", "Hemoglobin")`.
+- **Canonical name** — the leaf's official name; aliases resolve to it.
+- **Extensions** — the bottom-level subtree where terms unknown to the ontology go, preserved verbatim.
+- **DOM** — the in-memory XML tree that mirrors the pruned ontology subtree.
+- **Diagnostic rule** — a `{path, op, value, unit}` tuple in a condition entry.
+- **Conditions** — the sibling branch under the DOM root that materialises fired conditions.
+- **Evidence** — the per-rule child of a Condition element that records exactly which leaf, operator, threshold and observed value made the condition fire.
+- **Source tag** — `heuristic` / `llm` / `both` on each test in the reconciled extraction, indicating which extractor(s) saw it.
+- **Bridge** — the Python-to-Node mirror that POSTs records to the canonical OpenMDR Storage Service.
+
+---
+
+## 15. How to run it locally in three commands
+
+```
+# 1. Start the Flask registry (the Python side, OB3).
+python openmdr_server.py --serve
+# Visit http://localhost:5000
+
+# 2. (Optional) Start the canonical Node.js stack for the AngularJS UI.
+#    Requires MongoDB at :27017 and optionally Elasticsearch at :9200.
+start_services.bat
+# Visit http://localhost:8080
+
+# 3. Run the full batch pipeline over the sample corpus.
+python main.py
+#   Add --llm to force the LLM extractor for the whole batch.
+#   Add --anonymize to run the demo searches against an anonymised view.
+#   Add --demo to additionally push every record through the bridge.
+
+# Run the test suite.
+python -m unittest test_real_world_pdfs test_generic_pdf_formats test_edge_cases test_reconstruction
+```
+
+The dashboard upload route is the easiest path: open `http://localhost:5000/dashboard/upload`, drop in any text-extractable English lab PDF, and watch the live report page do the rest.
+
+---
+
+## 16. The one-paragraph "tell me what this project is" answer
+
+The OpenMDR Medical Metadata Pipeline is a self-contained, ontology-driven system that converts unstructured clinical laboratory reports — uploaded as plain text, PDF or DOCX — into standardised, queryable, coded clinical records. A hybrid extractor pairs a multi-pattern regex pipeline with a base Llama-3.2-3B-Instruct language model, reconciles their outputs, and stores both results with provenance tags. Every extracted term is grounded against an 89-leaf diagnostic ontology that mirrors SNOMED CT and LOINC, serialised into a strict XML / JSON DOM by a purely algorithmic generator, and lifted into 26 coded clinical conditions (each carrying Mondo, SNOMED CT, ICD-10 and UMLS Concept Unique Identifiers, with the exact lab evidence that fired each one) by a deterministic post-pass. The result is persisted in a Flask-and-SQLite registry that exposes a thirteen-endpoint OpenMDR-compliant REST API and is mirrored, by a standard-library Python-to-Node bridge, into the canonical OpenMDR Node.js + MongoDB + Elasticsearch reference stack. A retrieval-time anonymisation layer masks personally identifiable information without altering the stored record, a Jinja2 dashboard renders every stage of every record as Scalable Vector Graphics trees offline-safe, and a 97-test regression suite plus a 49-test integration suite cover the system end-to-end. The pipeline runs on commodity hardware — a single laptop with an 8 GB consumer GPU — and is designed to be auditable, schema-stable, and deployable in low-resource diagnostic centres.
+
+---
+
+End of walkthrough. Paste this whole document into NotebookLM as a Markdown source — it will index the section headers and the per-file walkthroughs, and you can then ask it questions like "how does the conditions linker handle a missing leaf" or "why is the DOM a strict subtree of the ontology" and get grounded answers back.

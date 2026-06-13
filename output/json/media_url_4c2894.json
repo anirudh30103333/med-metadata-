@@ -1,0 +1,542 @@
+{
+  "patient_info": {
+    "id": "OHPJHHGA1878145",
+    "name": "Aryan Nair"
+  },
+  "blood_tests": {
+    "Vitamin D,": {
+      "value": 25,
+      "unit": "Hydroxy"
+    },
+    "Aryan Nair Report Ref. ID: BLR5993059": {
+      "value": 20,
+      "unit": "Year"
+    },
+    "Partner: - Reported : 12/01/2026 02": {
+      "value": 53,
+      "unit": "PM"
+    },
+    "Fluoride Plasma,Glucose Oxidase-": {
+      "value": 80,
+      "unit": "mg/dL"
+    },
+    "Fasting Blood Sugar Overnight Fasting": {
+      "value": 70,
+      "unit": ""
+    },
+    "High-Performance Liquid Chromatography": {
+      "value": 5.3,
+      "unit": "%"
+    },
+    "HPLC  Diabetes": {
+      "value": 6.5,
+      "unit": ""
+    },
+    "Mean Blood Glucose": {
+      "value": 105,
+      "unit": "mg/dL"
+    },
+    "Iron": {
+      "value": 107,
+      "unit": "µg/dL"
+    },
+    "Total Iron Binding Capacity  TIBC": {
+      "value": 290,
+      "unit": "µg/dL"
+    },
+    "UIBC": {
+      "value": 183,
+      "unit": "µg/dL"
+    },
+    "Transferrin Saturation": {
+      "value": 37,
+      "unit": "%"
+    },
+    "Cholesterol Esterase/Cholesterol": {
+      "value": 163,
+      "unit": "mg/dL"
+    },
+    "Triglycerides": {
+      "value": 140,
+      "unit": "mg/dL"
+    },
+    "Cholesterol": {
+      "value": 34,
+      "unit": "mg/dL"
+    },
+    "Non-HDL  Cholesterol": {
+      "value": 129,
+      "unit": "mg/dL"
+    },
+    "VLDL  Cholesterol": {
+      "value": 28,
+      "unit": "mg/dL"
+    },
+    "Lipoprotein  HDL  Ratio": {
+      "value": 4.8,
+      "unit": ""
+    },
+    "Density Lipoprotein  LDL/HDL": {
+      "value": 3,
+      "unit": ""
+    },
+    "Density Lipoprotein  HDL/LDL": {
+      "value": 0.3,
+      "unit": ""
+    },
+    "Optimal": {
+      "value": 200,
+      "unit": ""
+    },
+    "Above Optimal - -": {
+      "value": 100,
+      "unit": ""
+    },
+    "Borderline": {
+      "value": 200,
+      "unit": ""
+    },
+    "Bilirubin, Total": {
+      "value": 1.24,
+      "unit": "mg/dL"
+    },
+    "Bilirubin, Direct": {
+      "value": 0.35,
+      "unit": "mg/dL"
+    },
+    "Bilirubin, Indirect": {
+      "value": 0.89,
+      "unit": "mg/dL"
+    },
+    "Multipoint-Rate/UV with Pyridoxal-5": {
+      "value": 26,
+      "unit": "U/L"
+    },
+    "Phosphate  P": {
+      "value": 5,
+      "unit": "P"
+    },
+    "Alanine Transaminase  ALT": {
+      "value": 38,
+      "unit": "U/L"
+    },
+    "Aminotransferase/Alanine": {
+      "value": 0.7,
+      "unit": ""
+    },
+    "GGT": {
+      "value": 25,
+      "unit": "U/L"
+    },
+    "Protein": {
+      "value": 7.6,
+      "unit": "g/dL"
+    },
+    "Albumin": {
+      "value": 4.4,
+      "unit": "g/dL"
+    },
+    "Globulin": {
+      "value": 3.1,
+      "unit": "g/dL"
+    },
+    "Albumin/Globulin  A/G  Ratio": {
+      "value": 1.4,
+      "unit": ""
+    },
+    "AST/ALT Ratio >": {
+      "value": 2,
+      "unit": ""
+    },
+    "AST/ALT Ratio <": {
+      "value": 1,
+      "unit": ""
+    },
+    "Urea": {
+      "value": 21,
+      "unit": "mg/dL"
+    },
+    "Creatinine": {
+      "value": 0.8,
+      "unit": "mg/dL"
+    },
+    "Blood Urea Nitrogen  BUN": {
+      "value": 9.8,
+      "unit": "mg/dL"
+    },
+    "BUN /Creatinine Ratio": {
+      "value": 12.25,
+      "unit": "Ratio"
+    },
+    "Uric Acid": {
+      "value": 6.7,
+      "unit": "mg/dL"
+    },
+    "Calcium": {
+      "value": 9.2,
+      "unit": "mg/dL"
+    },
+    "Phosphorus": {
+      "value": 4.1,
+      "unit": "mg/dL"
+    },
+    "Normal": {
+      "value": 90,
+      "unit": ""
+    },
+    "Mild decrease": {
+      "value": 60,
+      "unit": ""
+    },
+    "Rate (eGFR)": {
+      "value": 130,
+      "unit": "ml/min/1.73m²"
+    },
+    "Severe decrease": {
+      "value": 15,
+      "unit": ""
+    },
+    "Sodium": {
+      "value": 138,
+      "unit": "mmol/L"
+    },
+    "Potassium": {
+      "value": 4.8,
+      "unit": "mmol/L"
+    },
+    "Chloride": {
+      "value": 103,
+      "unit": "mmol/L"
+    },
+    "Partner: - Reported : 12/01/2026 11": {
+      "value": 49,
+      "unit": "AM"
+    },
+    "Red Blood Cells  RBC  Count": {
+      "value": 5.01,
+      "unit": "mill/mm³"
+    },
+    "Hemoglobin  Hb": {
+      "value": 14.8,
+      "unit": "g/dL"
+    },
+    "Volume  PCV": {
+      "value": 44.7,
+      "unit": "%"
+    },
+    "Mean Corpuscular Volume  MCV": {
+      "value": 89.3,
+      "unit": "fL"
+    },
+    "MCH": {
+      "value": 29.5,
+      "unit": "pg"
+    },
+    "Concentration  MCHC": {
+      "value": 33.1,
+      "unit": "g/dL"
+    },
+    "CV": {
+      "value": 13.3,
+      "unit": "%"
+    },
+    "Total White Blood Cell Count  TC": {
+      "value": 9170,
+      "unit": "cells/mm³"
+    },
+    "Neutrophils": {
+      "value": 56.1,
+      "unit": "%"
+    },
+    "Lymphocytes": {
+      "value": 31.8,
+      "unit": "%"
+    },
+    "Monocytes": {
+      "value": 8.2,
+      "unit": "%"
+    },
+    "Eosinophils": {
+      "value": 3.5,
+      "unit": "%"
+    },
+    "Basophils": {
+      "value": 0.4,
+      "unit": "%"
+    },
+    "Absolute Neutrophil Count  ANC 5144 /mm³": {
+      "value": 2000,
+      "unit": ""
+    },
+    "Absolute Lymphocyte Count  ALC 2916 /mm³": {
+      "value": 1000,
+      "unit": ""
+    },
+    "Absolute Monocyte Count  AMC 752 /mm³": {
+      "value": 200,
+      "unit": ""
+    },
+    "Absolute Eosinophil Count  AEC 321 /mm³": {
+      "value": 20,
+      "unit": ""
+    },
+    "Absolute Basophil Count  ABC 37 /mm³": {
+      "value": 0,
+      "unit": ""
+    },
+    "NLR": {
+      "value": 1.8,
+      "unit": ""
+    },
+    "Platelet Count 313 10^3/µL": {
+      "value": 150,
+      "unit": ""
+    },
+    "Platelet Hematocrit": {
+      "value": 0.307,
+      "unit": "%"
+    },
+    "Mean Platelet Volume  MPV": {
+      "value": 9.8,
+      "unit": "fL"
+    },
+    "ESR": {
+      "value": 14,
+      "unit": "mm/h"
+    },
+    "Partner: - Reported : 12/01/2026 04": {
+      "value": 53,
+      "unit": "PM"
+    },
+    "Prostate Specific Antigen  PSA": {
+      "value": 0.61,
+      "unit": "ng/mL"
+    },
+    "Triiodothyronine  T3 , Total": {
+      "value": 1.65,
+      "unit": "ng/mL"
+    },
+    "Thyroxine  T4 , Total": {
+      "value": 7.41,
+      "unit": "µg/dL"
+    },
+    "TSH": {
+      "value": 2.526,
+      "unit": "µIU/mL"
+    },
+    "Circadian Rhythm: TSH levels follow a circadian variation, reaching peak levels between Morning 2": {
+      "value": 4,
+      "unit": "am"
+    },
+    "Evening 6": {
+      "value": 10,
+      "unit": "pm"
+    },
+    "PREGNANCY TSH REFERENCE RANGE (µIU/mL) 1st Trimester": {
+      "value": 0.1,
+      "unit": ""
+    },
+    "Indian Journal of Endocrinology and Metabolism 18 5  p 705": {
+      "value": 707,
+      "unit": "Sep-Oct"
+    },
+    "Vitamin B12, Cyanocobalamin": {
+      "value": 189,
+      "unit": "pg/mL"
+    },
+    "Testosterone": {
+      "value": 226,
+      "unit": "ng/dL"
+    },
+    "Vitamin D, 25 Hydroxy Insufficient": {
+      "value": 20,
+      "unit": ""
+    },
+    "Serum,Chemiluminescent Immunoassay Sufficient": {
+      "value": 30,
+      "unit": ""
+    },
+    "While monitoring oral vitamin D therapy, serum": {
+      "value": 25,
+      "unit": "OH"
+    },
+    "Volume": {
+      "value": 40,
+      "unit": "mL"
+    },
+    "Specific Gravity": {
+      "value": 1.02,
+      "unit": ""
+    },
+    "Pus Cells 3 5 /hpf": {
+      "value": 0,
+      "unit": ""
+    },
+    "Epithelial Cells 0 2 /hpf": {
+      "value": 0,
+      "unit": ""
+    },
+    "Nil": {
+      "value": 0,
+      "unit": ""
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 36890,
+    "line_count": 788,
+    "candidate_lines": 272,
+    "matched_lines": 129,
+    "rejected": {
+      "header_keyword": 72,
+      "short_name": 19,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 27,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 55,
+      "no_pattern_match": 531
+    },
+    "patterns_used": [
+      6,
+      6,
+      6,
+      4,
+      7,
+      7,
+      2,
+      6,
+      6,
+      6,
+      4,
+      4,
+      3,
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      4,
+      4,
+      4,
+      3,
+      6,
+      4,
+      7,
+      3,
+      6,
+      3,
+      4,
+      4,
+      4,
+      7,
+      6,
+      6,
+      7,
+      7,
+      4,
+      6,
+      6,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      6,
+      2,
+      4,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6,
+      6,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      4,
+      4,
+      3,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      4,
+      3,
+      6,
+      6,
+      3,
+      6,
+      7,
+      4,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      6,
+      6,
+      7,
+      7,
+      7,
+      6,
+      6,
+      6,
+      6
+    ],
+    "sample_rejections": [
+      "20 Year(s) Male January 12, 2026",
+      "Glycated Hemoglobin  HbA1C",
+      "Rated 4.9/5 on Google",
+      "50,000  Reviews) Liver Function Test  LFT",
+      "Trusted by 1000  doctors Urine Complete Analysis"
+    ]
+  }
+}

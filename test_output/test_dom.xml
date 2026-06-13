@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="TEST-001" generatedAt="2026-05-16T14:26:34.874244">
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="TEST-001" generatedAt="2026-06-05T22:54:16.145489">
   <PatientDemographics>
     <PatientID dataType="text">TP-001</PatientID>
     <PatientName dataType="text">Test Patient</PatientName>
@@ -18,8 +18,11 @@
     </LipidProfile>
   </BloodTests>
   <Conditions>
-    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular">
-      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;=" threshold="130" observed="162.0" unit="mg/dL"/>
+    <Condition name="Dyslipidemia" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/LDL" op="&gt;" threshold="100" observed="162.0" unit="mg/dL"/>
+    </Condition>
+    <Condition name="Dyslipidemia_HDL" mondo="MONDO:0002525" snomed="370992007" icd10="E78.5" umls_cui="C0242339" category="Diseases/Cardiovascular" detection="threshold">
+      <Evidence leaf="MedicalReport/BloodTests/LipidProfile/HDL" op="&lt;" threshold="40" observed="38.0" unit="mg/dL"/>
     </Condition>
   </Conditions>
 </MedicalReport>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset='utf-8'>
+<title>Medical Report - DOM Visualization</title>
+<style>
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px;
+               background: #f5f5f5; color: #333; }
+        .report { background: white; padding: 30px; border-radius: 8px;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px;
+                  margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 25px; }
+        h3 { color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f0f7ff; }
+        .abnormal { color: #e74c3c; font-weight: bold; }
+        .normal { color: #27ae60; }
+        .meta { color: #7f8c8d; font-size: 0.85em; }
+        .conditions { background: #fff6f6; border-left: 4px solid #c0392b;
+                      padding: 12px 18px; margin: 20px 0; border-radius: 4px; }
+        .conditions h2 { color: #c0392b; margin-top: 0; }
+        .cond-name { font-weight: bold; color: #c0392b; }
+        .cond-codes { color: #7f8c8d; font-size: 0.85em; font-family: monospace; }
+        .cond-evidence { margin: 6px 0 6px 20px; font-size: 0.9em; color: #555; }
+    
+</style></head><body>
+<div class='report'>
+<h1>Medical Report Metadata (DOM)</h1>
+<p class='meta'>Report ID: lab_report_60b4ab | Generated: 2026-06-06T10:02:08.241424</p>
+<h2>Patient Demographics</h2>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Patient Name</td><td>[REDACTED]</td><td></td><td class='normal'></td></tr>
+<tr><td>Age</td><td>53</td><td>years</td><td class='normal'></td></tr>
+<tr><td>Gender</td><td>Male</td><td></td><td class='normal'></td></tr>
+<tr><td>Date Of Report</td><td>07 Oct 2025 11:06</td><td></td><td class='normal'></td></tr>
+</table>
+<h2>Blood Tests</h2>
+<h3>Lipid Profile</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Total Cholesterol</td><td>194</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>LDL</td><td>132</td><td>mg/dL</td><td class='abnormal'>⚠ ABNORMAL</td></tr>
+<tr><td>HDL</td><td>49</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Triglycerides</td><td>60</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>VLDL</td><td>12</td><td>dL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Thyroid Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>TSH</td><td>1.717</td><td>µIU/</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Renal Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Creatinine</td><td>0.94</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>BUN</td><td>12</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Uric Acid</td><td>5.5</td><td>mg/dL</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Liver Panel</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Alkaline Phosphatase</td><td>82</td><td>U/L</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>GGT</td><td>15</td><td>U/</td><td class='normal'>✓ Normal</td></tr>
+<tr><td>Globulin</td><td>2.7</td><td>g/</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Serum Proteins</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Total Protein</td><td>7.2</td><td>g/</td><td class='normal'>✓ Normal</td></tr>
+</table>
+<h3>Extensions</h3>
+<table><tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Status</th></tr>
+<tr><td>Referred_By_HEALTH_CHECK_MKB_Reporting_Date</td><td>7</td><td>Oct</td><td class='normal'></td></tr>
+<tr><td>Receiving_Date</td><td>7</td><td>Oct</td><td class='normal'></td></tr>
+<tr><td>Plasma_GLUCOSE_PP</td><td>79</td><td>mg/</td><td class='normal'></td></tr>
+<tr><td>CONSULTANT_BIOCHEMIST_KMC</td><td>67057</td><td></td><td class='normal'></td></tr>
+<tr><td>Serum_VITAMIN_D</td><td>31.71</td><td>ng/ml</td><td class='normal'></td></tr>
+<tr><td>Deficiency_Less_than</td><td>20</td><td>ng/</td><td class='normal'></td></tr>
+<tr><td>Serum_VITAMIN_B_12</td><td>363</td><td>pg/</td><td class='normal'></td></tr>
+<tr><td>BILIRUBIN_DIRECT</td><td>0.2</td><td></td><td class='normal'></td></tr>
+<tr><td>BILIRUBIN_INDIRECT</td><td>0.8</td><td>mg/</td><td class='normal'></td></tr>
+<tr><td>SGOT_AST</td><td>24</td><td>U/</td><td class='normal'></td></tr>
+<tr><td>SGPT_ALT</td><td>28</td><td>U/</td><td class='normal'></td></tr>
+<tr><td>SERUM_ALBUMIN</td><td>4.5</td><td>g/</td><td class='normal'></td></tr>
+<tr><td>G_Ratio</td><td>1.67</td><td></td><td class='normal'></td></tr>
+<tr><td>T3_Triiodothyronine</td><td>1.05</td><td>ng/</td><td class='normal'></td></tr>
+<tr><td>T4_Thyroxine</td><td>8.4</td><td>µg/</td><td class='normal'></td></tr>
+<tr><td>PROSTATE_SPECIFIC_ANTIGEN</td><td>0.76</td><td>ng/</td><td class='normal'></td></tr>
+<tr><td>EPI</td><td>2009</td><td></td><td class='normal'></td></tr>
+<tr><td>SERUM_CALCIUM</td><td>8.8</td><td>mg/</td><td class='normal'></td></tr>
+<tr><td>HDL_CHOLESTEROL</td><td>49</td><td>mg/</td><td class='normal'></td></tr>
+<tr><td>VLDL_Cholesterol</td><td>12</td><td>mg/</td><td class='normal'></td></tr>
+<tr><td>HDL_CHOL_Ratio</td><td>2.7</td><td></td><td class='normal'></td></tr>
+<tr><td>GLUCOSE_Fasting</td><td>103</td><td></td><td class='normal'></td></tr>
+<tr><td>Plasma_Glucose_PP</td><td>79</td><td>mg/dL</td><td class='normal'></td></tr>
+<tr><td>Serum_FERRITIN</td><td>61.3</td><td>ng/mL</td><td class='normal'></td></tr>
+<tr><td>Serum_VITAMIN_B_12</td><td>363</td><td>pg/mL</td><td class='normal'></td></tr>
+<tr><td>BILIRUBIN_TOTAL</td><td>1.0</td><td>mg/dL</td><td class='normal'></td></tr>
+<tr><td>BILIRUBIN_DIRECT</td><td>0.2</td><td>mg/dL</td><td class='normal'></td></tr>
+<tr><td>BILIRUBIN_INDIRECT</td><td>0.8</td><td>mg/dL</td><td class='normal'></td></tr>
+<tr><td>SGOT_AST</td><td>24</td><td>U/L</td><td class='normal'></td></tr>
+<tr><td>SGPT_ALT</td><td>28</td><td>U/L</td><td class='normal'></td></tr>
+<tr><td>Glucose_Fasting</td><td>103</td><td></td><td class='normal'></td></tr>
+</table>
+<div class='conditions'>
+<h2>Diagnosed Conditions (inferred)</h2>
+<table><tr><th>Condition</th><th>Codes</th><th>Evidence</th></tr>
+<tr><td class='cond-name'>Dyslipidemia</td><td class='cond-codes'>Mondo:MONDO:0002525<br>SNOMED:370992007<br>ICD-10:E78.5<br>UMLS:C0242339</td><td class='cond-evidence'>LDL > 100 (observed 132.0 mg/dL)</td></tr>
+</table></div>
+</div></body></html>

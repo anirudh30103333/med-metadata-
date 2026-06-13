@@ -40,6 +40,15 @@ def scenario_1_fresh_start():
     header("SCENARIO 1: Fresh start — 'I just cloned the repo'")
     results = []
 
+    # DEMO GUARD: this scenario unconditionally deletes the SQLite store to
+    # simulate a first-time clone. That is the right test for CI, but a
+    # demo-killer if accidentally invoked when the dashboard is populated
+    # with the records being shown to evaluators. Require explicit opt-in.
+    if not os.environ.get("OPENMDR_ALLOW_DB_WIPE"):
+        print("SKIP: scenario_1_fresh_start would delete openmdr_store.db. "
+              "Set OPENMDR_ALLOW_DB_WIPE=1 in the environment to run it.")
+        return []
+
     # Test 1a: Can I run main.py with no database?
     db_path = os.path.join(BASE_DIR, "openmdr_store.db")
     if os.path.exists(db_path):

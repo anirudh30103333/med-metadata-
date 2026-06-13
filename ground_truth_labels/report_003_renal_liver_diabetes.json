@@ -1,0 +1,68 @@
+{
+  "patient_info": {
+    "name": "Ahmed Khan",
+    "id": "MR-2024-00089",
+    "age": 67,
+    "gender": "Male",
+    "date": "2024-10-22"
+  },
+  "blood_tests": {
+    "Creatinine": {
+      "value": 2.4,
+      "unit": "mg/dL"
+    },
+    "BUN": {
+      "value": 38,
+      "unit": "mg/dL"
+    },
+    "Uric Acid": {
+      "value": 8.9,
+      "unit": "mg/dL"
+    },
+    "ALT (SGPT)": {
+      "value": 28,
+      "unit": "U/L"
+    },
+    "AST (SGOT)": {
+      "value": 32,
+      "unit": "U/L"
+    },
+    "Alkaline Phosphatase": {
+      "value": 92,
+      "unit": "U/L"
+    },
+    "Total Bilirubin": {
+      "value": 0.8,
+      "unit": "mg/dL"
+    },
+    "Albumin": {
+      "value": 3.2,
+      "unit": "g/dL"
+    },
+    "Fasting Glucose": {
+      "value": 186,
+      "unit": "mg/dL"
+    },
+    "HbA1c": {
+      "value": 8.2,
+      "unit": "%"
+    },
+    "Postprandial Glucose": {
+      "value": 264,
+      "unit": "mg/dL"
+    },
+    "Hemoglobin": {
+      "value": 11.5,
+      "unit": "g/dL"
+    },
+    "WBC": {
+      "value": 9.8,
+      "unit": "x10^3/uL"
+    },
+    "Platelet Count": {
+      "value": 175,
+      "unit": "x10^3/uL"
+    }
+  },
+  "radiology": {}
+}

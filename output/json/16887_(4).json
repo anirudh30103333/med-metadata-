@@ -1,0 +1,81 @@
+{
+  "patient_info": {
+    "name": "Mrs.JAYALAKSHMI",
+    "age": 78,
+    "gender": "Female",
+    "date": "27-Nov-2025 01:54 PM"
+  },
+  "blood_tests": {
+    "Report No : EASY112516887 Bill Date : 27-Nov-2025 01": {
+      "value": 54,
+      "unit": "PM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Refered By : Dr. KAMALINI VENKAT Rep Date : 27-Nov-2025 9": {
+      "value": 19,
+      "unit": "pm",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SP Gravity": {
+      "value": 1.02,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Pus cells": {
+      "value": 4,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Epithelial cells": {
+      "value": 8,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 628,
+    "line_count": 24,
+    "candidate_lines": 7,
+    "matched_lines": 5,
+    "rejected": {
+      "header_keyword": 0,
+      "short_name": 1,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 0,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 19
+    },
+    "patterns_used": [
+      1,
+      1,
+      7,
+      7,
+      7
+    ],
+    "sample_rejections": [
+      "Name : Mrs.JAYALAKSHMI Age / Sex : 78Years / Female",
+      "P H 6.0"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 5,
+      "llm_only": 0,
+      "both": 0
+    }
+  }
+}

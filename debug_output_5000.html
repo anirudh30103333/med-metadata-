@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>test_upload_report · OpenMDR</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #222; --muted: #7f8c8d;
+    --accent: #2980b9; --accent-dark: #1f5f8b; --good: #27ae60;
+    --bad: #e74c3c; --warn: #d4a017; --cond: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg);
+         color: var(--ink); margin: 0; }
+  header { background: var(--accent-dark); color: white; padding: 14px 28px;
+           box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600;
+              display: inline-block; }
+  header .tag { opacity: 0.75; font-weight: 400; font-size: 14px;
+                margin-left: 10px; }
+  nav { background: var(--accent); padding: 0 28px; }
+  nav a { color: white; text-decoration: none; padding: 12px 16px;
+          display: inline-block; opacity: 0.85; font-size: 14px; }
+  nav a:hover, nav a.active { opacity: 1; background: rgba(255,255,255,0.1); }
+  main { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
+  .card { background: var(--card); border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.06); padding: 24px;
+          margin-bottom: 20px; }
+  h1, h2, h3 { color: var(--accent-dark); }
+  h2 { border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+  .muted { color: var(--muted); font-size: 0.9em; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th { background: var(--accent); color: white; padding: 10px;
+       text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+  tr:hover { background: #f0f7ff; }
+  .abnormal { color: var(--bad); font-weight: bold; }
+  .normal { color: var(--good); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 12px;
+          font-size: 11px; font-weight: 600; }
+  .pill.good { background: #e5f8e5; color: var(--good); }
+  .pill.bad { background: #ffe5e5; color: var(--bad); }
+  .pill.cond { background: #ffe5e5; color: var(--cond); }
+  .pill.warn { background: #fff4d6; color: var(--warn); }
+  code { background: #f0f3f7; padding: 1px 5px; border-radius: 3px;
+         font-size: 90%; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 16px;
+        border-radius: 6px; overflow-x: auto; font-size: 13px;
+        line-height: 1.5; }
+  footer { text-align: center; color: var(--muted); font-size: 12px;
+           padding: 24px; }
+</style>
+
+
+<style>
+  .tabs { display: flex; border-bottom: 2px solid var(--accent); margin-bottom: 0;
+          background: white; border-radius: 8px 8px 0 0; padding: 0 12px; }
+  .tab { padding: 12px 18px; cursor: pointer; border: none; background: none;
+         font-size: 14px; color: var(--muted); font-family: inherit;
+         border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab.active { color: var(--accent-dark); font-weight: 600;
+                border-bottom-color: var(--accent); }
+  .tab:hover { color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .tree-container { overflow: auto; max-height: 700px; background: #fafbfd;
+                    border-radius: 6px; padding: 10px; }
+  iframe.final { width: 100%; min-height: 800px; border: 1px solid #e0e0e0;
+                 border-radius: 6px; background: white; }
+</style>
+
+</head>
+<body>
+<header>
+  <h1>OpenMDR Metadata Registry</h1>
+</header>
+<nav>
+  <a href="/dashboard/upload" class="">⬆ Upload</a>
+  <a href="/dashboard/reports" class="active">Reports</a>
+  <a href="/dashboard/ontology" class="">Ontology</a>
+  <a href="/dashboard/search" class="">Search</a>
+  
+  <div style="float: right; padding: 12px 16px;">
+    <label style="color: white; opacity: 0.85; font-size: 13px; cursor: pointer;">
+      <input type="checkbox" id="anonToggle" checked onchange="toggleAnonymize(this.checked)" style="vertical-align: middle;">
+      Anonymize PII
+    </label>
+  </div>
+</nav>
+
+<script>
+function toggleAnonymize(checked) {
+  const url = new URL(window.location.href);
+  if (checked) {
+    url.searchParams.delete('anonymize');
+  } else {
+    url.searchParams.set('anonymize', 'off');
+  }
+  window.location.href = url.toString();
+}
+</script>
+<main>
+  
+
+<div class="card" style="padding-bottom:0">
+  <div>
+    <a href="/dashboard/reports" class="muted" style="text-decoration:none">&larr; All reports</a>
+    <h1 style="margin:4px 0">
+      [REDACTED]
+      
+      <span class="pill good" style="vertical-align: middle; margin-left: 8px;">Anonymized</span>
+      
+    </h1>
+    <div class="muted">test_upload_report · 45 / Male · 2026-05-21</div>
+  </div>
+</div>
+
+
+
+
+<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div>
+    <strong>Run LLM extraction</strong>
+    <span class="muted">— the LLM pass for this report has not run in this
+    session. Run the chunked base-LLM extractor to cross-check the heuristic
+    results and fill gaps. It runs in the background (1–5 min for a long PDF).</span>
+  </div>
+  <form method="post" action="/dashboard/reports/test_upload_report/enhance">
+    <button type="submit" style="padding:9px 18px;border:none;border-radius:6px;background:var(--accent);color:white;cursor:pointer;font-size:14px;white-space:nowrap">Run LLM extraction</button>
+  </form>
+</div>
+
+
+<div class="tabs">
+  <button class="tab active" data-panel="raw">1. Raw</button>
+  <button class="tab" data-panel="extracted">2. Extracted JSON</button>
+  <button class="tab" data-panel="tree">3. DOM Tree</button>
+  <button class="tab" data-panel="conditions">4. Conditions</button>
+  <button class="tab" data-panel="final">5. Final</button>
+</div>
+
+<div class="card" style="border-radius:0 0 8px 8px;margin-top:0">
+
+  <div class="panel active" id="panel-raw">
+    <h3 style="margin-top:0">Source report (what the NLP sees)</h3>
+    <p class="muted">Plain text input from <code>sample_reports/test_upload_report.txt</code></p>
+    <pre style="white-space:pre-wrap;max-height:700px">Patient Name: [REDACTED]
+Patient ID: ANON-0B7A78E9
+Age: 45
+Gender: Male
+Date: 2026-05-21
+
+TEST NAME                VALUE   UNIT    REFERENCE
+--------------------------------------------------
+Hemoglobin               14.5    g/dL    13.0-17.0
+Cholesterol              180.0   mg/dL   &lt; 200
+Glucose                  110.0   mg/dL   70-100
+</pre>
+  </div>
+
+  <div class="panel" id="panel-extracted">
+    <h3 style="margin-top:0">Extracted metadata</h3>
+    <p class="muted">After NLP extraction — before ontology mapping. Patient demographics, lab values with units, radiology sections.</p>
+
+    
+
+    
+    <div style="background:#eef4fb;border-left:4px solid #4a78b5;padding:10px 14px;margin-bottom:14px;border-radius:4px;font-size:13px">
+      <strong style="color:#2c4a6e">Hybrid extraction</strong> — heuristic + LLM,
+      reconciled.
+      
+      LLM processed 1 text chunk(s).
+      
+      Lab values:
+      <strong>3</strong> found by both extractors
+      (high confidence),
+      <strong>0</strong> heuristic-only,
+      <strong>0</strong> LLM-only. Each test in
+      the JSON below carries its <code>source</code> and an
+      <code>ontology_mapped</code> flag.
+    </div>
+    
+
+    <pre style="max-height:700px">{
+  &#34;patient_info&#34;: {
+    &#34;name&#34;: &#34;[REDACTED]&#34;,
+    &#34;id&#34;: &#34;ANON-0B7A78E9&#34;,
+    &#34;age&#34;: 45,
+    &#34;gender&#34;: &#34;Male&#34;,
+    &#34;date&#34;: &#34;2026-05-21&#34;
+  },
+  &#34;blood_tests&#34;: {
+    &#34;Hemoglobin&#34;: {
+      &#34;value&#34;: 14.5,
+      &#34;unit&#34;: &#34;g/dL&#34;,
+      &#34;source&#34;: &#34;both&#34;,
+      &#34;ontology_mapped&#34;: true
+    },
+    &#34;Cholesterol&#34;: {
+      &#34;value&#34;: 180,
+      &#34;unit&#34;: &#34;mg/dL&#34;,
+      &#34;source&#34;: &#34;both&#34;,
+      &#34;ontology_mapped&#34;: true
+    },
+    &#34;Glucose&#34;: {
+      &#34;value&#34;: 110,
+      &#34;unit&#34;: &#34;mg/dL&#34;,
+      &#34;source&#34;: &#34;both&#34;,
+      &#34;ontology_mapped&#34;: true
+    }
+  },
+  &#34;radiology&#34;: {},
+  &#34;_extraction_diagnostics&#34;: {
+    &#34;text_chars&#34;: 332,
+    &#34;line_count&#34;: 11,
+    &#34;candidate_lines&#34;: 6,
+    &#34;matched_lines&#34;: 3,
+    &#34;rejected&#34;: {
+      &#34;header_keyword&#34;: 2,
+      &#34;short_name&#34;: 0,
+      &#34;value_unparseable&#34;: 0,
+      &#34;value_too_large&#34;: 0,
+      &#34;looks_like_date&#34;: 0,
+      &#34;looks_like_prose&#34;: 0,
+      &#34;all_caps_header&#34;: 0,
+      &#34;bad_unit&#34;: 0,
+      &#34;looks_like_id&#34;: 0,
+      &#34;noise_line&#34;: 1,
+      &#34;no_pattern_match&#34;: 7
+    },
+    &#34;patterns_used&#34;: [
+      3,
+      3,
+      3
+    ],
+    &#34;sample_rejections&#34;: [
+      &#34;Patient ID: 987654321&#34;,
+      &#34;Age: 45&#34;,
+      &#34;Date: 2026-05-21&#34;
+    ],
+    &#34;llm&#34;: {
+      &#34;chunks&#34;: 1,
+      &#34;chunks_parsed&#34;: 1,
+      &#34;failed_samples&#34;: []
+    },
+    &#34;sources&#34;: {
+      &#34;heuristic_only&#34;: 0,
+      &#34;llm_only&#34;: 0,
+      &#34;both&#34;: 3
+    }
+  }
+}</pre>
+  </div>
+
+  <div class="panel" id="panel-tree">
+    <h3 style="margin-top:0">DOM tree (strict subtree of the ontology)</h3>
+    <p class="muted">Every non-leaf node is an ontology-defined ancestor. Red-bordered nodes are the Conditions post-pass. Red fills are abnormal values, green are in-range. <strong>Invariant:</strong> extensions only at leaves.</p>
+    <div class="tree-container">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 312" width="920" height="312" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+<style>.node rect{stroke-width:1.5}.edge{stroke:#aaa;fill:none}.label{dominant-baseline:middle}</style>
+<path class="edge" d="M200.0 169.0 C215.0 169.0, 215.0 101.0, 230.0 101.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 33.0, 440.0 33.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 67.0, 440.0 67.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 101.0, 440.0 101.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 135.0, 440.0 135.0"/>
+<path class="edge" d="M410.0 101.0 C425.0 101.0, 425.0 169.0, 440.0 169.0"/>
+<path class="edge" d="M200.0 169.0 C215.0 169.0, 215.0 237.0, 230.0 237.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 203.0, 440.0 203.0"/>
+<path class="edge" d="M620.0 203.0 C635.0 203.0, 635.0 203.0, 650.0 203.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 237.0, 440.0 237.0"/>
+<path class="edge" d="M620.0 237.0 C635.0 237.0, 635.0 237.0, 650.0 237.0"/>
+<path class="edge" d="M410.0 237.0 C425.0 237.0, 425.0 271.0, 440.0 271.0"/>
+<path class="edge" d="M620.0 271.0 C635.0 271.0, 635.0 271.0, 650.0 271.0"/>
+<g class="node"><rect x="20.0" y="156.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="28.0" y="169.0" fill="#222">MedicalReport</text></g>
+<g class="node"><rect x="230.0" y="88.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="238.0" y="101.0" fill="#222">PatientDemographics</text></g>
+<g class="node"><rect x="440.0" y="20.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="33.0" fill="#222">PatientID: 987654321</text></g>
+<g class="node"><rect x="440.0" y="54.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="67.0" fill="#222">PatientName: John Doe</text></g>
+<g class="node"><rect x="440.0" y="88.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="101.0" fill="#222">Age: 45 years</text></g>
+<g class="node"><rect x="440.0" y="122.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="135.0" fill="#222">Gender: Male</text></g>
+<g class="node"><rect x="440.0" y="156.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="169.0" fill="#222">DateOfReport: 2026-05-21</text></g>
+<g class="node"><rect x="230.0" y="224.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="238.0" y="237.0" fill="#222">BloodTests</text></g>
+<g class="node"><rect x="440.0" y="190.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="203.0" fill="#222">CBC</text></g>
+<g class="node"><rect x="650.0" y="190.0" width="180" height="26" rx="5" fill="#e5f8e5" stroke="#27ae60"/><text class="label" x="658.0" y="203.0" fill="#222">Hemoglobin: 14.5 g/dL [normal]</text></g>
+<g class="node"><rect x="440.0" y="224.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="237.0" fill="#222">LipidProfile</text></g>
+<g class="node"><rect x="650.0" y="224.0" width="180" height="26" rx="5" fill="#e5f8e5" stroke="#27ae60"/><text class="label" x="658.0" y="237.0" fill="#222">TotalCholesterol: 180 mg/dL [normal]</text></g>
+<g class="node"><rect x="440.0" y="258.0" width="180" height="26" rx="5" fill="#eef5ff" stroke="#6c8ebf"/><text class="label" x="448.0" y="271.0" fill="#222">DiabetesPanel</text></g>
+<g class="node"><rect x="650.0" y="258.0" width="180" height="26" rx="5" fill="#ffe5e5" stroke="#e74c3c"/><text class="label" x="658.0" y="271.0" fill="#222">FastingGlucose: 110 mg/dL [abnormal]</text></g>
+</svg>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-conditions">
+    <h3 style="margin-top:0">Inferred conditions</h3>
+    <p class="muted">Threshold rules from <code>medical_conditions.py</code> fire against the DOM's numeric leaves. Each condition cites the leaf that triggered it.</p>
+    
+    <p class="muted"><em>No conditions fired for this report.</em></p>
+    
+  </div>
+
+  <div class="panel" id="panel-final">
+    <h3 style="margin-top:0">Rendered report</h3>
+    <p class="muted">The per-report HTML produced by the pipeline (<code>output/html/test_upload_report.html</code>).</p>
+    <iframe class="final" src="/output/html/test_upload_report.html"></iframe>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+  });
+});
+</script>
+
+
+</main>
+<footer>
+  OpenMDR Metadata Registry · Python + Flask + SQLite · Offline-capable dashboard
+</footer>
+</body>
+</html>

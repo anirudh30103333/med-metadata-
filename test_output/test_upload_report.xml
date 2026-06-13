@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<MedicalReport xmlns="http://openmdr.org/medical/metadata" version="1.0" reportId="test_upload_report" generatedAt="2026-06-05T22:54:17.378041">
+  <PatientDemographics>
+    <PatientID dataType="text">987654321</PatientID>
+    <PatientName dataType="text">John Doe</PatientName>
+    <Age unit="years" standardUnit="years" dataType="numeric" status="unknown">45</Age>
+    <Gender dataType="text">Male</Gender>
+    <DateOfReport dataType="text">2026-05-21</DateOfReport>
+  </PatientDemographics>
+  <BloodTests>
+    <CBC>
+      <Hemoglobin unit="g/dL" standardUnit="g/dL" dataType="numeric" refLow_male="13.0" refHigh_male="17.0" refLow_female="12.0" refHigh_female="15.5" status="normal">14.5</Hemoglobin>
+    </CBC>
+    <LipidProfile>
+      <TotalCholesterol unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="0" refHigh="200" status="normal">180</TotalCholesterol>
+    </LipidProfile>
+    <DiabetesPanel>
+      <FastingGlucose unit="mg/dL" standardUnit="mg/dL" dataType="numeric" refLow="70" refHigh="100" status="abnormal">110</FastingGlucose>
+    </DiabetesPanel>
+  </BloodTests>
+</MedicalReport>

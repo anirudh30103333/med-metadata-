@@ -1,0 +1,50 @@
+{% extends "registry/_base_registry.html" %}
+{% block title %}Dashboard · OpenMDR Registry{% endblock %}
+{% block body %}
+
+<div style="text-align: center; margin-bottom: 40px; margin-top: 20px;">
+  <h1 style="font-size: 32px; margin-bottom: 10px;">Metadata Search & Registry</h1>
+  <p class="muted" style="font-size: 16px; max-width: 600px; margin: 0 auto;">
+    Search the centralized medical data registry. All records are automatically anonymized.
+    Query across patient demographics, lab test results, and inferred clinical conditions.
+  </p>
+  
+  <div style="margin-top: 30px;">
+    <form action="/search" method="get" style="display: inline-block; width: 100%; max-width: 600px; position: relative;">
+      <input type="text" name="q" placeholder="Enter your query (e.g. Hemoglobin < 13)" 
+             style="width: 100%; padding: 16px 20px; font-size: 16px; border: 2px solid #e1e8e8; border-radius: 30px; outline: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+      <button type="submit" style="position: absolute; right: 8px; top: 8px; bottom: 8px; background: var(--accent); color: white; border: none; border-radius: 20px; padding: 0 20px; font-weight: bold; cursor: pointer;">
+        Search
+      </button>
+    </form>
+  </div>
+  
+  <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+    <span class="muted" style="font-size: 14px; margin-top: 6px;">Quick searches:</span>
+    <a href="/search?q=Hemoglobin < 13" class="pill good" style="text-decoration:none;">Low Hemoglobin</a>
+    <a href="/search?q=HbA1c >= 6.5" class="pill warn" style="text-decoration:none;">High HbA1c</a>
+    <a href="/search?q=LDL > 100" class="pill bad" style="text-decoration:none;">High LDL</a>
+    <a href="/search?q=Female patients" class="pill" style="background:#e8daef; color:#8e44ad; text-decoration:none;">Female Patients</a>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+  <div class="card" style="text-align: center;">
+    <div style="font-size: 40px; font-weight: 700; color: var(--accent);">{{ stats.records }}</div>
+    <div class="muted">Reports Processed</div>
+  </div>
+  <div class="card" style="text-align: center;">
+    <div style="font-size: 40px; font-weight: 700; color: var(--accent);">{{ stats.terms }}</div>
+    <div class="muted">Unique Ontology Terms</div>
+  </div>
+  <div class="card" style="text-align: center;">
+    <div style="font-size: 40px; font-weight: 700; color: var(--cond);">{{ stats.conditions }}</div>
+    <div class="muted">Conditions Fired</div>
+  </div>
+  <div class="card" style="text-align: center;">
+    <div style="font-size: 40px; font-weight: 700; color: var(--bad);">{{ stats.abnormals }}</div>
+    <div class="muted">Abnormal Values Detected</div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{
+  "patient_info": {
+    "name": "MR. SURESH M C",
+    "id": "1712250201",
+    "age": 56,
+    "gender": "Male",
+    "date": "17-Apr-2026 06:29 PM"
+  },
+  "blood_tests": {
+    "Protein, Total": {
+      "value": 7.31,
+      "unit": "g/dL",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Albumin": {
+      "value": 4.06,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Alpha 1 globulin": {
+      "value": 0.23,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Alpha 2 globulin": {
+      "value": 0.71,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Beta 1 globulin": {
+      "value": 0.47,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Beta 2 globulin": {
+      "value": 0.38,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Gamma globulin": {
+      "value": 1.45,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "A : G Ratio": {
+      "value": 1.25,
+      "unit": "",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Protein": {
+      "value": 7.31,
+      "unit": "g/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 2249,
+    "line_count": 28,
+    "candidate_lines": 19,
+    "matched_lines": 8,
+    "rejected": {
+      "header_keyword": 12,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 2,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 20
+    },
+    "patterns_used": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      7
+    ],
+    "sample_rejections": [
+      "Name : MR. SURESH M C Bill Date : 17-Apr-2026 06:29 PM",
+      "Age / Gender : 56 years / Male UHID : 1712250201 Sample Col. Date: 17-Apr-2026 06:29 PM",
+      "and Smoldering Myeloma) and other serum protein abnormalities (Nephrotic syndrome, Alpha 1 antitrypsin disorder, and inflammatory processes",
+      "cells. Monoclonal gammopthies are present in 8% of geriatric patients and require further evaluation for monitoring & prognosis. SPE can be used for",
+      "monitoring response to therapy, a decrease or increase of M spike by 0.5 g/dl is considered significant change."
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 1,
+      "llm_only": 1,
+      "both": 7
+    }
+  }
+}

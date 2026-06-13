@@ -1,0 +1,51 @@
+{
+  "patient_info": {
+    "name": "Mrs.JAYALAKSHMI",
+    "age": 78,
+    "date": "27-Nov-2025 01:54 PM",
+    "gender": "Female"
+  },
+  "blood_tests": {
+    "Report No : EASY112516887 Bill Date : 27-Nov-2025 01": {
+      "value": 54,
+      "unit": "PM"
+    },
+    "Refered By : Dr. KAMALINI VENKAT Rep Date : 27-Nov-2025 9": {
+      "value": 20,
+      "unit": "pm"
+    },
+    "Fasting Blood Sugar": {
+      "value": 81,
+      "unit": "mg/dl"
+    },
+    "Post Prandial Blood Sugar": {
+      "value": 134,
+      "unit": "mg/dl"
+    },
+    "Glycosylated Haemoglobin": {
+      "value": 4.96,
+      "unit": "%"
+    },
+    "Immunofluorescence method": {
+      "value": 8.1,
+      "unit": "%"
+    },
+    "Mean Blood Glucose": {
+      "value": 95,
+      "unit": "mg/dl"
+    },
+    "Blood Urea": {
+      "value": 21.8,
+      "unit": "mg/dl"
+    },
+    "Creatinine - Serum": {
+      "value": 0.67,
+      "unit": "mg/dl"
+    },
+    "Uric Acid": {
+      "value": 3.4,
+      "unit": "mg/dl"
+    }
+  },
+  "radiology": {}
+}

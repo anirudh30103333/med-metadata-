@@ -1,0 +1,53 @@
+{
+  "patient_info": {
+    "name": "MRS.JAYALAKSHMI",
+    "id": "2500359",
+    "age": 78,
+    "gender": "Female",
+    "date": "21/05/2025"
+  },
+  "blood_tests": {},
+  "radiology": {
+    "ct": {
+      "findings": "Chest base:\nPeri-bronchovascular consolidations and ground-glass opacities noted in visualized right\nmiddle and lower lobes.\n- Few fibrotic bands noted in left lower lobe.\n- Cardiomegaly with biventricular and biatrial enlargement noted. Extensive mitral valvular\ncalcifications noted.\nLiver: Normal in size and shows normal density and enhancement patten. There is no focal\nlesion. Portal vein is normal. No IHBRD.\nPost-cholecystectomy status.\nPancreas: Diffusely atrophic. No focal lesion. Peripancreatic fat planes are normal.\nSpleen: Normal in size and enhancement. No focal lesion.\nAdrenals: Both adrenals are normal.\nKidneys: Both kidneys are normal in size and show normal enhancement. There is no calculus on\neither side. There is no dilatation of collecting system or ureters.\nUrinary bladder: Is empty with Foley's bulb in situ.\nUterus is normal. No adnexal mass seen.\nGI Tract & Mesentery:\nPost incisional hernioplasty status\n- Loculated peripherally enhancing luid collection noted in the subcutaneous plane\noverlying the hernioplasty site measuring 6.8 x 4.8 x6. 8 cm (volume ).\nAdhesion of multiple small bowel loops to anterior abdominal wall along the hernioplasty\nsite noted.\n- Moderate diffuse dilatation of mid/distal jejunal and proximal ileal loops noted, measuring\napproximately 3.5 cm in maximum Iuminal diameter.\nTransitional point noted in the proximal ileum with no abnormal wall thickening /\nenhancement.\n- The transitional point is adherent to the anterior abdominal wall.\n- The ileal loops beyond the transitional point are not dilated and fluid content is seen in\ndistal ileal and colonic loops.\nPeritonealC avity: Minimal ascites seen in pelvis.\nP.T.0....",
+      "impression": ""
+    }
+  },
+  "_extraction_diagnostics": {
+    "text_chars": 2159,
+    "line_count": 43,
+    "candidate_lines": 9,
+    "matched_lines": 0,
+    "rejected": {
+      "header_keyword": 3,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 4,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 43
+    },
+    "patterns_used": [],
+    "sample_rejections": [
+      "NO. 2/10, Dr.Rajkumar Road, 4th N Block, Rajajinagar,",
+      "Bangalore -560010 Ph.: 080- 69094001",
+      "Name MRS .JAYALAKSHMI - IP NO Age 78 Year(s)",
+      "Reg. No. <3086122 Sex Female",
+      "Ref. By DR.C/O CHORD ROAD Date 21/05/2025 17:16"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 0,
+      "llm_only": 0,
+      "both": 0
+    }
+  }
+}

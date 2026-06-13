@@ -61,12 +61,28 @@
   <a href="/dashboard/reports" class="{{ 'active' if active=='reports' else '' }}">Reports</a>
   <a href="/dashboard/ontology" class="{{ 'active' if active=='ontology' else '' }}">Ontology</a>
   <a href="/dashboard/search" class="{{ 'active' if active=='search' else '' }}">Search</a>
+  
+  <div style="float: right; padding: 12px 16px;">
+    <label style="color: white; opacity: 0.85; font-size: 13px; cursor: pointer;">
+      <input type="checkbox" id="anonToggle" {{ 'checked' if anonymize_mode else '' }} onchange="toggleAnonymize(this.checked)" style="vertical-align: middle;">
+      Anonymize PII
+    </label>
+  </div>
 </nav>
+
+<script>
+function toggleAnonymize(checked) {
+  const url = new URL(window.location.href);
+  if (checked) {
+    url.searchParams.delete('anonymize');
+  } else {
+    url.searchParams.set('anonymize', 'off');
+  }
+  window.location.href = url.toString();
+}
+</script>
 <main>
   {% block body %}{% endblock %}
 </main>
-<footer>
-  OpenMDR Metadata Registry · Python + Flask + SQLite · Offline-capable dashboard
-</footer>
 </body>
 </html>

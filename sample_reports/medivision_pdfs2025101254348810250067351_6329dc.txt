@@ -1,0 +1,91 @@
+﻿10250067351 TEST REPORT
+Name : MR.SURESH Sample ID : 10250067351 Collection : 12-Oct-2025 /09:28
+Age : 55 Y(s) \Male Reg.Date : 12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28 
+Reff. By Dr. : LOHITH , SIDHARTHA MEDICAL IP/OP No : Reported : 12-Oct-2025 /10:16 
+Client Name : NA Passport No : Status : Approval
+Collected At : MEDIVISION-COCHIN Nationality : Processed At : MEDIVISION-COCHIN
+
+      BIOCHEMISTRY - ROUTINE
+Test Result Unit Reference Range
+
+LIPID PROFILE
+
+Cholesterol Total                            : 196.54 mg/dL < 200 Desirable,
+                   200–239: Borderline,
+Method: CHOD-POD / End point high:> 240
+
+DM±CAD:<200
+Triglycerides                                  : 159.68 mg/dL < 150: Normal,
+             150–199: Borderline,
+Method: GPO-POD - End point High:200–499,
+
+>= 500: Very high
+DM±CAD:<130
+
+HDL Cholesterol                            : 44.12 mg/dL < 40 : High risk,
+                   40-59 : Desirable,
+Method: Immuno Inhibition, Direct >= 60: Low risk
+Non-High density lipoprotein : 152 mg/dL Desirable: < 130 ,
+(Non-HDL)                                     Borderline high: 139-159 ,
+          High: 160-189 ,
+Method: Calculated Very high: > or = 190 
+LDL Cholesterol                             : 120 mg/dL < 100: Optimal,
+                  100–129: Near/above,
+Method: Calculated optimal
+
+130–159:Borderline high
+160–189:High
+>= 190: Very high
+DM±CAD:<100
+
+VLDL CHOLESTEROL                : 31.94 mg/dL 8 - 35
+                               
+Method: Calculated
+Triglyceride/HDL Ratio                 : 3.62 0 - 3.75
+                              
+Method: Calculated
+HDL/LDL Ratio                             : 0.29 >0.40
+                  
+Method: Calculated
+
+Dr.Josna Roybabu 
+
+MD Pathology
+
+ These examinations had been done at   MEDIVISION-COCHIN
+Medivision House, Sreekandath Road (EAST),Ravipuram, Kochi - 682016
+
+Print Dt /Print By: 2025-10-12 10:21 AM / HINA CS    Note : L/H = Bold Page 1 of 2
+
+
+
+10250067351 TEST REPORT
+Name : MR.SURESH Sample ID : 10250067351 Collection : 12-Oct-2025 /09:28
+Age : 55 Y(s) \Male Reg.Date : 12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28 
+Reff. By Dr. : LOHITH , SIDHARTHA MEDICAL IP/OP No : Reported : 12-Oct-2025 /10:16 
+Client Name : NA Passport No : Status : Approval
+Collected At : MEDIVISION-COCHIN Nationality : Processed At : MEDIVISION-COCHIN
+
+      BIOCHEMISTRY - ROUTINE
+Test Result Unit Reference Range
+
+LIPID PROFILE
+
+LDL/ HDL Ratio                            : 3.45 <3.75
+                   
+Method: Calculated
+Cholesterol : HDL Ratio                : 4.45 3.0-5.0
+                               
+
+Sample Type :  Serum
+
+***END OF THE REPORT***
+
+Dr.Josna Roybabu 
+
+MD Pathology
+
+ These examinations had been done at   MEDIVISION-COCHIN
+Medivision House, Sreekandath Road (EAST),Ravipuram, Kochi - 682016
+
+Print Dt /Print By: 2025-10-12 10:21 AM / HINA CS    Note : L/H = Bold Page 2 of 2

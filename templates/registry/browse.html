@@ -1,0 +1,43 @@
+{% extends "registry/_base_registry.html" %}
+{% block title %}Browse Reports · OpenMDR Registry{% endblock %}
+{% block body %}
+
+<div class="card" style="padding-bottom: 16px;">
+  <h2 style="margin-top:0">Browse Reports</h2>
+  <p class="muted">All metadata reports in the registry. Click a card to view the anonymized full report.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+  {% for r in reports %}
+  <a href="/report/{{ r.report_id }}" style="text-decoration:none;color:inherit">
+    <div class="card" style="transition:transform 0.1s;cursor:pointer; height: 100%; display: flex; flex-direction: column;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <h3 style="margin:0 0 4px 0">
+            {{ r.patient_name or 'Unknown' }}
+          </h3>
+          <div class="muted">{{ r.report_id }}</div>
+        </div>
+        <span class="pill {{ 'warn' if r.report_type == 'radiology' else 'good' }}" style="background: #e1e8e8; color: var(--ink);">{{ r.report_type }}</span>
+      </div>
+      <div style="margin-top:16px;font-size:14px; flex-grow: 1;">
+        <div><span class="muted">Age/Gender:</span> {{ r.patient_age or '—' }} / {{ r.patient_gender or '—' }}</div>
+        <div><span class="muted">Date:</span> {{ r.report_date or '—' }}</div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap">
+        {% if r.abnormal_count %}
+          <span class="pill bad">{{ r.abnormal_count }} abnormals</span>
+        {% endif %}
+        {% if r.condition_count %}
+          <span class="pill cond">{{ r.condition_count }} conditions</span>
+        {% endif %}
+        {% if not r.abnormal_count and not r.condition_count %}
+          <span class="pill good">normal report</span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+{% endblock %}

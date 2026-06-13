@@ -1,0 +1,11 @@
+Patient Name: John Doe
+Patient ID: 987654321
+Age: 45
+Gender: Male
+Date: 2026-05-21
+
+TEST NAME                VALUE   UNIT    REFERENCE
+--------------------------------------------------
+Hemoglobin               14.5    g/dL    13.0-17.0
+Cholesterol              180.0   mg/dL   < 200
+Glucose                  110.0   mg/dL   70-100

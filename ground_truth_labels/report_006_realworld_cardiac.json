@@ -1,0 +1,124 @@
+{
+  "patient_info": {
+    "name": "Venkataraman Subramaniam",
+    "id": "APL-2025-09234",
+    "age": 64,
+    "date": "05-Mar-2025",
+    "gender": "Male"
+  },
+  "blood_tests": {
+    "Greams Road, Chennai -": {
+      "value": 600,
+      "unit": ""
+    },
+    "Hb (Haemoglobin)": {
+      "value": 10.9,
+      "unit": "g/dL"
+    },
+    "Haematocrit (PCV)": {
+      "value": 33.4,
+      "unit": "%"
+    },
+    "T.L.C. (WBC Count)": {
+      "value": 9200,
+      "unit": "cells/cumm"
+    },
+    "R.B.C. Count": {
+      "value": 4.1,
+      "unit": "mill/cumm"
+    },
+    "Platelets                   1,68,000  /cumm": {
+      "value": 150000,
+      "unit": ""
+    },
+    "Neutrophils": {
+      "value": 68,
+      "unit": "%"
+    },
+    "Lymphocytes": {
+      "value": 24,
+      "unit": "%"
+    },
+    "Monocytes": {
+      "value": 5,
+      "unit": "%"
+    },
+    "Eosinophils": {
+      "value": 2,
+      "unit": "%"
+    },
+    "Basophils": {
+      "value": 1,
+      "unit": "%"
+    },
+    "M.C.V.": {
+      "value": 81.5,
+      "unit": "fL"
+    },
+    "M.C.H.": {
+      "value": 26.6,
+      "unit": "pg"
+    },
+    "M.C.H.C.": {
+      "value": 32.6,
+      "unit": "g/dL"
+    },
+    "E.S.R. (Westergren)": {
+      "value": 34,
+      "unit": "mm/1hr"
+    },
+    "Total Cholesterol": {
+      "value": 218,
+      "unit": "mg/dL"
+    },
+    "LDL-Cholesterol": {
+      "value": 141,
+      "unit": "mg/dL"
+    },
+    "HDL-Cholesterol": {
+      "value": 36,
+      "unit": "mg/dL"
+    },
+    "Serum Triglycerides": {
+      "value": 204,
+      "unit": "mg/dL"
+    },
+    "VLDL Cholesterol": {
+      "value": 41,
+      "unit": "mg/dL"
+    },
+    "TC/HDL Ratio": {
+      "value": 6.1,
+      "unit": ""
+    },
+    "CRP (C-Reactive Protein)": {
+      "value": 14.2,
+      "unit": "mg/L"
+    },
+    "Fasting Blood Sugar (FBS)": {
+      "value": 127,
+      "unit": "mg/dL"
+    },
+    "HbA1c": {
+      "value": 7.1,
+      "unit": "%"
+    },
+    "Serum Creatinine": {
+      "value": 1.8,
+      "unit": "mg/dL"
+    },
+    "Blood Urea Nitrogen (BUN)": {
+      "value": 28,
+      "unit": "mg/dL"
+    },
+    "Uric Acid": {
+      "value": 7.2,
+      "unit": "mg/dL"
+    },
+    "Report Printed: 05-Mar-2025 19": {
+      "value": 10,
+      "unit": ""
+    }
+  },
+  "radiology": {}
+}

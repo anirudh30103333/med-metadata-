@@ -1,0 +1,126 @@
+{
+  "patient_info": {
+    "name": "MR.SURESH",
+    "id": "10250067351",
+    "age": 55,
+    "gender": "Male",
+    "date": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28"
+  },
+  "blood_tests": {
+    "Cholesterol Total": {
+      "value": 196.54,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Triglycerides": {
+      "value": 159.68,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "HDL Cholesterol": {
+      "value": 44.12,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Non-HDL": {
+      "value": 152,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "LDL Cholesterol": {
+      "value": 120,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "VLDL Cholesterol": {
+      "value": 31.94,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Triglyceride/HDL Ratio": {
+      "value": 3.62,
+      "unit": "",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "HDL/LDL Ratio": {
+      "value": 0.29,
+      "unit": "",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "LDL/ HDL Ratio": {
+      "value": 3.45,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Cholesterol : HDL Ratio": {
+      "value": 4.45,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Total Cholesterol": {
+      "value": 196.54,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 986,
+    "line_count": 29,
+    "candidate_lines": 27,
+    "matched_lines": 10,
+    "rejected": {
+      "header_keyword": 8,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 0,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 0,
+      "no_pattern_match": 19
+    },
+    "patterns_used": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sample_rejections": [
+      "Name : MR.SURESH Sample ID : 10250067351 Collection :12-Oct-2025 /09:28",
+      "Age : 55 Y(s) \\Male Reg.Date :12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28",
+      "200–239: Borderline,",
+      "DM±CAD:<200",
+      "150–199: Borderline,"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 3,
+      "llm_only": 1,
+      "both": 7
+    }
+  }
+}

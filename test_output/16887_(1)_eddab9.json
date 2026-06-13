@@ -1,0 +1,39 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "16887_(1)_eddab9",
+      "generatedAt": "2026-06-05T22:54:16.554164"
+    },
+    "PatientDemographics": {
+      "PatientName": "Mrs.JAYALAKSHMI",
+      "Age": {
+        "value": 78,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Female",
+      "DateOfReport": "27-Nov-2025 01:54 PM"
+    },
+    "UrineTests": {
+      "Urinalysis": {
+        "UrineLeukocytes": 4
+      }
+    },
+    "BloodTests": {
+      "Extensions": {
+        "Report_No_EASY112516887_Bill_Date_27_Nov_2025_01": {
+          "value": 54,
+          "unit": "PM"
+        },
+        "Refered_By_Dr_KAMALINI_VENKAT_Rep_Date_27_Nov_2025_9": {
+          "value": 19,
+          "unit": "pm"
+        },
+        "SP_Gravity": 1.02,
+        "Epithelial_cells": 8
+      }
+    }
+  }
+}

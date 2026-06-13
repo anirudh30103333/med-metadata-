@@ -1,0 +1,162 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "medivision_lipid_suresh_4d92a9",
+      "generatedAt": "2026-06-05T22:54:17.128978"
+    },
+    "PatientDemographics": {
+      "PatientID": 10250067351,
+      "PatientName": "MR.SURESH",
+      "Age": {
+        "value": 55,
+        "unit": "years",
+        "status": "unknown"
+      },
+      "Gender": "Male",
+      "DateOfReport": "12-Oct-2025 /08:29 Accepted : 12-Oct-2025 /09:28"
+    },
+    "BloodTests": {
+      "LipidProfile": {
+        "LDL": {
+          "value": 120,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            100
+          ],
+          "status": "abnormal"
+        },
+        "HDL": {
+          "value": 44.12,
+          "unit": "mg/dL",
+          "ref_range": [
+            40,
+            null
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 159.68,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "abnormal"
+        },
+        "VLDL": {
+          "value": 31.94,
+          "unit": "mg/dL",
+          "ref_range": [
+            5,
+            40
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidRatios": {
+        "NonHDL": {
+          "value": 152,
+          "unit": "mg/dL",
+          "ref_range": [
+            null,
+            130
+          ],
+          "status": "abnormal"
+        },
+        "TriglycerideHDLRatio": {
+          "value": 3.62,
+          "ref_range": [
+            0,
+            3.75
+          ],
+          "status": "normal"
+        },
+        "HDLLDLRatio": {
+          "value": 0.29,
+          "ref_range": [
+            0.4,
+            null
+          ],
+          "status": "abnormal"
+        },
+        "CholesterolHDLRatio": {
+          "value": 4.45,
+          "ref_range": [
+            3,
+            5
+          ],
+          "status": "normal"
+        }
+      },
+      "Extensions": {
+        "Cholesterol_Total": {
+          "value": 196.54,
+          "unit": "mg/dL"
+        },
+        "LDL_HDL_Ratio": 3.45
+      }
+    },
+    "Conditions": [
+      {
+        "name": "Dyslipidemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
+            "op": ">",
+            "threshold": 100,
+            "observed": 120,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_TG",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 159.68,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Hypertriglyceridemia",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0005441",
+          "snomed": "302870006",
+          "icd10": "E78.1",
+          "umls_cui": "C0020557"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/Triglycerides",
+            "op": ">",
+            "threshold": 150,
+            "observed": 159.68,
+            "unit": "mg/dL"
+          }
+        ]
+      }
+    ]
+  }
+}

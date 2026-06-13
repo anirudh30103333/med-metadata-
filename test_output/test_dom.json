@@ -4,7 +4,7 @@
       "xmlns": "http://openmdr.org/medical/metadata",
       "version": "1.0",
       "reportId": "TEST-001",
-      "generatedAt": "2026-05-16T14:26:34.874244"
+      "generatedAt": "2026-06-05T22:54:16.145489"
     },
     "PatientDemographics": {
       "PatientID": "TP-001",
@@ -78,9 +78,28 @@
         "evidence": [
           {
             "leaf": "MedicalReport/BloodTests/LipidProfile/LDL",
-            "op": ">=",
-            "threshold": 130,
+            "op": ">",
+            "threshold": 100,
             "observed": 162,
+            "unit": "mg/dL"
+          }
+        ]
+      },
+      {
+        "name": "Dyslipidemia_HDL",
+        "category": "Diseases/Cardiovascular",
+        "codes": {
+          "mondo": "MONDO:0002525",
+          "snomed": "370992007",
+          "icd10": "E78.5",
+          "umls_cui": "C0242339"
+        },
+        "evidence": [
+          {
+            "leaf": "MedicalReport/BloodTests/LipidProfile/HDL",
+            "op": "<",
+            "threshold": 40,
+            "observed": 38,
             "unit": "mg/dL"
           }
         ]

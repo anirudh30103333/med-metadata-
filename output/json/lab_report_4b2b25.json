@@ -1,0 +1,395 @@
+{
+  "patient_info": {
+    "name": "MR KRISHNA DASAN",
+    "age": 53,
+    "gender": "Male",
+    "date": "07 Oct 2025 11:06"
+  },
+  "blood_tests": {
+    "Referred By : HEALTH CHECK MKB Reporting Date": {
+      "value": 7,
+      "unit": "Oct",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Receiving Date": {
+      "value": 7,
+      "unit": "Oct",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Plasma GLUCOSE - PP (Hexokinase)": {
+      "value": 79,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "CONSULTANT BIOCHEMIST, KMC": {
+      "value": 67057,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SERUM URIC ACID (Uricase PAP)": {
+      "value": 5.5,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Serum VITAMIN D-(25-Hydroxy)": {
+      "value": 31.71,
+      "unit": "ng/ml",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Deficiency : Less than": {
+      "value": 20,
+      "unit": "ng/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Serum VITAMIN B-12 (ECLIA)": {
+      "value": 363,
+      "unit": "pg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "BILIRUBIN - DIRECT (mod.J Groff)": {
+      "value": 0.2,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "BILIRUBIN - INDIRECT (mod.J Groff)": {
+      "value": 0.8,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SGOT/ AST (P5P,IFCC)": {
+      "value": 24,
+      "unit": "U/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SGPT/ ALT (P5P,IFCC)": {
+      "value": 28,
+      "unit": "U/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "TOTAL PROTEIN (mod.Biuret)": {
+      "value": 7.2,
+      "unit": "g/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SERUM ALBUMIN (BCG-dye)": {
+      "value": 4.5,
+      "unit": "g/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SERUM GLOBULIN (Calculated)": {
+      "value": 2.7,
+      "unit": "g/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "G) Ratio": {
+      "value": 1.67,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "GGT (GCNA-IFCC)": {
+      "value": 15,
+      "unit": "U/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "T3 - Triiodothyronine (ECLIA)": {
+      "value": 1.05,
+      "unit": "ng/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "T4 - Thyroxine (ECLIA)": {
+      "value": 8.4,
+      "unit": "µg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Thyroid Stimulating Hormone (ECLIA)": {
+      "value": 1.717,
+      "unit": "µIU/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "PROSTATE SPECIFIC ANTIGEN(PSA-Total)": {
+      "value": 0.76,
+      "unit": "ng/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SERUM CREATININE(Kinetic mod.Jaffe)": {
+      "value": 0.94,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "EPI": {
+      "value": 2009,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "SERUM CALCIUM (NM-BAPTA)": {
+      "value": 8.8,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Blood Urea Nitrogen (Urease/GLDH)": {
+      "value": 12,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "TOTAL CHOLESTEROL (CHOD/POD)": {
+      "value": 194,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "TRIGLYCERIDES (GPO/POD)": {
+      "value": 60,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "HDL - CHOLESTEROL (Direct)": {
+      "value": 49,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "VLDL - Cholesterol (Calculated)": {
+      "value": 12,
+      "unit": "mg/",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "HDL.CHOL Ratio": {
+      "value": 2.7,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "GLUCOSE-Fasting (Hexokinase)": {
+      "value": 103,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Plasma Glucose - PP": {
+      "value": 79,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Serum FERRITIN": {
+      "value": 61.3,
+      "unit": "ng/mL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Serum URIC ACID": {
+      "value": 5.5,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Serum VITAMIN B-12": {
+      "value": 363,
+      "unit": "pg/mL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "BILIRUBIN-TOTAL": {
+      "value": 1.0,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "BILIRUBIN - DIRECT": {
+      "value": 0.2,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "BILIRUBIN - INDIRECT": {
+      "value": 0.8,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "SGOT/ AST": {
+      "value": 24,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "SGPT/ ALT": {
+      "value": 28,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "ALP": {
+      "value": 82,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Serum Creatinine": {
+      "value": 0.94,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Blood Urea Nitrogen": {
+      "value": 12,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Total Cholesterol": {
+      "value": 194,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Triglycerides": {
+      "value": 60,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "HDL Cholesterol": {
+      "value": 49,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "VLDL Cholesterol": {
+      "value": 12,
+      "unit": "dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "LDL Cholesterol": {
+      "value": 132,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Glucose-Fasting": {
+      "value": 103,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 8590,
+    "line_count": 231,
+    "candidate_lines": 150,
+    "matched_lines": 50,
+    "rejected": {
+      "header_keyword": 37,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 17,
+      "all_caps_header": 1,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 10,
+      "no_pattern_match": 171
+    },
+    "patterns_used": [
+      1,
+      1,
+      6,
+      2,
+      1,
+      1,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      1,
+      1,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      6,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      1,
+      1,
+      1,
+      1,
+      6,
+      7,
+      6,
+      6,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      2,
+      1,
+      1,
+      7,
+      2
+    ],
+    "sample_rejections": [
+      "Name : MR KRISHNA DASAN Age : 53 Yr(s) Sex :Male",
+      "Registration No : MH017385210 Lab No : 2500700708-4",
+      "Patient Episode : H42000000419 Collection Date : 07 Oct 2025 11:06",
+      "dl [70-140]",
+      "Page1 of 11"
+    ],
+    "llm": {
+      "chunks": 3,
+      "chunks_parsed": 2,
+      "failed_samples": [
+        "{\"patient_info\": {\"name\": \"MR KRISHNA DASAN\", \"age\": 53, \"sex\": \"Male\", \"date\": \"07 Oct 2025\"}, \"blood_tests\": {\"LIVER FUNCTION TEST\": {\"BILIRUBIN-TOTAL\": {\"value\": 1.00, \"unit\": \"mg/dL\"}, \"BILIRUBIN - DIRECT\": {\"value\": 0.20, \"unit\": \"# mg/dL\"}, \"BILIRUBIN - INDIRECT\": {\"value\": 0.80, \"unit\": \"mg/d"
+      ]
+    },
+    "sources": {
+      "heuristic_only": 30,
+      "llm_only": 18,
+      "both": 1
+    }
+  }
+}

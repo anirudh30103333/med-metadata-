@@ -1,0 +1,44 @@
+{
+  "patient_info": {
+    "name": "MR. SURESH M C",
+    "id": "1712250201",
+    "age": 56,
+    "date": "17-Apr-2026 06:29 PM",
+    "gender": "Male"
+  },
+  "blood_tests": {
+    "Protein, Total": {
+      "value": 7.31,
+      "unit": "g/dL"
+    },
+    "Albumin": {
+      "value": 4.06,
+      "unit": "g/dL"
+    },
+    "Alpha 1 globulin": {
+      "value": 0.23,
+      "unit": "g/dL"
+    },
+    "Alpha 2 globulin": {
+      "value": 0.71,
+      "unit": "g/dL"
+    },
+    "Beta 1 globulin": {
+      "value": 0.47,
+      "unit": "g/dL"
+    },
+    "Beta 2 globulin": {
+      "value": 0.38,
+      "unit": "g/dL"
+    },
+    "Gamma globulin": {
+      "value": 1.45,
+      "unit": "g/dL"
+    },
+    "A : G Ratio": {
+      "value": 1.25,
+      "unit": ""
+    }
+  },
+  "radiology": {}
+}

@@ -1,0 +1,37 @@
+PATIENT INFORMATION
+--------------------
+Patient Name: Sunita Devi
+Patient ID: MR-2024-00203
+Age: 34
+Gender: Female
+Date of Report: 2024-12-01
+Referring Physician: Dr. Vikram Singh
+
+THYROID FUNCTION TEST
+-----------------------------
+Test                     Result      Unit        Reference Range
+TSH                      8.7         mIU/L       0.4 - 4.0
+T3                       95          ng/dL       80 - 200
+T4                       4.1         ug/dL       5.0 - 12.0
+Free T3                  2.8         pg/mL       2.0 - 4.4
+Free T4                  0.6         ng/dL       0.8 - 1.8
+
+COMPLETE BLOOD COUNT (CBC)
+-----------------------------
+Test                     Result      Unit        Reference Range
+Hemoglobin               10.2        g/dL        12.0 - 15.5
+Hematocrit               32.1        %           36.0 - 46.0
+WBC                      6.8         x10^3/uL    4.5 - 11.0
+RBC                      3.9         x10^6/uL    4.0 - 5.5
+Platelet Count           280         x10^3/uL    150 - 400
+Neutrophils              55          %           40 - 70
+Lymphocytes              35          %           20 - 40
+
+NOTES:
+- TSH elevated with low T4 and Free T4 — suggestive of hypothyroidism.
+- Hemoglobin significantly below normal for females — mild anemia.
+- Hematocrit low — correlates with anemia finding.
+- Recommend endocrinology consultation and iron studies.
+
+Signed: Dr. Meena Rao, MD (Pathology)
+Lab: Apollo Diagnostics, Hyderabad

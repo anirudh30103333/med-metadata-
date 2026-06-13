@@ -1,0 +1,181 @@
+{
+  "patient_info": {
+    "name": "Ramesh Kumar",
+    "id": "MR-2024-00147",
+    "age": 52,
+    "gender": "Male",
+    "date": "2024-11-15"
+  },
+  "blood_tests": {
+    "Hemoglobin": {
+      "value": 12.8,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Hematocrit": {
+      "value": 38.2,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "WBC (White Blood Cells)": {
+      "value": 7.2,
+      "unit": "x10^3/uL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "RBC (Red Blood Cells)": {
+      "value": 4.5,
+      "unit": "x10^6/uL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Platelet Count": {
+      "value": 210,
+      "unit": "x10^3/uL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Neutrophils": {
+      "value": 62,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Lymphocytes": {
+      "value": 28,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Monocytes": {
+      "value": 6,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Eosinophils": {
+      "value": 3,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Basophils": {
+      "value": 1,
+      "unit": "%",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "MCV": {
+      "value": 84.9,
+      "unit": "fL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "MCH": {
+      "value": 28.4,
+      "unit": "pg",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "MCHC": {
+      "value": 33.5,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "ESR": {
+      "value": 18,
+      "unit": "mm/hr",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Total Cholesterol": {
+      "value": 245,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "LDL Cholesterol": {
+      "value": 162,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "HDL Cholesterol": {
+      "value": 38,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Triglycerides": {
+      "value": 225,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "VLDL": {
+      "value": 45,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    }
+  },
+  "radiology": {},
+  "_extraction_diagnostics": {
+    "text_chars": 1821,
+    "line_count": 44,
+    "candidate_lines": 22,
+    "matched_lines": 19,
+    "rejected": {
+      "header_keyword": 1,
+      "short_name": 0,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 0,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 4,
+      "no_pattern_match": 21
+    },
+    "patterns_used": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "sample_rejections": [
+      "Patient ID: MR-2024-00147",
+      "Age: 52",
+      "Date of Report: 2024-11-15"
+    ],
+    "llm": {
+      "chunks": 1,
+      "chunks_parsed": 1,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 0,
+      "llm_only": 0,
+      "both": 19
+    }
+  }
+}

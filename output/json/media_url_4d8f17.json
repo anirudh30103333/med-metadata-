@@ -1,0 +1,1000 @@
+{
+  "patient_info": {
+    "name": "Aryan Nair",
+    "id": "OHPJHHGA1878145",
+    "age": 20,
+    "gender": "Male",
+    "date": "12-Jan-2026"
+  },
+  "blood_tests": {
+    "Vitamin D,": {
+      "value": 25,
+      "unit": "Hydroxy",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Aryan Nair Report Ref. ID: BLR5993059": {
+      "value": 20,
+      "unit": "Year",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Partner: - Reported : 12/01/2026 02": {
+      "value": 53,
+      "unit": "PM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Fluoride Plasma,Glucose Oxidase-": {
+      "value": 80,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Fasting Blood Sugar Overnight Fasting": {
+      "value": 70,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "High-Performance Liquid Chromatography": {
+      "value": 5.3,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "HPLC  Diabetes": {
+      "value": 6.5,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Mean Blood Glucose": {
+      "value": 105,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Iron": {
+      "value": 107,
+      "unit": "µg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Total Iron Binding Capacity  TIBC": {
+      "value": 290,
+      "unit": "µg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "UIBC": {
+      "value": 183,
+      "unit": "µg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Transferrin Saturation": {
+      "value": 37,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Cholesterol Esterase/Cholesterol": {
+      "value": 163,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Triglycerides": {
+      "value": 140,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Total Cholesterol": {
+      "value": 34,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Non-HDL  Cholesterol": {
+      "value": 129,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "VLDL  Cholesterol": {
+      "value": 28,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Lipoprotein  HDL  Ratio": {
+      "value": 4.8,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Density Lipoprotein  LDL/HDL": {
+      "value": 3,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Density Lipoprotein  HDL/LDL": {
+      "value": 0.3,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Optimal": {
+      "value": 200,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Above Optimal - -": {
+      "value": 100,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Borderline": {
+      "value": 200,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Bilirubin": {
+      "value": 1.24,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Direct Bilirubin": {
+      "value": 0.35,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Indirect Bilirubin": {
+      "value": 0.89,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Multipoint-Rate/UV with Pyridoxal-5": {
+      "value": 26,
+      "unit": "U/L",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Phosphate  P": {
+      "value": 5,
+      "unit": "P",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Alanine Transaminase  ALT": {
+      "value": 38,
+      "unit": "U/L",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Aminotransferase/Alanine": {
+      "value": 0.7,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Gamma-Glutamyl Transpeptidase": {
+      "value": 25,
+      "unit": "U/L",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Protein": {
+      "value": 7.6,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Albumin": {
+      "value": 4.4,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Globulin": {
+      "value": 3.1,
+      "unit": "g/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Albumin/Globulin  A/G  Ratio": {
+      "value": 1.4,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "AST/ALT Ratio <": {
+      "value": 1,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Urea": {
+      "value": 21,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Creatinine": {
+      "value": 0.8,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Blood Urea Nitrogen  BUN": {
+      "value": 9.8,
+      "unit": "mg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "BUN /Creatinine Ratio": {
+      "value": 12.25,
+      "unit": "Ratio",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Uric Acid": {
+      "value": 6.7,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Calcium": {
+      "value": 9.2,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Phosphorus": {
+      "value": 4.1,
+      "unit": "mg/dL",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Normal": {
+      "value": 90,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Mild decrease": {
+      "value": 60,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Rate (eGFR)": {
+      "value": 130,
+      "unit": "ml/min/1.73m²",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Severe decrease": {
+      "value": 15,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Sodium": {
+      "value": 138,
+      "unit": "mmol/L",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Potassium": {
+      "value": 4.8,
+      "unit": "mmol/L",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Chloride": {
+      "value": 103,
+      "unit": "mmol/L",
+      "source": "both",
+      "ontology_mapped": false
+    },
+    "Partner: - Reported : 12/01/2026 11": {
+      "value": 49,
+      "unit": "AM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Red Blood Cells  RBC  Count": {
+      "value": 5.01,
+      "unit": "mill/mm³",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Hemoglobin  Hb": {
+      "value": 14.8,
+      "unit": "g/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Volume  PCV": {
+      "value": 44.7,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Mean Corpuscular Volume  MCV": {
+      "value": 89.3,
+      "unit": "fL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Mean Corpuscular Hemoglobin": {
+      "value": 29.5,
+      "unit": "pg",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Concentration  MCHC": {
+      "value": 33.1,
+      "unit": "g/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "CV": {
+      "value": 13.3,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Total White Blood Cell Count  TC": {
+      "value": 9170,
+      "unit": "cells/mm³",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Neutrophils": {
+      "value": 56.1,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Lymphocytes": {
+      "value": 31.8,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Monocytes": {
+      "value": 8.2,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Eosinophils": {
+      "value": 3.5,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Basophils": {
+      "value": 0.4,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Absolute Neutrophil Count  ANC 5144 /mm³": {
+      "value": 2000,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Absolute Lymphocyte Count  ALC 2916 /mm³": {
+      "value": 1000,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Absolute Monocyte Count  AMC 752 /mm³": {
+      "value": 200,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Absolute Eosinophil Count  AEC 321 /mm³": {
+      "value": 20,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Absolute Basophil Count  ABC 37 /mm³": {
+      "value": 0,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Neutrophil Lymphocyte Ratio": {
+      "value": 1.8,
+      "unit": "",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Platelet Count 313 10^3/µL": {
+      "value": 150,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Platelet Hematocrit": {
+      "value": 0.307,
+      "unit": "%",
+      "source": "heuristic",
+      "ontology_mapped": true
+    },
+    "Mean Platelet Volume  MPV": {
+      "value": 9.8,
+      "unit": "fL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Erythrocyte Sedimentation Rate": {
+      "value": 14,
+      "unit": "mm/h",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Partner: - Reported : 12/01/2026 04": {
+      "value": 53,
+      "unit": "PM",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Prostate Specific Antigen  PSA": {
+      "value": 0.61,
+      "unit": "ng/mL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Triiodothyronine  T3 , Total": {
+      "value": 1.65,
+      "unit": "ng/mL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Thyroxine  T4 , Total": {
+      "value": 7.41,
+      "unit": "µg/dL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "TSH": {
+      "value": 2.526,
+      "unit": "µIU/mL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Circadian Rhythm: TSH levels follow a circadian variation, reaching peak levels between Morning 2": {
+      "value": 4,
+      "unit": "am",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Evening 6": {
+      "value": 10,
+      "unit": "pm",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "PREGNANCY TSH REFERENCE RANGE (µIU/mL) 1st Trimester": {
+      "value": 0.1,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Indian Journal of Endocrinology and Metabolism 18 5  p 705": {
+      "value": 707,
+      "unit": "Sep-Oct",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Vitamin B12, Cyanocobalamin": {
+      "value": 189,
+      "unit": "pg/mL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Testosterone": {
+      "value": 226,
+      "unit": "ng/dL",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Vitamin D, 25 Hydroxy Insufficient": {
+      "value": 20,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Serum,Chemiluminescent Immunoassay Sufficient": {
+      "value": 30,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "While monitoring oral vitamin D therapy, serum": {
+      "value": 25,
+      "unit": "OH",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Volume": {
+      "value": 40,
+      "unit": "mL",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Specific Gravity": {
+      "value": 1.02,
+      "unit": "",
+      "source": "both",
+      "ontology_mapped": true
+    },
+    "Pus Cells 3 5 /hpf": {
+      "value": 0,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Epithelial Cells 0 2 /hpf": {
+      "value": 0,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Nil": {
+      "value": 0,
+      "unit": "",
+      "source": "heuristic",
+      "ontology_mapped": false
+    },
+    "Glucose, Random": {
+      "value": 80,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Glycated Hemoglobin": {
+      "value": 5.3,
+      "unit": "%",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "HDL Cholesterol": {
+      "value": 34,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Non-HDL Cholesterol": {
+      "value": 129,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "LDL Cholesterol": {
+      "value": 101,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "VLDL Cholesterol": {
+      "value": 28,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Cholesterol/HDL Ratio": {
+      "value": 4.8,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "LDL/HDL Ratio": {
+      "value": 3.3,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "HDL Cholesterol Ratio": {
+      "value": 4.8,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "HDL/LDL Ratio": {
+      "value": 0.3,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Aspartate Aminotransferase": {
+      "value": 26,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Phosphate": {
+      "value": 5,
+      "unit": "P",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Alanine Transaminase": {
+      "value": 17,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Alkaline Phosphatase": {
+      "value": 128,
+      "unit": "U/L",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Albumin/Globulin Ratio": {
+      "value": 1.4,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Blood Urea Nitrogen": {
+      "value": 9.8,
+      "unit": "mg/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Complete Blood Count": {
+      "value": 9170,
+      "unit": "cells/mm³",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Hemoglobin": {
+      "value": 14.8,
+      "unit": "g/dL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Hematocrit": {
+      "value": 44.7,
+      "unit": "%",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Mean Corpuscular Volume": {
+      "value": 89.3,
+      "unit": "fL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Mean Corpuscular Hemoglobin Concentration": {
+      "value": 33.1,
+      "unit": "g/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Red Cell Distribution Width": {
+      "value": 13.3,
+      "unit": "%",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Total White Blood Cell Count": {
+      "value": 9170,
+      "unit": "cells/mm³",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Absolute Neutrophil Count": {
+      "value": 5144,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Absolute Lymphocyte Count": {
+      "value": 2916,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Absolute Monocyte Count": {
+      "value": 752,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Absolute Eosinophil Count": {
+      "value": 321,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Absolute Basophil Count": {
+      "value": 37,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Platelet Count": {
+      "value": 313,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Mean Platelet Volume": {
+      "value": 9.8,
+      "unit": "fL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Prostate Specific Antigen": {
+      "value": 0.61,
+      "unit": "ng/mL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Triiodothyronine": {
+      "value": 1.65,
+      "unit": "ng/mL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Thyroxine": {
+      "value": 7.41,
+      "unit": "µg/dL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Vitamin B12 (Cyanocobalamin)": {
+      "value": 189,
+      "unit": "pg/mL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "25 Hydroxy Vitamin D": {
+      "value": 19.9,
+      "unit": "ng/mL",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Urine Complete Analysis": {
+      "value": 40,
+      "unit": "mL",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Urine, Physical Examination": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "pH": {
+      "value": 6.0,
+      "unit": "pH",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Glucose": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Peroxidase Activity": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Urobilinogen": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    },
+    "Leucocyte Esterase": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": false
+    },
+    "Nitrites": {
+      "value": 0,
+      "unit": "",
+      "source": "llm",
+      "ontology_mapped": true
+    }
+  },
+  "radiology": {
+    "Urine, Microscopic Examination": {
+      "findings": "3 5 /hpf 0 5",
+      "impression": "Automated Morphological Microscopy"
+    }
+  },
+  "_extraction_diagnostics": {
+    "text_chars": 36890,
+    "line_count": 788,
+    "candidate_lines": 272,
+    "matched_lines": 129,
+    "rejected": {
+      "header_keyword": 72,
+      "short_name": 19,
+      "value_unparseable": 0,
+      "value_too_large": 0,
+      "looks_like_date": 0,
+      "looks_like_prose": 27,
+      "all_caps_header": 0,
+      "bad_unit": 0,
+      "looks_like_id": 0,
+      "noise_line": 55,
+      "no_pattern_match": 531
+    },
+    "patterns_used": [
+      6,
+      6,
+      6,
+      4,
+      7,
+      7,
+      2,
+      6,
+      6,
+      6,
+      4,
+      4,
+      3,
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      4,
+      4,
+      4,
+      3,
+      6,
+      4,
+      7,
+      3,
+      6,
+      3,
+      4,
+      4,
+      4,
+      7,
+      6,
+      6,
+      7,
+      7,
+      4,
+      6,
+      6,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      6,
+      2,
+      4,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6,
+      6,
+      4,
+      4,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      4,
+      4,
+      3,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      4,
+      3,
+      6,
+      6,
+      3,
+      6,
+      7,
+      4,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      6,
+      6,
+      7,
+      7,
+      7,
+      6,
+      6,
+      6,
+      6
+    ],
+    "sample_rejections": [
+      "20 Year(s) Male January 12, 2026",
+      "Glycated Hemoglobin  HbA1C",
+      "Rated 4.9/5 on Google",
+      "50,000  Reviews) Liver Function Test  LFT",
+      "Trusted by 1000  doctors Urine Complete Analysis"
+    ],
+    "llm": {
+      "chunks": 13,
+      "chunks_parsed": 13,
+      "failed_samples": []
+    },
+    "sources": {
+      "heuristic_only": 69,
+      "llm_only": 43,
+      "both": 24
+    }
+  }
+}

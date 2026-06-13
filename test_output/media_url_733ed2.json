@@ -1,0 +1,445 @@
+{
+  "MedicalReport": {
+    "_meta": {
+      "xmlns": "http://openmdr.org/medical/metadata",
+      "version": "1.0",
+      "reportId": "media_url_733ed2",
+      "generatedAt": "2026-06-05T22:54:17.006152"
+    },
+    "PatientDemographics": {
+      "PatientID": "OHPJHHGA1878145",
+      "PatientName": "Aryan Nair"
+    },
+    "BloodTests": {
+      "CBC": {
+        "Neutrophils": {
+          "value": 56.1,
+          "unit": "%",
+          "ref_range": [
+            40,
+            70
+          ],
+          "status": "normal"
+        },
+        "Lymphocytes": {
+          "value": 31.8,
+          "unit": "%",
+          "ref_range": [
+            20,
+            40
+          ],
+          "status": "normal"
+        },
+        "Monocytes": {
+          "value": 8.2,
+          "unit": "%",
+          "ref_range": [
+            2,
+            8
+          ],
+          "status": "abnormal"
+        },
+        "Eosinophils": {
+          "value": 3.5,
+          "unit": "%",
+          "ref_range": [
+            1,
+            4
+          ],
+          "status": "normal"
+        },
+        "Basophils": {
+          "value": 0.4,
+          "unit": "%",
+          "ref_range": [
+            0,
+            1
+          ],
+          "status": "normal"
+        },
+        "MCH": {
+          "value": 29.5,
+          "unit": "pg",
+          "ref_range": [
+            27,
+            33
+          ],
+          "status": "normal"
+        },
+        "ESR": {
+          "value": 14,
+          "unit": "mm/h",
+          "ref_range": [
+            0,
+            20
+          ],
+          "status": "normal"
+        },
+        "PCT": {
+          "value": 0.307,
+          "unit": "%",
+          "ref_range": [
+            0.17,
+            0.35
+          ],
+          "status": "normal"
+        },
+        "NLR": {
+          "value": 1.8,
+          "ref_range": [
+            1,
+            3
+          ],
+          "status": "normal"
+        }
+      },
+      "LipidProfile": {
+        "TotalCholesterol": {
+          "value": 34,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            200
+          ],
+          "status": "normal"
+        },
+        "Triglycerides": {
+          "value": 140,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            150
+          ],
+          "status": "normal"
+        }
+      },
+      "ThyroidPanel": {
+        "TSH": {
+          "value": 2.526,
+          "unit": "µIU/mL",
+          "ref_range": [
+            0.4,
+            4
+          ],
+          "status": "normal"
+        }
+      },
+      "RenalPanel": {
+        "Creatinine": {
+          "value": 0.8,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.6,
+            1.2
+          ],
+          "status": "normal"
+        },
+        "UricAcid": {
+          "value": 6.7,
+          "unit": "mg/dL",
+          "ref_range": [
+            3,
+            7
+          ],
+          "status": "normal"
+        }
+      },
+      "LiverPanel": {
+        "GGT": {
+          "value": 25,
+          "unit": "U/L",
+          "ref_range": [
+            8,
+            61
+          ],
+          "status": "normal"
+        },
+        "TotalBilirubin": {
+          "value": 1.24,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.1,
+            1.2
+          ],
+          "status": "abnormal"
+        },
+        "DirectBilirubin": {
+          "value": 0.35,
+          "unit": "mg/dL",
+          "ref_range": [
+            0,
+            0.3
+          ],
+          "status": "abnormal"
+        },
+        "IndirectBilirubin": {
+          "value": 0.89,
+          "unit": "mg/dL",
+          "ref_range": [
+            0.1,
+            1
+          ],
+          "status": "normal"
+        },
+        "Albumin": {
+          "value": 4.4,
+          "unit": "g/dL",
+          "ref_range": [
+            3.5,
+            5.5
+          ],
+          "status": "normal"
+        },
+        "Globulin": {
+          "value": 3.1,
+          "unit": "g/dL",
+          "ref_range": [
+            2,
+            3.5
+          ],
+          "status": "normal"
+        }
+      },
+      "VitaminsHormones": {
+        "Testosterone": {
+          "value": 226,
+          "unit": "ng/dL",
+          "ref_range_gendered": {
+            "male": [
+              280,
+              1100
+            ],
+            "female": [
+              15,
+              70
+            ]
+          },
+          "status": "unknown"
+        }
+      },
+      "Extensions": {
+        "Vitamin_D": {
+          "value": 25,
+          "unit": "Hydroxy"
+        },
+        "Aryan_Nair_Report_Ref_ID_BLR5993059": {
+          "value": 20,
+          "unit": "Year"
+        },
+        "Partner_Reported_12_01_2026_02": {
+          "value": 53,
+          "unit": "PM"
+        },
+        "Fluoride_Plasma_Glucose_Oxidase": {
+          "value": 80,
+          "unit": "mg/dL"
+        },
+        "Fasting_Blood_Sugar_Overnight_Fasting": 70,
+        "High_Performance_Liquid_Chromatography": {
+          "value": 5.3,
+          "unit": "%"
+        },
+        "HPLC_Diabetes": 6.5,
+        "Mean_Blood_Glucose": {
+          "value": 105,
+          "unit": "mg/dL"
+        },
+        "Iron": {
+          "value": 107,
+          "unit": "µg/dL"
+        },
+        "Total_Iron_Binding_Capacity_TIBC": {
+          "value": 290,
+          "unit": "µg/dL"
+        },
+        "UIBC": {
+          "value": 183,
+          "unit": "µg/dL"
+        },
+        "Transferrin_Saturation": {
+          "value": 37,
+          "unit": "%"
+        },
+        "Cholesterol_Esterase_Cholesterol": {
+          "value": 163,
+          "unit": "mg/dL"
+        },
+        "Non_HDL_Cholesterol": {
+          "value": 129,
+          "unit": "mg/dL"
+        },
+        "VLDL_Cholesterol": {
+          "value": 28,
+          "unit": "mg/dL"
+        },
+        "Lipoprotein_HDL_Ratio": 4.8,
+        "Density_Lipoprotein_LDL_HDL": 3,
+        "Density_Lipoprotein_HDL_LDL": 0.3,
+        "Optimal": 200,
+        "Above_Optimal": 100,
+        "Borderline": 200,
+        "Multipoint_Rate_UV_with_Pyridoxal_5": {
+          "value": 26,
+          "unit": "U/L"
+        },
+        "Phosphate_P": {
+          "value": 5,
+          "unit": "P"
+        },
+        "Alanine_Transaminase_ALT": {
+          "value": 38,
+          "unit": "U/L"
+        },
+        "Aminotransferase_Alanine": 0.7,
+        "Protein": {
+          "value": 7.6,
+          "unit": "g/dL"
+        },
+        "Albumin_Globulin_A_G_Ratio": 1.4,
+        "AST_ALT_Ratio": [
+          2,
+          1
+        ],
+        "Urea": {
+          "value": 21,
+          "unit": "mg/dL"
+        },
+        "Blood_Urea_Nitrogen_BUN": {
+          "value": 9.8,
+          "unit": "mg/dL"
+        },
+        "BUN_Creatinine_Ratio": {
+          "value": 12.25,
+          "unit": "Ratio"
+        },
+        "Calcium": {
+          "value": 9.2,
+          "unit": "mg/dL"
+        },
+        "Phosphorus": {
+          "value": 4.1,
+          "unit": "mg/dL"
+        },
+        "Normal": 90,
+        "Mild_decrease": 60,
+        "Rate": {
+          "value": 130,
+          "unit": "ml/min/1.73m²"
+        },
+        "Severe_decrease": 15,
+        "Sodium": {
+          "value": 138,
+          "unit": "mmol/L"
+        },
+        "Potassium": {
+          "value": 4.8,
+          "unit": "mmol/L"
+        },
+        "Chloride": {
+          "value": 103,
+          "unit": "mmol/L"
+        },
+        "Partner_Reported_12_01_2026_11": {
+          "value": 49,
+          "unit": "AM"
+        },
+        "Red_Blood_Cells_RBC_Count": {
+          "value": 5.01,
+          "unit": "mill/mm³"
+        },
+        "Hemoglobin_Hb": {
+          "value": 14.8,
+          "unit": "g/dL"
+        },
+        "Volume_PCV": {
+          "value": 44.7,
+          "unit": "%"
+        },
+        "Mean_Corpuscular_Volume_MCV": {
+          "value": 89.3,
+          "unit": "fL"
+        },
+        "Concentration_MCHC": {
+          "value": 33.1,
+          "unit": "g/dL"
+        },
+        "CV": {
+          "value": 13.3,
+          "unit": "%"
+        },
+        "Total_White_Blood_Cell_Count_TC": {
+          "value": 9170,
+          "unit": "cells/mm³"
+        },
+        "Absolute_Neutrophil_Count_ANC_5144_mm": 2000,
+        "Absolute_Lymphocyte_Count_ALC_2916_mm": 1000,
+        "Absolute_Monocyte_Count_AMC_752_mm": 200,
+        "Absolute_Eosinophil_Count_AEC_321_mm": 20,
+        "Absolute_Basophil_Count_ABC_37_mm": 0,
+        "Platelet_Count_313_10_3_L": 150,
+        "Mean_Platelet_Volume_MPV": {
+          "value": 9.8,
+          "unit": "fL"
+        },
+        "Partner_Reported_12_01_2026_04": {
+          "value": 53,
+          "unit": "PM"
+        },
+        "Prostate_Specific_Antigen_PSA": {
+          "value": 0.61,
+          "unit": "ng/mL"
+        },
+        "Triiodothyronine_T3_Total": {
+          "value": 1.65,
+          "unit": "ng/mL"
+        },
+        "Thyroxine_T4_Total": {
+          "value": 7.41,
+          "unit": "µg/dL"
+        },
+        "Circadian_Rhythm_TSH_levels_follow_a_circadian_variation_reaching_peak_levels_between_Morning_2": {
+          "value": 4,
+          "unit": "am"
+        },
+        "Evening_6": {
+          "value": 10,
+          "unit": "pm"
+        },
+        "PREGNANCY_TSH_REFERENCE_RANGE_1st_Trimester": 0.1,
+        "Indian_Journal_of_Endocrinology_and_Metabolism_18_5_p_705": {
+          "value": 707,
+          "unit": "Sep-Oct"
+        },
+        "Vitamin_B12_Cyanocobalamin": {
+          "value": 189,
+          "unit": "pg/mL"
+        },
+        "Vitamin_D_25_Hydroxy_Insufficient": 20,
+        "Serum_Chemiluminescent_Immunoassay_Sufficient": 30,
+        "While_monitoring_oral_vitamin_D_therapy_serum": {
+          "value": 25,
+          "unit": "OH"
+        },
+        "Volume": {
+          "value": 40,
+          "unit": "mL"
+        },
+        "Pus_Cells_3_5_hpf": 0,
+        "Epithelial_Cells_0_2_hpf": 0,
+        "Nil": 0
+      }
+    },
+    "UrineTests": {
+      "Urinalysis": {
+        "SpecificGravity": {
+          "value": 1.02,
+          "ref_range": [
+            1.005,
+            1.03
+          ],
+          "status": "normal"
+        }
+      }
+    }
+  }
+}
